@@ -294,6 +294,73 @@
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div></div>
+
+          <div class="ds-spec">
+               <div class="ds-spec__head">
+                 <span class="ds-spec__name">Speed dial</span>
+                 <span class="ds-spec__token">.c-speed-dial</span>
+               </div>
+               <p class="ds-spec__desc">A labelled action cluster that reveals from a FAB toggle. Open it with <code>data-open="true"</code> (or <code>.is-open</code>) on the container; actions stagger in and the toggle carries <code>aria-expanded</code>. The container reserves the FAB's clearance so nothing clips inside an <code>overflow: hidden</code> ancestor. Shown open — the closed state is the same markup without <code>data-open</code>.</p>
+               <div class="ds-example" data-generated="wrap"><div class="c-speed-dial" data-open="true" data-snippet>
+                 <div class="c-speed-dial__actions">
+                   <button class="c-speed-dial__action" type="button" style="--_delay: 0ms">
+                     <svg aria-hidden="true"><use href="#i-plus" /></svg>
+                     Add stop
+                   </button>
+                   <button class="c-speed-dial__action" type="button" style="--_delay: 40ms">
+                     <svg aria-hidden="true"><use href="#i-layers" /></svg>
+                     Layers
+                   </button>
+                   <button class="c-speed-dial__action" type="button" style="--_delay: 80ms">
+                     <svg aria-hidden="true"><use href="#i-download" /></svg>
+                     Export
+                   </button>
+                 </div>
+                 <button class="c-fab c-fab--flow c-btn" type="button" aria-label="Map actions" aria-expanded="true">
+                   <svg aria-hidden="true"><use href="#i-plus" /></svg>
+                 </button>
+               </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-28" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-28">&lt;div class="c-speed-dial" data-open="true"&gt;
+  &lt;div class="c-speed-dial__actions"&gt;
+    &lt;button class="c-speed-dial__action" type="button" style="--_delay: 0ms"&gt;
+      &lt;svg aria-hidden="true"&gt;
+        &lt;use href="#i-plus" /&gt;
+      &lt;/svg&gt;
+      Add stop
+    &lt;/button&gt;
+    &lt;button class="c-speed-dial__action" type="button" style="--_delay: 40ms"&gt;
+      &lt;svg aria-hidden="true"&gt;
+        &lt;use href="#i-layers" /&gt;
+      &lt;/svg&gt;
+      Layers
+    &lt;/button&gt;
+    &lt;button class="c-speed-dial__action" type="button" style="--_delay: 80ms"&gt;
+      &lt;svg aria-hidden="true"&gt;
+        &lt;use href="#i-download" /&gt;
+      &lt;/svg&gt;
+      Export
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="c-fab c-fab--flow c-btn" type="button" aria-label="Map actions" aria-expanded="true"&gt;
+    &lt;svg aria-hidden="true"&gt;
+      &lt;use href="#i-plus" /&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
 <div class="c-section-head c-section-head--sub">
             <div class="c-icon-badge">
               <svg aria-hidden="true"><use href="#i-layers" /></svg>
@@ -317,13 +384,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-28" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-29" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-28">&lt;contour-btn variant="primary"&gt;Compute route&lt;/contour-btn&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-29">&lt;contour-btn variant="primary"&gt;Compute route&lt;/contour-btn&gt;</code></pre>
                       </div>
                     </details></div>
 
