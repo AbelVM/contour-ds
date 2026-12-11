@@ -97,6 +97,15 @@ const page = await browser.newPage();
 /** Compute the probe map for one specimen under one theme (light). */
 async function probeAt(path) {
   await page.goto(`${origin}${path}/specimen.html`, { waitUntil: "load" });
+  // R38-H: settle before probing. Under machine load `load` can fire while
+  // fonts/layout are still settling, and the two sequential gotos then
+  // probe different frames — a spurious parity diff (observed in doctor
+  // runs; the gate passes standalone). Fonts-ready + one rAF is enough:
+  // computed styles are stable once text has laid out.
+  await page.evaluate(() => Promise.all([
+    document.fonts?.ready ?? Promise.resolve(),
+    new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  ])).catch(() => {});
   return page.evaluate(({ probes, props }) => {
     const out = {};
     for (const [sel, label] of probes) {
