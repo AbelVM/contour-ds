@@ -340,6 +340,10 @@ const PERF_GATES = new Set([
   // rendered contrast in each; in the fast pool it timed out under parallel
   // load (passed standalone repeatedly). Same remedy: perf lane.
   "contrast-cross-browser",
+  // R38-I: guide-hydration measures throttled-drain timing (rate-limited
+  // hydration over a full scroll); in the browser pool it flaked under
+  // parallel load while passing standalone. Same remedy: perf lane.
+  "guide-hydration",
 ]);
 const cpus = availableParallelism?.() ?? 1;
 const half = Math.max(1, Math.floor(cpus / 2));
