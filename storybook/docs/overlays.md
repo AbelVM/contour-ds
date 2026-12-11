@@ -40,6 +40,8 @@ The popover shell the guide's own palette uses: fixed, centred, display only whe
 
 The live region that announces toasts — empty at load, correct before any script runs.
 
+First-visit coaching for a map surface: a small card listing the gestures the surface accepts, dismissed once and remembered by the consumer. It animates in once and is still under reduced motion. Position it inside a relatively-positioned surface.
+
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
@@ -54,7 +56,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-26 block(s). Their facts live in `../contour.components.json`;
+27 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -71,6 +73,7 @@ starts disagreeing with itself.
 - `.c-dropdown`
 - `.c-eyebrow`
 - `.c-field`
+- `.c-gesture-hints`
 - `.c-hover-card`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -87,4 +90,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `ba1cfcb2b850b038` · last committed 2026-12-11T15:17:17+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eeb6778b5ca2f5ab` · last committed 2026-12-11T15:50:22+01:00 · no URL: the project is private until v1.0.
