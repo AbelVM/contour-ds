@@ -3,6 +3,27 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.18.1] - 2026-12-11
+
+Patch release: fixes a shipped family-bundle break (charts dead in
+`contour-wc-data.esm.js`), two bare-mount axe violations, and the guide's
+landmark names; adds the six missing guide specimens. No API changes;
+compatibility range `>=1.17.0 <2.0.0` unchanged.
+
+### Fixed
+
+- **Family bundles threw `ReferenceError` (reported by Libreship):** `SHARED_EXPORTS` in the build was missing 12 names the family sources import from shared modules (`renderJsonError`, `clearJsonError`, `readUrlState`, `writeUrlState`, `decimateMinMax`, `setAnalysisState`, and their siblings) — so `contour-wc-data.esm.js` called `clearJsonError(this)` in `ContourChart.render()` without importing it, and every chart render threw. Affected families: data, content, dashboard, data-series, map. The monolith was unaffected. The build now audits `SHARED_EXPORTS` against family imports and fails instead of shipping a dead bundle, and wc-contract gained a family-bundle smoke arm.
+- **Bare-mount axe violations:** `contour-row-action` claimed `role="button"` with no accessible name when mounted without a label (`aria-command-name`); it now claims the role/tab stop only when a name source exists. `contour-shortcut-row` claimed `role="listitem"` standalone (`aria-required-parent`); it now claims it only inside a list, and `contour-shortcut-list` stamps its rows.
+- **Guide landmark names:** 26 `unique-landmark` html-validate errors (pre-existing; doctor's markup gate covers templates only) — every table-wrap specimen was `aria-label="Table"`. All guide regions now carry unique, context-specific names.
+
+### Added
+
+- **Six guide specimens** for blocks that shipped without one: presence cursors, synchronized maps, map control deck, temporal deck, speed dial, gesture hints. `component-inventory` now reports 0 blocks without a specimen.
+
+### Changed
+
+- **css-paint-parity gate:** settles fonts/layout before probing computed styles (spurious diffs under load).
+
 ## [1.18.0] - 2026-12-11
 
 Closes review_37 Batch G (step-ahead ecosystem + polish), the R37 remainder
