@@ -459,6 +459,10 @@ const SHARED_EXPORTS = [
   "wireSegmented", "wireTabs", "wireTree",
   "STATE_FALLBACK", "loadRemote", "parseArrayAttr", "remoteData", "remoteInvalidate", "remoteRefresh",
   "remoteVisible", "renderEmpty", "renderStates", "stateLabel", "virtualRange", "watchViewport", "wireStates",
+  // R38-I: Batch G/remainder additions the family bundles already used but
+  // SHARED_EXPORTS lacked — every family referencing them threw
+  // ReferenceError at call time (contour-chart dead in contour-wc-data).
+  "renderJsonError", "clearJsonError", "readUrlState", "writeUrlState", "decimateMinMax", "setAnalysisState",
 ];
 
 // R31-020 option (a): the shared core bundle. Core + svg + behaviours + states,
@@ -501,6 +505,37 @@ const WC_FAMILIES = {
 const WC_DEPENDENCIES = {
   dashboard: ["data"],
 };
+
+// Shared-import audit (R38-I): a family source that imports a name from a
+// shared module (core/states/behaviours/svg/device) but is missing from
+// SHARED_EXPORTS ships a bundle that throws ReferenceError at call time —
+// contour-chart was dead in contour-wc-data.esm.js for a release because
+// renderJsonError/clearJsonError never made the list, and every gate that
+// mounts elements loads the monolith (which inlines everything). Fail the
+// build instead: every shared import of every family file must be listed,
+// and every listed name must be declared in a shared source.
+{
+  const sharedSet = new Set(SHARED_EXPORTS);
+  const sharedSrc = WC_SHARED.map((f) => readFileSync(join(root, "src/js/wc", f), "utf-8")).join("\n");
+  const undeclared = SHARED_EXPORTS.filter((n) => !new RegExp(`(?:function|const|let|var|class)\\s+${n}\\b`).test(sharedSrc) && !new RegExp(`export\\s*\\{[^}]*\\b${n}\\b`).test(sharedSrc));
+  const missing = [];
+  for (const f of Object.values(WC_FAMILIES).flat()) {
+    const s = readFileSync(join(root, "src/js/wc", f), "utf-8");
+    for (const im of s.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]\.\/(core|states|behaviours|svg|device)\.mjs['"]/g)) {
+      for (const raw of im[1].split(",")) {
+        const name = raw.trim().split(/\s+as\s+/).pop().trim();
+        if (name && !sharedSet.has(name)) missing.push(`${name} (imported by ${f})`);
+      }
+    }
+  }
+  if (undeclared.length || missing.length) {
+    console.error("build: SHARED_EXPORTS audit failed:");
+    for (const n of undeclared) console.error(`  listed but not declared in shared sources: ${n}`);
+    for (const n of missing) console.error(`  used by a family but missing from SHARED_EXPORTS: ${n}`);
+    process.exit(1);
+  }
+  console.log("  BUILD: SHARED_EXPORTS audit verified (family imports ⊆ list ⊆ shared declarations)");
+}
 
 // Verify the family map covers every fragment exactly once.
 const allFamilyFiles = [...WC_CORE, ...Object.values(WC_FAMILIES).flat()].sort();

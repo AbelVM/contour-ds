@@ -520,6 +520,10 @@ const server = createServer((req, res) => {
   // so the arm that tests exports must read this artifact, not the classic IIFE
   // where exports were stripped.
   else if (req.url === "/wc-esm.js") res.writeHead(200, { "content-type": "text/javascript" }).end(readFileSync(join(ROOT, "dist/contour-wc.esm.js"), "utf-8"));
+  // R38-I: family bundles import the shared core; the monolith inlines it, so
+  // a name missing from SHARED_EXPORTS breaks only the family artifact.
+  else if (req.url === "/wc-data.js") res.writeHead(200, { "content-type": "text/javascript" }).end(readFileSync(join(ROOT, "dist/contour-wc-data.esm.js"), "utf-8"));
+  else if (req.url === "/wc-core.js" || req.url === "/contour-wc-core.esm.js") res.writeHead(200, { "content-type": "text/javascript" }).end(readFileSync(join(ROOT, "dist/contour-wc-core.esm.js"), "utf-8"));
   else if (req.url === "/contour.css") res.writeHead(200, { "content-type": "text/css" }).end(readFileSync(join(ROOT, "dist/contour.css"), "utf-8"));
   else if (req.url === "/unmin.html") res.writeHead(200, { "content-type": "text/html" }).end(shell("/unmin.js"));
   else if (req.url === "/min.html") res.writeHead(200, { "content-type": "text/html" }).end(shell("/min.js"));
@@ -4363,6 +4367,35 @@ try {
       fail(`palette/tools quartet broke (R20 T-12/15/18/25): ${bad.join(" | ")}`);
     else
       console.log("wc-contract: command-palette opens from its attribute with groups/recents/return value, palette-editor serializes edits with contrast feedback, style-panel's localized actions apply and revert for real, pull-to-refresh is visible and completes on the consumer's call");
+  }
+
+  // ---- family-bundle smoke (R38-I) ---------------------------------------
+  // Every arm above loads the monolith, which inlines the shared core — so a
+  // name missing from SHARED_EXPORTS (renderJsonError/clearJsonError shipped
+  // dead in contour-wc-data.esm.js; every contour-chart render threw) passed
+  // the whole contract. Mount the data family bundle on its own page and
+  // render a chart through it: bars or a named failure.
+  {
+    const famPage = await browser.newPage();
+    const famErrors = [];
+    famPage.on("pageerror", (e) => famErrors.push(String(e).slice(0, 160)));
+    await famPage.goto(`${origin}/control.html`, { waitUntil: "load" });
+    const fam = await famPage.evaluate(async () => {
+      await import("/wc-data.js");
+      const chart = document.createElement("contour-chart");
+      chart.setAttribute("series", '[{"label":"A","type":"bar","values":[1,2,3]}]');
+      document.body.appendChild(chart);
+      await new Promise((r) => setTimeout(r, 400));
+      return { bars: chart.querySelectorAll(".c-chart__bar").length, defined: !!customElements.get("contour-chart") };
+    }).catch((e) => ({ bars: 0, defined: false, error: String(e).slice(0, 160) }));
+    await famPage.close();
+    compared += 3;
+    const famBad = [];
+    if (!fam.defined) famBad.push("contour-chart not defined by the data family bundle");
+    if (!(fam.bars > 0)) famBad.push(`data family chart rendered ${fam.bars} bars${fam.error ? ` (${fam.error})` : ""}`);
+    if (famErrors.length) famBad.push(`family page errors: ${famErrors.slice(0, 2).join(" | ")}`);
+    if (famBad.length) fail(`family-bundle smoke broke (R38-I): ${famBad.join(" | ")}`);
+    else console.log("wc-contract: data family bundle mounts contour-chart and renders bars (SHARED_EXPORTS regression arm)");
   }
 } finally {
   await browser.close();
