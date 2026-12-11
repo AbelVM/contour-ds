@@ -3,7 +3,7 @@
   "name": "contour-landing",
   "type": "registry:style",
   "title": "Contour landing",
-  "description": "Contour landing surface: 244.1 kB of layered CSS, self-contained (the core layer is already inside it), 277 blocks and 337 custom properties declared under src/.",
+  "description": "Contour landing surface: 244.2 kB of layered CSS, self-contained (the core layer is already inside it), 277 blocks and 337 custom properties declared under src/.",
   "registryDependencies": [],
   "files": [
     {
@@ -35,7 +35,7 @@
   "meta": {
     "distribution": "pointer",
     "selfContained": true,
-    "bundleBytes": 249918,
+    "bundleBytes": 250092,
     "shared": [
       {
         "path": "contour.tokens.json",

@@ -1,4 +1,4 @@
-import { setHTML, ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, unwrapBounds, contourId, copyFeedback } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, unwrapBounds, contourId, copyFeedback, readUrlState, writeUrlState } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
@@ -1467,8 +1467,8 @@ class ContourMapSlot extends ContourBase {
   }
   define("contour-map-slot", ContourMapSlot);
 class ContourMapArea extends ContourBase {
-    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src", "fallback"]; }
-    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" }, fallback: { attribute: "fallback" } }; }
+    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src", "fallback", "data-url-state"]; }
+    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" }, fallback: { attribute: "fallback" }, "data-url-state": { attribute: "data-url-state" } }; }
     render() {
       this.classList.add("c-map-area");
       // R31-92: the engine container is styled through `.c-map-slot` (the seam
@@ -1595,7 +1595,29 @@ class ContourMapArea extends ContourBase {
       // The viewport is announced on every moveend so a table, a filter or a
       // minimap can follow the engine without polling getViewport().
       this._emitViewport = () => {
-        this.dispatchEvent(new CustomEvent("contour:map-viewport", { bubbles: true, composed: true, detail: this.getViewport() }));
+        const vp = this.getViewport();
+        this.dispatchEvent(new CustomEvent("contour:map-viewport", { bubbles: true, composed: true, detail: vp }));
+        // R37-058: shareable state URL. Opt-in via data-url-state (param name,
+        // default "map"): viewport as lng,lat,zoom plus the active style.
+        // URL wins on load (restore in attachMap); writes use replaceState.
+        const param = this.getAttribute("data-url-state");
+        if (param !== null && vp) {
+          try {
+            const key = String(param).trim() || "map";
+            const c = vp.center || {};
+            // Bounds-form viewports (getBounds) carry no center/zoom: derive
+            // the center from the box; zoom stays absent rather than invented.
+            const lng = Number(c.lng !== undefined ? c.lng : (c[0] !== undefined ? c[0] : (vp.west + vp.east) / 2));
+            const lat = Number(c.lat !== undefined ? c.lat : (c[1] !== undefined ? c[1] : (vp.south + vp.north) / 2));
+            const zoom = Number(vp.zoom);
+            if (Number.isFinite(lng) && Number.isFinite(lat)) {
+              const patch = { [key]: `${lng.toFixed(5)},${lat.toFixed(5)}${Number.isFinite(zoom) ? "," + zoom.toFixed(2) : ""}` };
+              const style = this.getAttribute("style");
+              if (style) patch[key + "-style"] = style;
+              writeUrlState(patch);
+            }
+          } catch (e) { /* no history API */ }
+        }
       };
       // R31-78: detach the previous engine's listeners and observer before a new
       // engine overwrites `this._map`, so a swapped engine does not leave the old
@@ -1696,6 +1718,29 @@ class ContourMapArea extends ContourBase {
           } catch (e) { this._mapRO = null; }
         }
         this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true, detail: { capabilities: { ...(this._capabilities || {}) } } }));
+        // R37-058: restore shared viewport from the URL hash (URL wins over
+        // the engine's initial view). jumpTo is instant — a shared link must
+        // land on the view, not fly there.
+        {
+          const param = this.getAttribute("data-url-state");
+          if (param !== null && this._map) {
+            try {
+              const key = String(param).trim() || "map";
+              const st = readUrlState();
+              const raw = st && st[key];
+              if (raw) {
+                const parts = String(raw).split(",").map(Number);
+                if (parts.length >= 2 && parts.every(Number.isFinite)) {
+                  const opts = { center: { lng: parts[0], lat: parts[1] } };
+                  if (parts.length >= 3) opts.zoom = parts[2];
+                  if (typeof this.jumpTo === "function") this.jumpTo(opts);
+                  const style = st[key + "-style"];
+                  if (style && style !== this.getAttribute("style")) this.setAttribute("style", style);
+                }
+              }
+            } catch (e) { /* no location */ }
+          }
+        }
         this._emitViewport();
         // R34-160: WebGL context-loss recovery. A lost context is recoverable —
         // the engine restores itself and keeps its viewport/data — so the seam

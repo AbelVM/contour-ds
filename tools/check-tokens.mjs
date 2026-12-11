@@ -58,6 +58,7 @@ const LEDGER = {
   "--combobox-row-height": { action: "wire", task: "R18-33", verified: true, note: "read by JS via getComputedStyle for the virtualized combobox" },
   "--virtual-list-item-height": { action: "wire", task: "R18-33", verified: true, note: "read by JS via getComputedStyle for the virtual list and tree" },
   "--dur-count-up": { action: "wire", task: "R37-115", verified: true, note: "read by JS via getComputedStyle for the KPI count-up duration" },
+  "--color-primary-active": { action: "wire", task: "R37-124", verified: true, note: "public token kept for consumers; shipped buttons derive active at the use site so subtree --color-primary overrides propagate" },
   "--dur-panel-enter": { action: "wire", task: "R37-045", verified: true, note: "public choreography preset (timing contract for consumers); aliases --dur-base" },
   "--dur-panel-exit": { action: "wire", task: "R37-045", verified: true, note: "public choreography preset (timing contract for consumers); aliases --dur-fast" },
 };
@@ -103,7 +104,7 @@ const HOOK_LEDGER = new Set([
   // .c-chart__x-ticks as a percentage inset (host/JS-set hook).
   "--chart-x-pad-left", "--chart-x-pad-right",
   // Batch G (R37-112…122): host/JS-set hooks with fallbacks.
-  "--chart-index", "--drawer-dir", "--sweep-dir", "--progress-pct", "--space-illustration", "--y",
+  "--chart-index", "--drawer-dir", "--sweep-dir", "--progress-pct", "--space-illustration", "--y", "--play-hover-bg",
 ]);
 
 const escapeRe = (s) => s.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");

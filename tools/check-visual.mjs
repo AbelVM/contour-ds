@@ -154,6 +154,41 @@ const STORIES = [
   "contour-compositions-onboarding--gated-wizard",
   "contour-compositions-workflows--edit-settings-and-save",
   "contour-compositions-filterbuilder--empty-result-has-a-way-out",
+  // R36-020 tranche 4 (Batch G remainder): F2/F3 dataviz + spatial composites
+  // and remaining focused forms/content stories.
+  "contour-data-kpi--default",
+  "contour-data-legend--selectable",
+  "contour-data-routepanel--default",
+  "contour-data-timerange--default",
+  "contour-data-virtuallist--windowing",
+  "contour-data-choroplethlegend--default",
+  "contour-data-isolinefield--default",
+  "contour-data-chartcanvas--large-scatter-auto-canvas",
+  "contour-data-chartmorph--morphing",
+  "contour-data-chartpointcursor--line-chart-five-points",
+  "contour-data-chartspec--spec-bar",
+  "contour-data-chartworker--large-dataset",
+  "contour-forms-combobox--multi-select",
+  "contour-forms-field--default",
+  "contour-forms-tagsinput--default",
+  "contour-content-panel--default",
+  "contour-content-recipe--default",
+  "contour-compositions-analysisbar--bar",
+  "contour-compositions-bivariateworkbench--bivariate-workbench",
+  "contour-compositions-controldeck--layer-legend-style",
+  "contour-compositions-crossfilter--crossfilter-brush-table-kpi",
+  "contour-compositions-dataexplorer--explorer-with-time-window",
+  "contour-compositions-journeyplanner--default",
+  "contour-compositions-kpitrend--kpi-trend-row",
+  "contour-compositions-masterdetail--table-to-inspector",
+  "contour-compositions-odsummary--matrix-and-routes",
+  "contour-compositions-opswall--ops-wall",
+  "contour-compositions-savedviewmanager--manager",
+  "contour-compositions-sparklinetable--sparkline-in-table",
+  "contour-compositions-speeddial--default",
+  "contour-compositions-undochrome--undo-redo-buttons-and-keyboard",
+  "contour-compositions-widgetframe--frame",
+  "contour-dashboard-spatialnav--spatial-navigation",
 ];
 
 const THEMES = ["light", "dark"];
@@ -242,6 +277,9 @@ async function capture(outDir) {
   }
   const failures = [];
   let captured = 0;
+  // VISUAL_STORIES: comma-separated story-id filter for tranche captures
+  // (R36-020) — bounds a baseline refresh to the new stories only.
+  const onlyStories = process.env.VISUAL_STORIES ? new Set(process.env.VISUAL_STORIES.split(",").map((s) => s.trim()).filter(Boolean)) : null;
   // R37-096: joint axis needs VISUAL_JOINT_BASE (the Libreship repo's baseline
   // dir, one matrix two repos). Absent → reported skipped, not passed.
   const jointBase = process.env.VISUAL_JOINT_BASE || null;
@@ -259,6 +297,7 @@ async function capture(outDir) {
           ...(axis.context || {}),
         });
         for (const story of axis.stories) {
+          if (onlyStories && !onlyStories.has(story)) continue;
           const page = await context.newPage();
           const url = `${base}/iframe.html?id=${story}&viewMode=story&globals=theme:${theme}`;
           const out = join(outDir, shotName(story, theme, width, axis.id));
@@ -305,7 +344,10 @@ async function main() {
   if (mode !== "verify") validateStoryIds();
   if (mode === "baseline") {
     console.log(`check-visual: generating baseline in ${BASE_DIR}`);
-    rmSync(BASE_DIR, { recursive: true, force: true });
+    // A filtered tranche capture (VISUAL_STORIES) merges into the existing
+    // baseline; only a full capture wipes it. Wiping first and hanging
+    // mid-capture would leave no baseline at all.
+    if (!process.env.VISUAL_STORIES) rmSync(BASE_DIR, { recursive: true, force: true });
     const { captured, failures } = await capture(BASE_DIR);
     console.log(`OK   check-visual baseline: ${captured} screenshots captured`);
     if (failures.length) {
@@ -328,7 +370,7 @@ async function main() {
     // — it is a second name for the same measurement. Prove at least one shot
     // per non-default axis actually differs from its default counterpart.
     const problems = [];
-    for (const axis of AXES.filter(a => a.id)) {
+    for (const axis of AXES.filter(a => a.id && !a.joint)) {
       const forAxis = files.filter(f => f.endsWith(`--${axis.id}.png`));
       if (!forAxis.length) { problems.push(`axis "${axis.id}" has no baseline shots`); continue; }
       const changed = forAxis.some(f => {

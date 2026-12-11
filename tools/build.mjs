@@ -654,6 +654,9 @@ execSync("node tools/gen-a11y.mjs", { cwd: root, stdio: "inherit" });
 // The degradation ladder (R37-128): per-data-block L0–L3 rung declarations,
 // every block validated against the contract (check-degradation re-derives).
 execSync("node tools/gen-degradation.mjs", { cwd: root, stdio: "inherit" });
+// The ::part contract (R37-023): per-wrapper part names derived from
+// shadow.mjs (check-parts re-derives and compares).
+execSync("node tools/gen-parts.mjs", { cwd: root, stdio: "inherit" });
 // SRI manifest (R37-068) runs at the END of the build (below), after every
 // other artifact is written — hashing mid-build would pin stale bytes.
 // The map-wiring layer: how Contour chrome attaches to MapLibre/Mapbox/Leaflet,

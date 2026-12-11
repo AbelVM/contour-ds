@@ -138,8 +138,7 @@ class ContourDropdown extends ContourBase {
         const b = btn();
         if (m && !m.hidden && !this.contains(e.target)) { setMenuOpen(this, m, btn, false, false); if (b) b.setAttribute("aria-expanded", "false"); }
       };
-      document.addEventListener("click", docClick);
-      onDispose(this, () => document.removeEventListener("click", docClick));
+      this.listen(document, "click", docClick);
       onDispose(this, () => disarmMenuReposition(this));
        const keyHandler = (e) => {
         const m = menu(); const b = btn();

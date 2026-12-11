@@ -4,14 +4,14 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 258,
-    "elements": 1001,
+    "blocks": 277,
+    "elements": 1096,
     "variants": 168,
-    "states": 496,
-    "tokens": 3162,
-    "vars": 16,
-    "inputs": 40,
-    "tokensIndexed": 228
+    "states": 535,
+    "tokens": 3322,
+    "vars": 17,
+    "inputs": 47,
+    "tokensIndexed": 229
   },
   "blocks": [
     {
@@ -2128,7 +2128,7 @@
       "sheets": [
         "components-brand.css"
       ],
-      "rules": 5,
+      "rules": 7,
       "elements": [
         "c-brand__name",
         "c-brand__tag"
@@ -2195,7 +2195,8 @@
         "templates": [
           "dashboard",
           "documentation",
-          "landing"
+          "landing",
+          "offline"
         ]
       }
     },
@@ -2279,13 +2280,16 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 3,
+      "rules": 10,
       "elements": [
         "c-brownout__decorative",
         "c-brownout__label"
       ],
       "variants": [],
       "states": [
+        "::after",
+        "::before",
+        "[data-level=\"2\"]",
         "[data-level=\"3\"]"
       ],
       "attributes": [
@@ -2452,12 +2456,13 @@
       "maturity": "complete-widget",
       "sheets": [
         "base.css",
+        "components-brand.css",
         "components-buttons.css",
         "components-misc-contract.css",
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 55,
+      "rules": 57,
       "elements": [],
       "variants": [
         "c-btn--accent",
@@ -2478,6 +2483,7 @@
         ":first-child",
         ":hover",
         ":last-child",
+        ":not(.c-btn--icon)",
         "[aria-busy=\"true\"]",
         "[aria-disabled=\"true\"]",
         "[aria-pressed=\"true\"]",
@@ -2574,8 +2580,6 @@
         "--color-on-danger",
         "--color-on-primary-solid",
         "--color-primary",
-        "--color-primary-active",
-        "--color-primary-hover",
         "--color-primary-soft",
         "--color-primary-solid",
         "--color-primary-text",
@@ -2626,7 +2630,8 @@
           "dashboard",
           "documentation",
           "landing",
-          "map"
+          "map",
+          "offline"
         ]
       }
     },
@@ -3056,7 +3061,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 21,
+      "rules": 24,
       "elements": [
         "c-carousel__dot",
         "c-carousel__dots",
@@ -3065,7 +3070,8 @@
         "c-carousel__slide",
         "c-carousel__slide--media",
         "c-carousel__status",
-        "c-carousel__track"
+        "c-carousel__track",
+        "c-carousel__track--slide"
       ],
       "variants": [],
       "states": [
@@ -3138,6 +3144,7 @@
         "--color-primary",
         "--color-text-muted",
         "--density",
+        "--dur-base",
         "--dur-fast",
         "--ease-out-expo",
         "--ease-standard",
@@ -3161,11 +3168,14 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 6,
+      "rules": 9,
       "elements": [
         "c-catchment__area",
         "c-catchment__center",
+        "c-catchment__empty",
+        "c-catchment__error",
         "c-catchment__label",
+        "c-catchment__loading",
         "c-catchment__tooltip"
       ],
       "variants": [],
@@ -3246,12 +3256,14 @@
         "--color-surface-1",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--font-mono",
         "--radius-md",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--z-tooltip"
@@ -3271,11 +3283,14 @@
         "components-data-dashboard.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 10,
       "elements": [
         "c-category__bar",
+        "c-category__empty",
+        "c-category__error",
         "c-category__item",
         "c-category__label",
+        "c-category__loading",
         "c-category__note",
         "c-category__value"
       ],
@@ -3426,6 +3441,7 @@
         "--space-2xl",
         "--space-2xs",
         "--space-3xs",
+        "--space-md",
         "--space-xs",
         "--type-sm",
         "--type-xs"
@@ -3533,7 +3549,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 99,
+      "rules": 109,
       "elements": [
         "c-chart__annotation",
         "c-chart__axis",
@@ -3552,8 +3568,10 @@
         "c-chart__band--seq-5",
         "c-chart__band--seq-6",
         "c-chart__band--seq-7",
+        "c-chart__band-centre",
         "c-chart__bar",
         "c-chart__bin-label",
+        "c-chart__canvas",
         "c-chart__control",
         "c-chart__data-table",
         "c-chart__empty",
@@ -3570,6 +3588,7 @@
         "c-chart__plot",
         "c-chart__plot--zoomable",
         "c-chart__point",
+        "c-chart__point--cursor",
         "c-chart__tick",
         "c-chart__tooltip",
         "c-chart__x-ticks",
@@ -3586,6 +3605,7 @@
         ":active",
         ":hover",
         ":is",
+        "[aria-current=\"true\"]",
         "[data-axis-title=\"y\"]",
         "[data-context]",
         "[data-cvd=\"achromatopsia\"]",
@@ -3604,15 +3624,18 @@
         "[data-series=\"7\"]",
         "[data-series=\"8\"]",
         "[data-series=\"9\"]",
+        "[data-style=\"band\"]",
         "[data-style=\"line\"]"
       ],
       "attributes": [
         "series",
+        "spec",
         "axis",
         "color",
         "colors",
         "label",
         "legend",
+        "renderer",
         "brownout",
         "brownout-level",
         "empty",
@@ -3637,7 +3660,8 @@
         "title",
         "cache-key",
         "dir",
-        "src"
+        "src",
+        "data-animate"
       ],
       "booleanAttributes": [
         "brush",
@@ -3656,11 +3680,21 @@
         "label",
         "legend",
         "note",
+        "renderer",
         "series",
+        "spec",
         "zoomable"
       ],
       "propertyMetadata": {
         "series": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "spec": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -3701,6 +3735,14 @@
           "json": false
         },
         "legend": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "renderer": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -3799,6 +3841,7 @@
         "--color-text-subtle",
         "--density",
         "--dur-base",
+        "--dur-stagger-step",
         "--ease-out-expo",
         "--font-mono",
         "--radius-xs",
@@ -3817,6 +3860,7 @@
       "vars": [],
       "inputs": [
         "--c",
+        "--chart-index",
         "--chart-x-pad-left",
         "--chart-x-pad-right",
         "--h",
@@ -4330,6 +4374,159 @@
       }
     },
     {
+      "name": "c-choropleth-legend",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 26,
+      "elements": [
+        "c-choropleth-legend__break",
+        "c-choropleth-legend__break-head",
+        "c-choropleth-legend__break-input",
+        "c-choropleth-legend__break-value",
+        "c-choropleth-legend__breaks",
+        "c-choropleth-legend__class",
+        "c-choropleth-legend__class-count",
+        "c-choropleth-legend__class-label",
+        "c-choropleth-legend__classes",
+        "c-choropleth-legend__head",
+        "c-choropleth-legend__histogram",
+        "c-choropleth-legend__histogram-break",
+        "c-choropleth-legend__method",
+        "c-choropleth-legend__methods",
+        "c-choropleth-legend__swatch",
+        "c-choropleth-legend__title"
+      ],
+      "variants": [],
+      "states": [
+        ":active",
+        ":focus-visible",
+        ":hover",
+        "[aria-pressed=\"false\"]"
+      ],
+      "attributes": [
+        "breaks",
+        "classes",
+        "method",
+        "label",
+        "histogram",
+        "min",
+        "max"
+      ],
+      "booleanAttributes": [],
+      "numberAttributes": [
+        "max",
+        "min"
+      ],
+      "defaultValue": null,
+      "controlledProperties": [
+        "breaks",
+        "classes",
+        "histogram",
+        "label",
+        "max",
+        "method",
+        "min"
+      ],
+      "propertyMetadata": {
+        "breaks": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "classes": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "method": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "histogram": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "min": {
+          "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "max": {
+          "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
+      "slots": [],
+      "parts": [],
+      "events": [
+        "contour:break-change",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--chart-seq-5",
+        "--color-border",
+        "--color-focus-ring",
+        "--color-primary",
+        "--color-surface-1",
+        "--color-surface-2",
+        "--color-text-strong",
+        "--color-text-subtle",
+        "--dur-fast",
+        "--ease-standard",
+        "--font-mono",
+        "--radius-md",
+        "--radius-sm",
+        "--space-2xs",
+        "--space-sm",
+        "--space-xs",
+        "--type-micro",
+        "--type-sm",
+        "--type-xs",
+        "--weight-semibold"
+      ],
+      "vars": [],
+      "inputs": [
+        "--c"
+      ],
+      "renderedIn": {
+        "guide": true,
+        "templates": []
+      }
+    },
+    {
       "name": "c-cluster",
       "maturity": "primitive",
       "sheets": [
@@ -4363,7 +4560,8 @@
       "renderedIn": {
         "guide": true,
         "templates": [
-          "dashboard"
+          "dashboard",
+          "offline"
         ]
       }
     },
@@ -6099,9 +6297,10 @@
       "sheets": [
         "components-landing.css"
       ],
-      "rules": 6,
+      "rules": 8,
       "elements": [
         "c-cta__actions",
+        "c-cta__error",
         "c-cta__text",
         "c-cta__title"
       ],
@@ -6159,6 +6358,7 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
+        "--color-danger-text",
         "--color-primary",
         "--color-surface-1",
         "--color-text-muted",
@@ -6181,6 +6381,68 @@
         "guide": true,
         "templates": [
           "landing"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-chart-plot",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-chart-svg",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
         ]
       }
     },
@@ -6273,7 +6535,7 @@
       "sheets": [
         "patterns.css"
       ],
-      "rules": 1,
+      "rules": 2,
       "elements": [],
       "variants": [],
       "states": [],
@@ -6322,6 +6584,102 @@
       }
     },
     {
+      "name": "c-dash-main",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--space-2xl",
+        "--space-lg"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-map",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": true,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-scale-line",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
       "name": "c-dash-shell",
       "maturity": "composition",
       "sheets": [
@@ -6332,7 +6690,8 @@
       "variants": [],
       "states": [],
       "attributes": [
-        "title"
+        "title",
+        "data-url-state"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
@@ -6356,7 +6715,9 @@
       "parts": [
         "dash-shell"
       ],
-      "events": [],
+      "events": [
+        "contour:dash-state-restore"
+      ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
@@ -6370,15 +6731,78 @@
       }
     },
     {
+      "name": "c-dash-table-wrap",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-threshold",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
       "name": "c-dash-toolbar",
       "maturity": "composition",
       "sheets": [
         "patterns.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 13,
       "elements": [
         "c-dash-toolbar__actions",
+        "c-dash-toolbar__error",
         "c-dash-toolbar__title"
       ],
       "variants": [],
@@ -6429,6 +6853,7 @@
         "--border-width-thick",
         "--color-border",
         "--color-canvas",
+        "--color-danger-text",
         "--color-surface-1",
         "--color-text-strong",
         "--font-display",
@@ -6462,9 +6887,12 @@
       "states": [],
       "attributes": [
         "cols",
-        "gap"
+        "gap",
+        "data-spatial-nav"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "data-spatial-nav"
+      ],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
@@ -7809,7 +8237,7 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 14,
+      "rules": 16,
       "elements": [
         "c-disclosure__body",
         "c-disclosure__icon",
@@ -7818,6 +8246,7 @@
       "variants": [],
       "states": [
         "::-webkit-details-marker",
+        "::details-content",
         "::marker",
         ":not([open])",
         "[open]"
@@ -8050,9 +8479,10 @@
       "maturity": "composition",
       "sheets": [
         "components-docs.css",
-        "components-misc-contract.css"
+        "components-misc-contract.css",
+        "patterns.css"
       ],
-      "rules": 37,
+      "rules": 39,
       "elements": [
         "c-docs-nav__badge",
         "c-docs-nav__chevron",
@@ -8064,7 +8494,9 @@
         "c-docs-nav__link--nested",
         "c-docs-nav__list",
         "c-docs-nav__list--nested",
-        "c-docs-nav__loading"
+        "c-docs-nav__loading",
+        "c-docs-nav__pager-arrow",
+        "c-docs-nav__pager-arrow--flip"
       ],
       "variants": [],
       "states": [
@@ -8282,11 +8714,14 @@
         "components-data-dashboard.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 20,
       "elements": [
         "c-donut__center",
+        "c-donut__empty",
+        "c-donut__error",
         "c-donut__item",
         "c-donut__list",
+        "c-donut__loading",
         "c-donut__note",
         "c-donut__ring",
         "c-donut__slice",
@@ -8407,16 +8842,19 @@
       "tokens": [
         "--chart-1",
         "--color-surface-1",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--dur-base",
         "--dur-fast",
+        "--dur-stagger-step",
         "--ease-out-expo",
         "--ease-standard",
         "--font-display",
         "--radius-xs",
         "--space-2xs",
         "--space-3xs",
+        "--space-md",
         "--space-xs",
         "--type-h3",
         "--type-lg",
@@ -8428,7 +8866,8 @@
         "--donut-stroke-width"
       ],
       "inputs": [
-        "--c"
+        "--c",
+        "--chart-index"
       ],
       "renderedIn": {
         "guide": true,
@@ -8720,7 +9159,7 @@
         "components-data-widgets.css",
         "utilities.css"
       ],
-      "rules": 20,
+      "rules": 21,
       "elements": [
         "c-drawer__body",
         "c-drawer__close",
@@ -8736,6 +9175,7 @@
         ":focus-visible",
         ":hover",
         ":popover-open",
+        "[dir=\"rtl\"]",
         "[hidden]"
       ],
       "attributes": [
@@ -8815,6 +9255,7 @@
         "--color-text-subtle",
         "--density",
         "--dur-base",
+        "--dur-fast",
         "--ease-out-expo",
         "--ease-standard",
         "--font-display",
@@ -8832,7 +9273,9 @@
         "--weight-semibold",
         "--z-drawer"
       ],
-      "vars": [],
+      "vars": [
+        "--drawer-dir"
+      ],
       "inputs": [],
       "renderedIn": {
         "guide": true,
@@ -9070,7 +9513,8 @@
         "label",
         "title",
         "color",
-        "empty"
+        "empty",
+        "path"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
@@ -9078,6 +9522,7 @@
       "controlledProperties": [
         "color",
         "label",
+        "path",
         "points",
         "series",
         "title",
@@ -9131,6 +9576,14 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "path": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [
@@ -9168,7 +9621,7 @@
         "components-misc-feedback.css",
         "utilities.css"
       ],
-      "rules": 24,
+      "rules": 31,
       "elements": [
         "c-empty__icon",
         "c-empty__illustration",
@@ -9308,7 +9761,9 @@
         "--weight-semibold"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--space-illustration"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -9503,7 +9958,7 @@
         "components-misc-inputs.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [],
       "variants": [
         "c-fab--flow"
@@ -9794,11 +10249,12 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 10,
+      "rules": 11,
       "elements": [
         "c-feature-inspector__action",
         "c-feature-inspector__actions",
         "c-feature-inspector__body",
+        "c-feature-inspector__error",
         "c-feature-inspector__field",
         "c-feature-inspector__head",
         "c-feature-inspector__label",
@@ -9891,6 +10347,7 @@
       "tokens": [
         "--color-border",
         "--color-border-subtle",
+        "--color-danger-text",
         "--color-surface-1",
         "--color-text",
         "--color-text-muted",
@@ -11474,6 +11931,70 @@
       }
     },
     {
+      "name": "c-gesture-hints",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-misc-widgets.css"
+      ],
+      "rules": 10,
+      "elements": [
+        "c-gesture-hints__dismiss",
+        "c-gesture-hints__icon",
+        "c-gesture-hints__item",
+        "c-gesture-hints__list"
+      ],
+      "variants": [],
+      "states": [
+        ":active",
+        ":focus-visible",
+        ":hover",
+        "[hidden]"
+      ],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border",
+        "--color-border-strong",
+        "--color-focus-ring",
+        "--color-surface-2",
+        "--color-surface-3",
+        "--color-text",
+        "--color-text-muted",
+        "--dur-base",
+        "--dur-fast",
+        "--ease-out-expo",
+        "--ease-standard",
+        "--focus-width",
+        "--icon-md",
+        "--radius-md",
+        "--radius-sm",
+        "--shadow-md",
+        "--space-2xs",
+        "--space-3xs",
+        "--space-md",
+        "--space-sm",
+        "--space-xs",
+        "--type-sm",
+        "--type-xs",
+        "--z-tooltip"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-header",
       "maturity": "composition",
       "sheets": [
@@ -11481,7 +12002,7 @@
         "components-brand.css",
         "utilities.css"
       ],
-      "rules": 26,
+      "rules": 31,
       "elements": [
         "c-header__actions",
         "c-header__inner",
@@ -11495,6 +12016,7 @@
         ".is-open",
         ":focus-visible",
         ":hover",
+        ":not(.c-btn--icon)",
         "[aria-current=\"true\"]"
       ],
       "attributes": [
@@ -11552,6 +12074,7 @@
         "--color-surface-2",
         "--color-text-muted",
         "--color-text-strong",
+        "--container-xl",
         "--density",
         "--dur-base",
         "--dur-fast",
@@ -11580,7 +12103,8 @@
         "templates": [
           "dashboard",
           "documentation",
-          "landing"
+          "landing",
+          "offline"
         ]
       }
     },
@@ -11591,11 +12115,14 @@
         "components-data-charts.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 19,
       "elements": [
         "c-heatmap__cell",
+        "c-heatmap__empty",
+        "c-heatmap__error",
         "c-heatmap__legend",
         "c-heatmap__legend-bar",
+        "c-heatmap__loading",
         "c-heatmap__tooltip"
       ],
       "variants": [],
@@ -11709,6 +12236,7 @@
         "--color-surface-1",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--dur-fast",
@@ -11717,6 +12245,7 @@
         "--radius-pill",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--type-xs",
@@ -12545,10 +13074,13 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 9,
+      "rules": 12,
       "elements": [
         "c-isochrone__center",
+        "c-isochrone__empty",
+        "c-isochrone__error",
         "c-isochrone__label",
+        "c-isochrone__loading",
         "c-isochrone__ring",
         "c-isochrone__ring--10min",
         "c-isochrone__ring--15min",
@@ -12634,14 +13166,81 @@
         "--color-surface-1",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--color-text-subtle",
         "--radius-md",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--type-xs",
         "--z-tooltip"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-isoline-field",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css",
+        "components-data-widgets.css"
+      ],
+      "rules": 8,
+      "elements": [
+        "c-isoline-field__svg"
+      ],
+      "variants": [],
+      "states": [
+        ":is",
+        "[brownout-level=\"2\"]",
+        "[data-level=\"2\"]",
+        "[data-level=\"3\"]"
+      ],
+      "attributes": [
+        "seed",
+        "levels"
+      ],
+      "booleanAttributes": [],
+      "numberAttributes": [
+        "levels",
+        "seed"
+      ],
+      "defaultValue": null,
+      "controlledProperties": [
+        "levels",
+        "seed"
+      ],
+      "propertyMetadata": {
+        "seed": {
+          "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "levels": {
+          "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border-strong"
       ],
       "vars": [],
       "inputs": [],
@@ -12717,8 +13316,9 @@
         "components-data-maps.css",
         "utilities.css"
       ],
-      "rules": 25,
+      "rules": 27,
       "elements": [
+        "c-kpi__count",
         "c-kpi__empty",
         "c-kpi__error",
         "c-kpi__foot",
@@ -12760,9 +13360,12 @@
         "polarity",
         "delta-tone",
         "cache-key",
-        "no-cache"
+        "no-cache",
+        "count-up"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "count-up"
+      ],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
@@ -13031,6 +13634,48 @@
       }
     },
     {
+      "name": "c-landing-field",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 3,
+      "elements": [
+        "c-landing-field__readout"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--border-width",
+        "--color-border",
+        "--color-surface-1",
+        "--color-surface-2",
+        "--radius-lg",
+        "--radius-md",
+        "--space-2xs",
+        "--space-sm"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "landing"
+        ]
+      }
+    },
+    {
       "name": "c-landing-hero",
       "maturity": "complete-widget",
       "sheets": [
@@ -13143,12 +13788,43 @@
       }
     },
     {
+      "name": "c-landing-steps",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": true,
+        "templates": [
+          "landing"
+        ]
+      }
+    },
+    {
       "name": "c-layer-panel",
       "maturity": "complete-widget",
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 23,
+      "rules": 24,
       "elements": [
         "c-layer-panel__caption",
         "c-layer-panel__duplicate",
@@ -13169,6 +13845,7 @@
       ],
       "variants": [],
       "states": [
+        ".is-out-of-range",
         ":hover"
       ],
       "attributes": [
@@ -13240,6 +13917,7 @@
         "contour:layer-remove",
         "contour:layer-rename",
         "contour:layer-reorder",
+        "contour:layer-time",
         "contour:layer-visibility",
         "contour:layer-zoom"
       ],
@@ -13827,17 +14505,23 @@
       "attributes": [
         "label",
         "state",
-        "live"
+        "live",
+        "wake-lock",
+        "unread"
       ],
       "booleanAttributes": [
-        "live"
+        "live",
+        "wake-lock"
       ],
-      "numberAttributes": [],
+      "numberAttributes": [
+        "unread"
+      ],
       "defaultValue": null,
       "controlledProperties": [
         "label",
         "live",
-        "state"
+        "state",
+        "unread"
       ],
       "propertyMetadata": {
         "label": {
@@ -13858,6 +14542,14 @@
         },
         "live": {
           "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "unread": {
+          "type": "number",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -13995,12 +14687,14 @@
       "name": "c-map-area",
       "maturity": "complete-widget",
       "sheets": [
-        "components-data-maps.css"
+        "components-data-maps.css",
+        "patterns.css"
       ],
-      "rules": 3,
+      "rules": 5,
       "elements": [],
       "variants": [],
       "states": [
+        ":fullscreen",
         "[data-map]"
       ],
       "attributes": [
@@ -14011,7 +14705,8 @@
         "style",
         "style-name",
         "src",
-        "fallback"
+        "fallback",
+        "data-url-state"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
@@ -14063,11 +14758,13 @@
         "map-area"
       ],
       "events": [
+        "contour:elevation-marker",
         "contour:error",
         "contour:layer-reorder",
         "contour:map-attach",
         "contour:map-control",
         "contour:map-detach",
+        "contour:map-fullscreen",
         "contour:map-ready",
         "contour:map-style",
         "contour:map-viewport"
@@ -14087,32 +14784,86 @@
       }
     },
     {
+      "name": "c-map-deck",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 4,
+      "elements": [
+        "c-map-deck__body",
+        "c-map-deck__section"
+      ],
+      "variants": [],
+      "states": [
+        ":last-child"
+      ],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--border-width",
+        "--color-border",
+        "--color-surface-1",
+        "--radius-md",
+        "--space-3xl",
+        "--space-sm"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-map-footer",
       "maturity": "complete-widget",
       "sheets": [
         "components-data-maps.css",
         "components-misc-contract.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [
-        "c-map-footer__brand"
+        "c-map-footer__brand",
+        "c-map-footer__chip"
       ],
       "variants": [],
       "states": [
         ":focus-visible"
       ],
       "attributes": [
-        "brand"
+        "brand",
+        "dropped"
       ],
       "booleanAttributes": [],
-      "numberAttributes": [],
+      "numberAttributes": [
+        "dropped"
+      ],
       "defaultValue": null,
       "controlledProperties": [
-        "brand"
+        "brand",
+        "dropped"
       ],
       "propertyMetadata": {
         "brand": {
           "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "dropped": {
+          "type": "number",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -14131,11 +14882,15 @@
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-border-subtle",
         "--color-surface-1",
+        "--color-surface-2",
         "--color-text-muted",
         "--density",
+        "--radius-pill",
         "--space-2xs",
         "--space-sm",
+        "--type-xs",
         "--weight-medium"
       ],
       "vars": [],
@@ -14315,8 +15070,10 @@
         "components-data-maps.css",
         "utilities.css"
       ],
-      "rules": 8,
-      "elements": [],
+      "rules": 14,
+      "elements": [
+        "c-map-panel__handle"
+      ],
       "variants": [
         "c-map-panel--bottom",
         "c-map-panel--left",
@@ -14324,7 +15081,9 @@
         "c-map-panel--top"
       ],
       "states": [
-        ":has"
+        ":has",
+        "[data-snap=\"full\"]",
+        "[data-snap=\"peek\"]"
       ],
       "attributes": [
         "title"
@@ -14356,9 +15115,13 @@
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-border-strong",
         "--color-surface-1",
         "--density",
+        "--dur-base",
+        "--ease-standard",
         "--radius-md",
+        "--radius-pill",
         "--shadow-lg",
         "--space-2xs",
         "--space-lg",
@@ -14500,6 +15263,43 @@
       "renderedIn": {
         "guide": true,
         "templates": []
+      }
+    },
+    {
+      "name": "c-map-shell",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 8,
+      "elements": [
+        "c-map-shell__panel"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border",
+        "--color-surface-1",
+        "--space-md"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "map"
+        ]
       }
     },
     {
@@ -14691,7 +15491,8 @@
         "templates": [
           "dashboard",
           "documentation",
-          "landing"
+          "landing",
+          "offline"
         ]
       }
     },
@@ -15622,7 +16423,8 @@
       "renderedIn": {
         "guide": true,
         "templates": [
-          "dashboard"
+          "dashboard",
+          "offline"
         ]
       }
     },
@@ -16153,10 +16955,13 @@
         "components-data-charts.css",
         "utilities.css"
       ],
-      "rules": 11,
+      "rules": 14,
       "elements": [
         "c-pivot__aggregate",
+        "c-pivot__empty",
+        "c-pivot__error",
         "c-pivot__filter",
+        "c-pivot__loading",
         "c-pivot__toolbar"
       ],
       "variants": [],
@@ -16276,10 +17081,12 @@
         "--color-border",
         "--color-surface-1",
         "--color-surface-2",
+        "--color-text-muted",
         "--density",
         "--font-mono",
         "--space-2xs",
         "--space-3xs",
+        "--space-md",
         "--type-micro",
         "--type-sm"
       ],
@@ -16331,7 +17138,9 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
-        "templates": []
+        "templates": [
+          "landing"
+        ]
       }
     },
     {
@@ -16414,6 +17223,48 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-presence",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-display.css"
+      ],
+      "rules": 2,
+      "elements": [
+        "c-presence__cursor"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-on-primary",
+        "--color-primary",
+        "--radius-pill",
+        "--space-2xs",
+        "--space-3xs",
+        "--type-micro",
+        "--weight-semibold"
+      ],
+      "vars": [],
+      "inputs": [
+        "--x",
+        "--y"
+      ],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -16729,7 +17580,8 @@
       ],
       "vars": [],
       "inputs": [
-        "--progress"
+        "--progress",
+        "--progress-pct"
       ],
       "renderedIn": {
         "guide": true,
@@ -17895,9 +18747,10 @@
       "name": "c-readout",
       "maturity": "complete-widget",
       "sheets": [
-        "components-cards.css"
+        "components-cards.css",
+        "patterns.css"
       ],
-      "rules": 25,
+      "rules": 27,
       "elements": [
         "c-readout__empty",
         "c-readout__error",
@@ -18541,6 +19394,111 @@
       }
     },
     {
+      "name": "c-route-panel",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 19,
+      "elements": [
+        "c-route-panel__head",
+        "c-route-panel__leg",
+        "c-route-panel__leg-label",
+        "c-route-panel__leg-main",
+        "c-route-panel__leg-meta",
+        "c-route-panel__legs",
+        "c-route-panel__mode",
+        "c-route-panel__step",
+        "c-route-panel__step-distance",
+        "c-route-panel__steps",
+        "c-route-panel__summary",
+        "c-route-panel__title"
+      ],
+      "variants": [],
+      "states": [
+        ".is-active",
+        ":active",
+        ":focus-visible",
+        ":hover",
+        "[hidden]"
+      ],
+      "attributes": [
+        "legs",
+        "label",
+        "summary"
+      ],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [
+        "label",
+        "legs",
+        "summary"
+      ],
+      "propertyMetadata": {
+        "legs": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "summary": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
+      "slots": [],
+      "parts": [],
+      "events": [
+        "contour:route-select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border",
+        "--color-focus-ring",
+        "--color-surface-1",
+        "--color-surface-2",
+        "--color-text-strong",
+        "--color-text-subtle",
+        "--dur-fast",
+        "--ease-standard",
+        "--radius-md",
+        "--radius-pill",
+        "--radius-sm",
+        "--space-2xs",
+        "--space-3xs",
+        "--space-lg",
+        "--space-sm",
+        "--space-xs",
+        "--type-micro",
+        "--type-sm",
+        "--type-xs",
+        "--weight-medium",
+        "--weight-semibold"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": true,
+        "templates": []
+      }
+    },
+    {
       "name": "c-row",
       "maturity": "primitive",
       "sheets": [
@@ -18573,7 +19531,8 @@
       "renderedIn": {
         "guide": true,
         "templates": [
-          "landing"
+          "landing",
+          "map"
         ]
       }
     },
@@ -18970,7 +19929,8 @@
           "dashboard",
           "documentation",
           "landing",
-          "map"
+          "map",
+          "offline"
         ]
       }
     },
@@ -19338,8 +20298,9 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 23,
+      "rules": 33,
       "elements": [
+        "c-segmented__indicator",
         "c-segmented__option"
       ],
       "variants": [],
@@ -19347,6 +20308,7 @@
         "::-webkit-scrollbar",
         ":active",
         ":disabled",
+        ":has(.c-segmented__indicator)",
         ":has(> input[type=\"radio\"])",
         ":has(> input[type=\"radio\"]:checked)",
         ":has(> input[type=\"radio\"]:focus-visible)",
@@ -19438,6 +20400,7 @@
         "--color-text-strong",
         "--control-height",
         "--dur-fast",
+        "--ease-out-expo",
         "--ease-standard",
         "--focus-width",
         "--icon-sm",
@@ -20541,7 +21504,7 @@
         "components-misc-feedback.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 16,
       "elements": [],
       "variants": [
         "c-skeleton--circle",
@@ -20554,7 +21517,8 @@
       ],
       "states": [
         "::after",
-        ":last-child"
+        ":last-child",
+        "[dir=\"rtl\"]"
       ],
       "attributes": [
         "size",
@@ -20957,11 +21921,14 @@
       "sheets": [
         "components-data-dashboard.css"
       ],
-      "rules": 5,
+      "rules": 8,
       "elements": [
         "c-sparkline__area",
         "c-sparkline__dot",
+        "c-sparkline__empty",
+        "c-sparkline__error",
         "c-sparkline__line",
+        "c-sparkline__loading",
         "c-sparkline__tooltip"
       ],
       "variants": [],
@@ -21022,9 +21989,11 @@
         "--color-primary",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--density",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--z-tooltip"
@@ -21277,6 +22246,61 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-speed-dial",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-misc-inputs.css"
+      ],
+      "rules": 15,
+      "elements": [
+        "c-speed-dial__action",
+        "c-speed-dial__actions"
+      ],
+      "variants": [],
+      "states": [
+        ".is-open",
+        ":focus-visible",
+        "[data-open=\"true\"]"
+      ],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border",
+        "--color-focus-ring",
+        "--color-surface-1",
+        "--color-text",
+        "--dur-fast",
+        "--ease-out-expo",
+        "--ease-standard",
+        "--focus-width",
+        "--icon-sm",
+        "--radius-md",
+        "--shadow-md",
+        "--space-2xs",
+        "--space-md",
+        "--space-sm",
+        "--space-xs",
+        "--target-control",
+        "--type-sm",
+        "--weight-medium"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -21608,8 +22632,11 @@
       "sheets": [
         "components-data-charts.css"
       ],
-      "rules": 7,
+      "rules": 10,
       "elements": [
+        "c-stacked-bar__empty",
+        "c-stacked-bar__error",
+        "c-stacked-bar__loading",
         "c-stacked-bar__segment",
         "c-stacked-bar__segment--zero",
         "c-stacked-bar__track",
@@ -21702,10 +22729,12 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
+        "--color-text-muted",
         "--color-text-subtle",
         "--color-track",
         "--density",
-        "--radius-sm"
+        "--radius-sm",
+        "--space-md"
       ],
       "vars": [],
       "inputs": [],
@@ -22256,9 +23285,10 @@
       "name": "c-style-panel",
       "maturity": "complete-widget",
       "sheets": [
+        "components-data-maps.css",
         "components-misc-overlays.css"
       ],
-      "rules": 17,
+      "rules": 22,
       "elements": [
         "c-style-panel__actions",
         "c-style-panel__body",
@@ -22269,12 +23299,18 @@
         "c-style-panel__name",
         "c-style-panel__opacity",
         "c-style-panel__palette",
+        "c-style-panel__pitch",
         "c-style-panel__property",
         "c-style-panel__row",
+        "c-style-panel__terrain",
         "c-style-panel__title"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible",
+        ":hover",
+        "[aria-pressed=\"true\"]"
+      ],
       "attributes": [
         "title",
         "layers",
@@ -22286,9 +23322,13 @@
         "opacity",
         "n",
         "colors",
-        "property"
+        "property",
+        "pitch",
+        "terrain"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "terrain"
+      ],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
@@ -22297,6 +23337,8 @@
         "layers",
         "opacity",
         "palette",
+        "pitch",
+        "terrain",
         "title"
       ],
       "propertyMetadata": {
@@ -22347,6 +23389,22 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "pitch": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "terrain": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [],
@@ -22354,16 +23412,25 @@
       "events": [
         "contour:break-change",
         "contour:layer-opacity",
+        "contour:map-control",
         "contour:style-resolved"
       ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-focus-ring",
         "--color-primary",
+        "--color-primary-soft",
+        "--color-primary-text",
         "--color-surface-1",
+        "--color-surface-2",
+        "--color-surface-3",
+        "--color-text",
         "--density",
+        "--focus-width",
         "--radius-md",
+        "--radius-sm",
         "--radius-xs",
         "--space-2xs",
         "--space-md",
@@ -22371,6 +23438,7 @@
         "--space-xs",
         "--target-option",
         "--type-sm",
+        "--type-xs",
         "--weight-semibold"
       ],
       "vars": [],
@@ -22772,6 +23840,54 @@
       }
     },
     {
+      "name": "c-sync-maps",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 3,
+      "elements": [
+        "c-sync-maps__readout"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "label"
+      ],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [
+        "label"
+      ],
+      "propertyMetadata": {
+        "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-text-subtle",
+        "--space-sm",
+        "--type-xs"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-table",
       "maturity": "complete-widget",
       "sheets": [
@@ -22782,10 +23898,13 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 61,
+      "rules": 64,
       "elements": [
         "c-table__actions",
+        "c-table__empty",
+        "c-table__error",
         "c-table__filter-input",
+        "c-table__loading",
         "c-table__number",
         "c-table__pagination",
         "c-table__pinned",
@@ -23047,7 +24166,8 @@
         "orientation",
         "closable",
         "cache-key",
-        "no-cache"
+        "no-cache",
+        "data-url-state"
       ],
       "booleanAttributes": [
         "closable",
@@ -23438,6 +24558,137 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-temporal-deck",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 7,
+      "elements": [
+        "c-temporal-deck__bar",
+        "c-temporal-deck__next",
+        "c-temporal-deck__play",
+        "c-temporal-deck__prev",
+        "c-temporal-deck__readout",
+        "c-temporal-deck__status"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "label",
+        "value",
+        "min",
+        "max",
+        "step",
+        "loop",
+        "speed",
+        "time-format"
+      ],
+      "booleanAttributes": [
+        "loop"
+      ],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [
+        "label",
+        "loop",
+        "max",
+        "min",
+        "speed",
+        "step",
+        "timeFormat",
+        "value"
+      ],
+      "propertyMetadata": {
+        "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "value": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "min": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "max": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "step": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "loop": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "speed": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "timeFormat": {
+          "attribute": "time-format",
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border",
+        "--color-surface-1",
+        "--color-text-subtle",
+        "--font-mono",
+        "--radius-md",
+        "--space-2xs",
+        "--space-xs",
+        "--type-xs"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -24152,11 +25403,14 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 22,
+      "rules": 25,
       "elements": [
         "c-time-series__axis",
         "c-time-series__bar",
+        "c-time-series__empty",
+        "c-time-series__error",
         "c-time-series__line",
+        "c-time-series__loading",
         "c-time-series__note",
         "c-time-series__plot",
         "c-time-series__point",
@@ -24282,6 +25536,7 @@
         "--font-mono",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--type-xs",
@@ -24551,7 +25806,6 @@
         "--color-border",
         "--color-on-primary",
         "--color-primary",
-        "--color-primary-hover",
         "--color-primary-soft",
         "--color-primary-text",
         "--color-surface-1",
@@ -24579,10 +25833,13 @@
         "components-misc-atoms.css",
         "components-misc-contract.css"
       ],
-      "rules": 9,
+      "rules": 12,
       "elements": [
+        "c-timeline__empty",
+        "c-timeline__error",
         "c-timeline__item",
         "c-timeline__list",
+        "c-timeline__loading",
         "c-timeline__text",
         "c-timeline__time",
         "c-timeline__title"
@@ -26054,6 +27311,10 @@
     "--basalt-950": [
       "c-theme-scope"
     ],
+    "--border-width": [
+      "c-landing-field",
+      "c-map-deck"
+    ],
     "--border-width-thick": [
       "c-accordion",
       "c-affordance",
@@ -26287,6 +27548,7 @@
     ],
     "--chart-seq-5": [
       "c-chart",
+      "c-choropleth-legend",
       "c-heatmap",
       "c-legend"
     ],
@@ -26385,6 +27647,7 @@
       "c-catchment",
       "c-changelog",
       "c-chip",
+      "c-choropleth-legend",
       "c-code",
       "c-code-tabs",
       "c-color-picker",
@@ -26421,20 +27684,24 @@
       "c-flow-map",
       "c-footer",
       "c-gauge",
+      "c-gesture-hints",
       "c-heatmap",
       "c-hover-card",
       "c-install",
       "c-isochrone",
       "c-kbd",
       "c-kpi",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-deck",
       "c-map-footer",
       "c-map-legend",
       "c-map-panel",
       "c-map-popup",
+      "c-map-shell",
       "c-map-slot",
       "c-measure",
       "c-metrics",
@@ -26452,6 +27719,7 @@
       "c-recipe",
       "c-reference-rule",
       "c-resizable",
+      "c-route-panel",
       "c-saved-view",
       "c-scale-bar",
       "c-search-trigger",
@@ -26462,6 +27730,7 @@
       "c-small-multiples",
       "c-sortable-list",
       "c-spatial-filter",
+      "c-speed-dial",
       "c-split-button",
       "c-split-map",
       "c-split-view",
@@ -26475,6 +27744,7 @@
       "c-tabs",
       "c-tag",
       "c-tags-input",
+      "c-temporal-deck",
       "c-testimonial",
       "c-time-slider",
       "c-timeline",
@@ -26490,7 +27760,10 @@
       "c-command",
       "c-dialog",
       "c-file-upload",
+      "c-gesture-hints",
+      "c-isoline-field",
       "c-landing-hero",
+      "c-map-panel",
       "c-menu",
       "c-pager",
       "c-range-scale",
@@ -26519,6 +27792,7 @@
       "c-header",
       "c-input",
       "c-landing-hero",
+      "c-map-footer",
       "c-menu",
       "c-panel",
       "c-readout",
@@ -26635,6 +27909,8 @@
       "c-chart",
       "c-check",
       "c-color-picker",
+      "c-cta",
+      "c-dash-toolbar",
       "c-data-quality",
       "c-date-picker",
       "c-delta",
@@ -26644,6 +27920,7 @@
       "c-dot",
       "c-empty",
       "c-error-boundary",
+      "c-feature-inspector",
       "c-field",
       "c-field-group",
       "c-filter-pill",
@@ -26685,18 +27962,23 @@
       "c-brush",
       "c-chart",
       "c-check",
+      "c-choropleth-legend",
       "c-code-tabs",
       "c-command",
       "c-drag-handle",
       "c-filter-bar",
+      "c-gesture-hints",
       "c-map-legend",
       "c-map-slot",
       "c-radio",
+      "c-route-panel",
       "c-scale-bar",
       "c-scheme-toggle",
       "c-segmented",
       "c-sidebar",
       "c-small-multiples",
+      "c-speed-dial",
+      "c-style-panel",
       "c-switch",
       "c-tabs",
       "c-version"
@@ -26744,6 +28026,7 @@
       "c-command",
       "c-fab",
       "c-pagination",
+      "c-presence",
       "c-segmented",
       "c-skip-link",
       "c-stepper",
@@ -26772,6 +28055,7 @@
       "c-category",
       "c-check",
       "c-chip",
+      "c-choropleth-legend",
       "c-code-tabs",
       "c-command",
       "c-comparison",
@@ -26804,6 +28088,7 @@
       "c-notification-center",
       "c-pagination",
       "c-plate",
+      "c-presence",
       "c-price",
       "c-progress",
       "c-prose",
@@ -26839,13 +28124,6 @@
       "c-tour",
       "c-version"
     ],
-    "--color-primary-active": [
-      "c-btn"
-    ],
-    "--color-primary-hover": [
-      "c-btn",
-      "c-time-slider"
-    ],
     "--color-primary-soft": [
       "c-activity-feed",
       "c-avatar",
@@ -26869,6 +28147,7 @@
       "c-mark",
       "c-recipe",
       "c-steps",
+      "c-style-panel",
       "c-style-switcher",
       "c-tag",
       "c-time-slider"
@@ -26906,6 +28185,7 @@
       "c-recipe",
       "c-showcase",
       "c-steps",
+      "c-style-panel",
       "c-style-switcher",
       "c-table",
       "c-tag",
@@ -26992,6 +28272,7 @@
       "c-chart",
       "c-check",
       "c-chip",
+      "c-choropleth-legend",
       "c-color-picker",
       "c-column-picker",
       "c-combobox",
@@ -27028,15 +28309,18 @@
       "c-input-group",
       "c-isochrone",
       "c-kpi",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
       "c-live-badge",
+      "c-map-deck",
       "c-map-footer",
       "c-map-legend",
       "c-map-panel",
       "c-map-popup",
+      "c-map-shell",
       "c-map-slot",
       "c-measure",
       "c-menu",
@@ -27050,6 +28334,7 @@
       "c-price",
       "c-radio",
       "c-range",
+      "c-route-panel",
       "c-saved-view",
       "c-scheme-toggle",
       "c-search-trigger",
@@ -27063,6 +28348,7 @@
       "c-small-multiples",
       "c-sortable-list",
       "c-spatial-filter",
+      "c-speed-dial",
       "c-split-map",
       "c-split-view",
       "c-streaming-chart",
@@ -27072,6 +28358,7 @@
       "c-table",
       "c-table-wrap",
       "c-tabs",
+      "c-temporal-deck",
       "c-testimonial",
       "c-textarea",
       "c-time-series",
@@ -27092,6 +28379,7 @@
       "c-brush",
       "c-btn",
       "c-card",
+      "c-choropleth-legend",
       "c-combobox",
       "c-command",
       "c-datamark",
@@ -27102,15 +28390,18 @@
       "c-filter-pill",
       "c-flag",
       "c-geocoder",
+      "c-gesture-hints",
       "c-header",
       "c-hexbin",
       "c-input",
       "c-kbd",
       "c-kpi",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-footer",
       "c-map-popup",
       "c-menu",
       "c-notification-center",
@@ -27123,6 +28414,7 @@
       "c-recipe",
       "c-reference-rule",
       "c-resizable",
+      "c-route-panel",
       "c-saved-view",
       "c-scheme-toggle",
       "c-search-trigger",
@@ -27131,6 +28423,7 @@
       "c-sidebar",
       "c-sortable-list",
       "c-spatial-filter",
+      "c-style-panel",
       "c-swatch",
       "c-table",
       "c-tag",
@@ -27151,6 +28444,7 @@
       "c-draggable",
       "c-drawer",
       "c-flow-map",
+      "c-gesture-hints",
       "c-heatmap",
       "c-hexbin",
       "c-isochrone",
@@ -27159,6 +28453,7 @@
       "c-sheet",
       "c-shortcut",
       "c-sparkline",
+      "c-style-panel",
       "c-toast",
       "c-toolbar"
     ],
@@ -27203,6 +28498,7 @@
       "c-filter-pill",
       "c-flow-map",
       "c-form",
+      "c-gesture-hints",
       "c-heatmap",
       "c-hexbin",
       "c-hover-card",
@@ -27232,6 +28528,8 @@
       "c-sidebar",
       "c-sparkline",
       "c-spatial-filter",
+      "c-speed-dial",
+      "c-style-panel",
       "c-switch",
       "c-table",
       "c-tabs",
@@ -27261,6 +28559,7 @@
       "c-callout",
       "c-card",
       "c-carousel",
+      "c-catchment",
       "c-category",
       "c-changelog",
       "c-chart",
@@ -27282,6 +28581,7 @@
       "c-disclosure",
       "c-docs-nav",
       "c-docs-shell",
+      "c-donut",
       "c-dot",
       "c-elevation",
       "c-empty",
@@ -27299,10 +28599,13 @@
       "c-footer",
       "c-gauge",
       "c-geocoder",
+      "c-gesture-hints",
       "c-header",
+      "c-heatmap",
       "c-hexbin",
       "c-hover-card",
       "c-instrument",
+      "c-isochrone",
       "c-kbd",
       "c-kpi",
       "c-landing-features",
@@ -27324,6 +28627,7 @@
       "c-palette-editor",
       "c-panel",
       "c-pill",
+      "c-pivot",
       "c-popover",
       "c-price",
       "c-prose",
@@ -27345,8 +28649,10 @@
       "c-sidebar",
       "c-small-multiples",
       "c-sortable-list",
+      "c-sparkline",
       "c-spatial-filter",
       "c-split-view",
+      "c-stacked-bar",
       "c-stat",
       "c-status-light",
       "c-stepper",
@@ -27379,6 +28685,7 @@
       "c-btn",
       "c-callout",
       "c-card",
+      "c-choropleth-legend",
       "c-code-tabs",
       "c-command",
       "c-compare",
@@ -27414,6 +28721,7 @@
       "c-pullquote",
       "c-readout",
       "c-recipe",
+      "c-route-panel",
       "c-saved-view",
       "c-section-head",
       "c-segmented",
@@ -27449,6 +28757,7 @@
       "c-chart",
       "c-check",
       "c-chip",
+      "c-choropleth-legend",
       "c-code",
       "c-code-tabs",
       "c-color-picker",
@@ -27507,6 +28816,7 @@
       "c-rating",
       "c-readout",
       "c-recipe",
+      "c-route-panel",
       "c-scroll-area",
       "c-search-trigger",
       "c-select",
@@ -27518,9 +28828,11 @@
       "c-status-light",
       "c-survey",
       "c-switch",
+      "c-sync-maps",
       "c-table",
       "c-tabs",
       "c-tags-input",
+      "c-temporal-deck",
       "c-testimonial",
       "c-textarea",
       "c-time-picker",
@@ -27589,6 +28901,9 @@
       "c-provenance",
       "c-toast",
       "c-version-banner"
+    ],
+    "--container-xl": [
+      "c-header"
     ],
     "--control-height": [
       "c-btn",
@@ -27724,6 +29039,7 @@
     "--dur-base": [
       "c-alert",
       "c-card",
+      "c-carousel",
       "c-chart",
       "c-command",
       "c-dialog",
@@ -27733,9 +29049,11 @@
       "c-drawer",
       "c-empty",
       "c-faq",
+      "c-gesture-hints",
       "c-header",
       "c-kpi",
       "c-logos",
+      "c-map-panel",
       "c-menu",
       "c-scheme-toggle",
       "c-scrim",
@@ -27762,6 +29080,7 @@
       "c-carousel",
       "c-check",
       "c-chip",
+      "c-choropleth-legend",
       "c-code-tabs",
       "c-combobox",
       "c-context-menu",
@@ -27771,6 +29090,7 @@
       "c-docs-nav",
       "c-donut",
       "c-drag-handle",
+      "c-drawer",
       "c-dropdown",
       "c-fab",
       "c-faq",
@@ -27779,6 +29099,7 @@
       "c-filter-bar",
       "c-filter-pill",
       "c-flow-map",
+      "c-gesture-hints",
       "c-header",
       "c-heatmap",
       "c-hexbin",
@@ -27800,12 +29121,14 @@
       "c-range",
       "c-rating",
       "c-resize-handle",
+      "c-route-panel",
       "c-search-trigger",
       "c-segmented",
       "c-select",
       "c-sheet",
       "c-skip-link",
       "c-sortable-list",
+      "c-speed-dial",
       "c-split-view",
       "c-stepper",
       "c-streaming-chart",
@@ -27833,6 +29156,10 @@
     "--dur-spin": [
       "c-btn",
       "c-spinner"
+    ],
+    "--dur-stagger-step": [
+      "c-chart",
+      "c-donut"
     ],
     "--dur-sweep": [
       "c-progress",
@@ -27863,6 +29190,7 @@
       "c-empty",
       "c-faq",
       "c-field",
+      "c-gesture-hints",
       "c-header",
       "c-hover-card",
       "c-meter",
@@ -27870,9 +29198,11 @@
       "c-popover",
       "c-progress",
       "c-scheme-toggle",
+      "c-segmented",
       "c-sheet",
       "c-shortcut-panel",
       "c-sortable-list",
+      "c-speed-dial",
       "c-streaming-chart",
       "c-switch",
       "c-tabs",
@@ -27896,6 +29226,7 @@
       "c-carousel",
       "c-check",
       "c-chip",
+      "c-choropleth-legend",
       "c-code-tabs",
       "c-combobox",
       "c-command",
@@ -27915,6 +29246,7 @@
       "c-filter-bar",
       "c-filter-pill",
       "c-flow-map",
+      "c-gesture-hints",
       "c-header",
       "c-heatmap",
       "c-hexbin",
@@ -27925,6 +29257,7 @@
       "c-legend",
       "c-link",
       "c-logos",
+      "c-map-panel",
       "c-menu",
       "c-notification-center",
       "c-pager",
@@ -27939,6 +29272,7 @@
       "c-range",
       "c-rating",
       "c-resize-handle",
+      "c-route-panel",
       "c-scheme-toggle",
       "c-scrim",
       "c-search-trigger",
@@ -27948,6 +29282,7 @@
       "c-shortcut-overlay",
       "c-side-sheet",
       "c-skip-link",
+      "c-speed-dial",
       "c-split-view",
       "c-stepper",
       "c-streaming-chart",
@@ -27974,6 +29309,7 @@
       "c-check",
       "c-drag-handle",
       "c-filter-bar",
+      "c-gesture-hints",
       "c-map-slot",
       "c-radio",
       "c-scale-bar",
@@ -27981,6 +29317,8 @@
       "c-segmented",
       "c-sidebar",
       "c-small-multiples",
+      "c-speed-dial",
+      "c-style-panel",
       "c-switch"
     ],
     "--font-display": [
@@ -28034,6 +29372,7 @@
       "c-changelog",
       "c-chart",
       "c-chip",
+      "c-choropleth-legend",
       "c-code",
       "c-code-tabs",
       "c-command",
@@ -28085,6 +29424,7 @@
       "c-survey",
       "c-table",
       "c-tag",
+      "c-temporal-deck",
       "c-testimonial",
       "c-time-range",
       "c-time-series",
@@ -28120,6 +29460,7 @@
     ],
     "--icon-md": [
       "c-banner",
+      "c-gesture-hints",
       "c-input-group",
       "c-map-slot",
       "c-mark",
@@ -28133,6 +29474,7 @@
       "c-faq",
       "c-price",
       "c-segmented",
+      "c-speed-dial",
       "c-stepper",
       "c-table"
     ],
@@ -28232,6 +29574,7 @@
       "c-filter-pill",
       "c-gauge",
       "c-kpi",
+      "c-landing-field",
       "c-layer-switch",
       "c-legend",
       "c-panel",
@@ -28247,6 +29590,7 @@
       "c-callout",
       "c-catchment",
       "c-changelog",
+      "c-choropleth-legend",
       "c-combobox",
       "c-command-palette",
       "c-comparison",
@@ -28264,6 +29608,7 @@
       "c-file-upload",
       "c-flow-map",
       "c-form",
+      "c-gesture-hints",
       "c-heatmap",
       "c-hover-card",
       "c-icon-badge",
@@ -28271,8 +29616,10 @@
       "c-install",
       "c-isochrone",
       "c-landing-features",
+      "c-landing-field",
       "c-layer-panel",
       "c-legend",
+      "c-map-deck",
       "c-map-panel",
       "c-map-popup",
       "c-mark",
@@ -28282,14 +29629,17 @@
       "c-pager",
       "c-popover",
       "c-recipe",
+      "c-route-panel",
       "c-saved-view",
       "c-select",
       "c-sortable-list",
+      "c-speed-dial",
       "c-split-map",
       "c-split-view",
       "c-streaming-chart",
       "c-style-panel",
       "c-tags-input",
+      "c-temporal-deck",
       "c-textarea",
       "c-time-slider",
       "c-toast",
@@ -28311,14 +29661,18 @@
       "c-kpi",
       "c-legend",
       "c-live-badge",
+      "c-map-footer",
       "c-map-legend",
+      "c-map-panel",
       "c-offline",
       "c-panel",
       "c-pill",
+      "c-presence",
       "c-progress",
       "c-provenance",
       "c-range",
       "c-resize-handle",
+      "c-route-panel",
       "c-scale-bar",
       "c-search-trigger",
       "c-segmented",
@@ -28342,6 +29696,7 @@
       "c-brush",
       "c-calendar",
       "c-category",
+      "c-choropleth-legend",
       "c-code-tabs",
       "c-column-picker",
       "c-combobox",
@@ -28356,6 +29711,7 @@
       "c-filter-bar",
       "c-flag",
       "c-geocoder",
+      "c-gesture-hints",
       "c-header",
       "c-layer-panel",
       "c-layer-switch",
@@ -28372,12 +29728,14 @@
       "c-query-builder",
       "c-resizable",
       "c-resize-handle",
+      "c-route-panel",
       "c-scale-bar",
       "c-sidebar",
       "c-skip-link",
       "c-small-multiples",
       "c-spatial-filter",
       "c-stacked-bar",
+      "c-style-panel",
       "c-swatch",
       "c-table",
       "c-tags-input",
@@ -28502,11 +29860,13 @@
       "c-dropdown",
       "c-elevation",
       "c-fab",
+      "c-gesture-hints",
       "c-hover-card",
       "c-map-popup",
       "c-notification-center",
       "c-popover",
       "c-saved-view",
+      "c-speed-dial",
       "c-toolbar",
       "c-tooltip",
       "c-tour"
@@ -28530,6 +29890,7 @@
     ],
     "--space-2xl": [
       "c-category",
+      "c-dash-main",
       "c-docs-shell",
       "c-footer",
       "c-landing-hero",
@@ -28558,6 +29919,7 @@
       "c-category",
       "c-chart",
       "c-chip",
+      "c-choropleth-legend",
       "c-code",
       "c-code-tabs",
       "c-color-picker",
@@ -28594,6 +29956,7 @@
       "c-flag",
       "c-flow-map",
       "c-gauge",
+      "c-gesture-hints",
       "c-header",
       "c-heatmap",
       "c-hexbin",
@@ -28603,6 +29966,7 @@
       "c-kbd",
       "c-kpi",
       "c-landing-features",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
@@ -28624,6 +29988,7 @@
       "c-pill",
       "c-pivot",
       "c-popover",
+      "c-presence",
       "c-price",
       "c-provenance",
       "c-radio",
@@ -28632,6 +29997,7 @@
       "c-rating",
       "c-readout",
       "c-recipe",
+      "c-route-panel",
       "c-scale-bar",
       "c-scheme-toggle",
       "c-search-trigger",
@@ -28648,6 +30014,7 @@
       "c-sortable-list",
       "c-sparkline",
       "c-spatial-filter",
+      "c-speed-dial",
       "c-split-button",
       "c-status-light",
       "c-stepper",
@@ -28659,6 +30026,7 @@
       "c-tabs",
       "c-tag",
       "c-tags-input",
+      "c-temporal-deck",
       "c-time-picker",
       "c-time-range",
       "c-time-series",
@@ -28675,7 +30043,8 @@
     ],
     "--space-3xl": [
       "c-cta",
-      "c-landing-hero"
+      "c-landing-hero",
+      "c-map-deck"
     ],
     "--space-3xs": [
       "c-alert",
@@ -28704,6 +30073,7 @@
       "c-filter-pill",
       "c-footer",
       "c-gauge",
+      "c-gesture-hints",
       "c-header",
       "c-kbd",
       "c-kpi",
@@ -28719,12 +30089,14 @@
       "c-panel",
       "c-pill",
       "c-pivot",
+      "c-presence",
       "c-price",
       "c-provenance",
       "c-radio",
       "c-radio-list",
       "c-range-scale",
       "c-recipe",
+      "c-route-panel",
       "c-scheme-toggle",
       "c-search-trigger",
       "c-segmented",
@@ -28747,6 +30119,7 @@
       "c-changelog",
       "c-chart",
       "c-command",
+      "c-dash-main",
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
@@ -28770,6 +30143,7 @@
       "c-recipe",
       "c-resizable",
       "c-resize-handle",
+      "c-route-panel",
       "c-shortcut-panel",
       "c-sidebar",
       "c-steps",
@@ -28792,6 +30166,8 @@
       "c-breadcrumb",
       "c-btn",
       "c-callout",
+      "c-catchment",
+      "c-category",
       "c-changelog",
       "c-chart",
       "c-chart-grid",
@@ -28808,6 +30184,7 @@
       "c-do-dont",
       "c-docs-nav",
       "c-docs-shell",
+      "c-donut",
       "c-drawer",
       "c-empty",
       "c-error-boundary",
@@ -28816,9 +30193,12 @@
       "c-filter-bar",
       "c-form",
       "c-gauge",
+      "c-gesture-hints",
       "c-header",
+      "c-heatmap",
       "c-hover-card",
       "c-instrument",
+      "c-isochrone",
       "c-kpi",
       "c-landing-features",
       "c-landing-hero",
@@ -28826,6 +30206,7 @@
       "c-layer-switch",
       "c-legend",
       "c-map-popup",
+      "c-map-shell",
       "c-map-slot",
       "c-measure",
       "c-menu",
@@ -28833,6 +30214,7 @@
       "c-pager",
       "c-pagination",
       "c-panel",
+      "c-pivot",
       "c-popover",
       "c-price",
       "c-pricing",
@@ -28848,6 +30230,9 @@
       "c-shortcut-row",
       "c-showcase",
       "c-side-sheet",
+      "c-sparkline",
+      "c-speed-dial",
+      "c-stacked-bar",
       "c-stat",
       "c-steps",
       "c-streaming-chart",
@@ -28856,6 +30241,7 @@
       "c-tabs",
       "c-testimonial",
       "c-threshold",
+      "c-time-series",
       "c-timeline",
       "c-toast",
       "c-toast-host",
@@ -28877,6 +30263,7 @@
       "c-carousel",
       "c-changelog",
       "c-chart",
+      "c-choropleth-legend",
       "c-cluster",
       "c-code",
       "c-code-tabs-panel",
@@ -28902,14 +30289,17 @@
       "c-file-tree",
       "c-form",
       "c-geocoder",
+      "c-gesture-hints",
       "c-header",
       "c-hover-card",
       "c-input",
       "c-install",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-switch",
       "c-legend",
       "c-link",
+      "c-map-deck",
       "c-map-footer",
       "c-map-panel",
       "c-map-popup",
@@ -28921,6 +30311,7 @@
       "c-popover",
       "c-readout",
       "c-recipe",
+      "c-route-panel",
       "c-row",
       "c-saved-view",
       "c-scheme-toggle",
@@ -28934,6 +30325,7 @@
       "c-sidebar",
       "c-skip-link",
       "c-small-multiples",
+      "c-speed-dial",
       "c-split-map",
       "c-split-pane",
       "c-split-view",
@@ -28941,6 +30333,7 @@
       "c-stepper",
       "c-style-panel",
       "c-switch",
+      "c-sync-maps",
       "c-table",
       "c-tabs",
       "c-tabs-panel",
@@ -28988,6 +30381,7 @@
       "c-changelog",
       "c-chart",
       "c-chip",
+      "c-choropleth-legend",
       "c-code",
       "c-code-tabs",
       "c-color-picker",
@@ -29018,6 +30412,7 @@
       "c-flow-map",
       "c-footer",
       "c-geocoder",
+      "c-gesture-hints",
       "c-header",
       "c-heatmap",
       "c-hexbin",
@@ -29045,6 +30440,7 @@
       "c-recipe",
       "c-reference-rule",
       "c-resizable",
+      "c-route-panel",
       "c-saved-view",
       "c-segmented",
       "c-select",
@@ -29056,11 +30452,13 @@
       "c-sortable-list",
       "c-sparkline",
       "c-spatial-filter",
+      "c-speed-dial",
       "c-stepper",
       "c-style-panel",
       "c-switch",
       "c-table",
       "c-tabs",
+      "c-temporal-deck",
       "c-testimonial",
       "c-textarea",
       "c-time-series",
@@ -29091,6 +30489,7 @@
       "c-pagination",
       "c-select",
       "c-sheet",
+      "c-speed-dial",
       "c-split-button",
       "c-split-view",
       "c-tabs",
@@ -29257,6 +30656,7 @@
       "c-carousel",
       "c-catchment",
       "c-chart",
+      "c-choropleth-legend",
       "c-code",
       "c-code-tabs",
       "c-command",
@@ -29291,11 +30691,13 @@
       "c-panel",
       "c-pill",
       "c-pivot",
+      "c-presence",
       "c-price",
       "c-pullquote",
       "c-range-scale",
       "c-readout",
       "c-recipe",
+      "c-route-panel",
       "c-scale-bar",
       "c-search-trigger",
       "c-segmented",
@@ -29326,6 +30728,7 @@
       "c-changelog",
       "c-chart",
       "c-check",
+      "c-choropleth-legend",
       "c-column-picker",
       "c-combobox",
       "c-command",
@@ -29349,6 +30752,7 @@
       "c-footer",
       "c-form",
       "c-gauge",
+      "c-gesture-hints",
       "c-hover-card",
       "c-input",
       "c-landing-features",
@@ -29369,6 +30773,7 @@
       "c-recipe",
       "c-reserved",
       "c-responsive-content",
+      "c-route-panel",
       "c-saved-view",
       "c-scheme-toggle",
       "c-select",
@@ -29377,6 +30782,7 @@
       "c-showcase",
       "c-sortable-list",
       "c-spatial-filter",
+      "c-speed-dial",
       "c-status-light",
       "c-stepper",
       "c-steps",
@@ -29415,6 +30821,7 @@
       "c-chart-grid",
       "c-check",
       "c-chip",
+      "c-choropleth-legend",
       "c-color-picker",
       "c-command",
       "c-command-palette",
@@ -29438,6 +30845,7 @@
       "c-flag",
       "c-flow-map",
       "c-gauge",
+      "c-gesture-hints",
       "c-header",
       "c-heatmap",
       "c-hexbin",
@@ -29448,6 +30856,7 @@
       "c-legend",
       "c-link",
       "c-live-badge",
+      "c-map-footer",
       "c-measure",
       "c-menu",
       "c-number-field",
@@ -29462,6 +30871,7 @@
       "c-readout",
       "c-recipe",
       "c-reference-rule",
+      "c-route-panel",
       "c-saved-view",
       "c-scroll-area",
       "c-search-trigger",
@@ -29475,10 +30885,13 @@
       "c-status-light",
       "c-stepper",
       "c-steps",
+      "c-style-panel",
       "c-switch",
+      "c-sync-maps",
       "c-table",
       "c-tabs",
       "c-tags-input",
+      "c-temporal-deck",
       "c-textarea",
       "c-time-picker",
       "c-time-range",
@@ -29530,7 +30943,9 @@
       "c-live-badge",
       "c-map-footer",
       "c-pill",
+      "c-route-panel",
       "c-scheme-toggle",
+      "c-speed-dial",
       "c-table",
       "c-toc"
     ],
@@ -29555,6 +30970,7 @@
       "c-changelog",
       "c-checkbox-group",
       "c-chip",
+      "c-choropleth-legend",
       "c-command-palette",
       "c-compare",
       "c-dash-toolbar",
@@ -29581,12 +30997,14 @@
       "c-pager",
       "c-panel",
       "c-popover",
+      "c-presence",
       "c-price",
       "c-prose",
       "c-provenance",
       "c-query-builder",
       "c-recipe",
       "c-reserved",
+      "c-route-panel",
       "c-saved-view",
       "c-scroll-area",
       "c-segmented",
@@ -29646,6 +31064,7 @@
       "c-chart",
       "c-dropdown",
       "c-flow-map",
+      "c-gesture-hints",
       "c-heatmap",
       "c-hexbin",
       "c-isochrone",
@@ -29732,7 +31151,10 @@
       "name": "contour:break-change",
       "payload": [
         "layer",
-        "value"
+        "value",
+        "breaks",
+        "index",
+        "method"
       ],
       "composed": true
     },
@@ -29944,6 +31366,14 @@
       "composed": true
     },
     {
+      "name": "contour:dash-state-restore",
+      "payload": [
+        "filters",
+        "widgets"
+      ],
+      "composed": true
+    },
+    {
       "name": "contour:diff-activate",
       "payload": [
         "kind",
@@ -30026,7 +31456,17 @@
         "distance",
         "elevation",
         "series",
-        "unit"
+        "unit",
+        "lat",
+        "lng"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:elevation-marker",
+      "payload": [
+        "lat",
+        "lng"
       ],
       "composed": true
     },
@@ -30186,6 +31626,14 @@
       "composed": true
     },
     {
+      "name": "contour:layer-time",
+      "payload": [
+        "key",
+        "inRange"
+      ],
+      "composed": true
+    },
+    {
       "name": "contour:layer-toggle",
       "payload": [
         "layerId",
@@ -30229,7 +31677,15 @@
     {
       "name": "contour:map-control",
       "payload": [
-        "control"
+        "control",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:map-fullscreen",
+      "payload": [
+        "fullscreen"
       ],
       "composed": true
     },
@@ -30243,7 +31699,9 @@
     },
     {
       "name": "contour:map-attach",
-      "payload": [],
+      "payload": [
+        "capabilities"
+      ],
       "composed": true
     },
     {
@@ -30388,6 +31846,15 @@
         "height",
         "value",
         "width"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:route-select",
+      "payload": [
+        "index",
+        "mode",
+        "label"
       ],
       "composed": true
     },

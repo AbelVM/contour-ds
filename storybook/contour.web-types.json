@@ -2553,6 +2553,10 @@
           "description": "Contour component `c-dash-shell` (composition). Parts: dash-shell. Slots: (default).",
           "attributes": [
             {
+              "name": "data-url-state",
+              "description": "Attribute for c-dash-shell."
+            },
+            {
               "name": "title",
               "description": "Attribute for c-dash-shell."
             }
@@ -5651,6 +5655,10 @@
             },
             {
               "name": "controls",
+              "description": "Attribute for c-map-area."
+            },
+            {
+              "name": "data-url-state",
               "description": "Attribute for c-map-area."
             },
             {

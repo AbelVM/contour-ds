@@ -323,6 +323,15 @@
       },
       "additionalProperties": true
     },
+    "contour:dash-state-restore": {
+      "title": "contour:dash-state-restore",
+      "type": "object",
+      "properties": {
+        "filters": {},
+        "widgets": {}
+      },
+      "additionalProperties": true
+    },
     "contour:diff-activate": {
       "title": "contour:diff-activate",
       "type": "object",

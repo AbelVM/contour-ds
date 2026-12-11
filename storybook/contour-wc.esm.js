@@ -239,6 +239,7 @@ export function copyFeedback(trigger, ok) {
     "contour:duplicate": { payload: ["name"], composed: true },
     "contour:apply": { payload: ["name"], composed: true },
     "contour:dash-action": { payload: ["label"], composed: true },
+    "contour:dash-state-restore": { payload: ["filters", "widgets"], composed: true },
     "contour:diff-activate": { payload: ["kind", "text"], composed: true },
     "contour:dismiss": { payload: ["label"], composed: true },
     "contour:toast-action": { payload: ["action"], composed: true },
@@ -5009,12 +5010,8 @@ export function withResilience(Base) {
         this.removeAttribute("data-offline");
         emitState(this, "contour:online", {});
       };
-      window.addEventListener("offline", this._onOffline);
-      window.addEventListener("online", this._onOnline);
-      onDispose(this, () => {
-        window.removeEventListener("offline", this._onOffline);
-        window.removeEventListener("online", this._onOnline);
-      });
+      this.listen(window, "offline", this._onOffline);
+      this.listen(window, "online", this._onOnline);
       if (offlineFlag()) this._onOffline();
     }
     attributeChangedCallback(name, old, val) {
@@ -6433,8 +6430,92 @@ class ContourGeocoder extends ContourBase {
  *     every level. Shedding is display-only and reversible.
  */
 class ContourDashShell extends ContourBase {
-    static get observed() { return ["title"]; }
-    static get properties() { return { title: { attribute: "title" } }; }
+    static get observed() { return ["title", "data-url-state"]; }
+    static get properties() { return { title: { attribute: "title" }, "data-url-state": { attribute: "data-url-state" } }; }
+    // R37-058: shareable dashboard state. Opt-in via data-url-state (param
+    // name, default "dash"). The hash carries, compactly:
+    //   widgets: { <id>: <effective state> } for descendant contour-widget-state
+    //            hosts (ready omitted — the neutral default stays out of the URL)
+    //   filters: the last contour:filter-change detail seen inside the shell
+    //            (table column filters/sort/page/selection, chart filters)
+    // Restore runs on enhance (URL wins): widget states are re-applied and a
+    // contour:dash-state-restore event carries the filters for consumers to
+    // re-apply to their engines/tables. Writes use replaceState (no scroll).
+    _dashStateParam() {
+      const v = this.getAttribute("data-url-state");
+      return v === null ? null : (String(v).trim() || "dash");
+    }
+    _collectDashState() {
+      const widgets = {};
+      this.querySelectorAll("contour-widget-state").forEach((w) => {
+        const id = w.id || w.getAttribute("name") || w.getAttribute("data-widget");
+        if (!id) return;
+        const state = w.getAttribute("data-state") || (typeof w._effectiveState === "function" ? w._effectiveState() : "ready");
+        const analysis = w.getAttribute("data-analysis-state") || "";
+        if (state !== "ready" || analysis) widgets[id] = analysis ? `${state}:${analysis}` : state;
+      });
+      const out = {};
+      if (Object.keys(widgets).length) out.widgets = widgets;
+      if (this._dashFilters) out.filters = this._dashFilters;
+      return out;
+    }
+    _writeDashState() {
+      const param = this._dashStateParam();
+      if (!param) return;
+      try {
+        const state = this._collectDashState();
+        if (!Object.keys(state).length) { writeUrlState({ [param]: null }); return; }
+        writeUrlState({ [param]: JSON.stringify(state) });
+      } catch (e) { /* no history API / circular detail */ }
+    }
+    _restoreDashState() {
+      const param = this._dashStateParam();
+      if (!param) return;
+      let state = null;
+      try {
+        const st = readUrlState();
+        const raw = st && st[param];
+        if (raw) state = JSON.parse(raw);
+      } catch (e) { state = null; }
+      if (!state || typeof state !== "object") return;
+      if (state.widgets && typeof state.widgets === "object") {
+        for (const [id, val] of Object.entries(state.widgets)) {
+          const w = this.querySelector(`contour-widget-state[id="${CSS.escape(id)}"]`)
+            || this.querySelector(`contour-widget-state[name="${CSS.escape(id)}"]`)
+            || this.querySelector(`contour-widget-state[data-widget="${CSS.escape(id)}"]`);
+          if (!w) continue;
+          const [eff, analysis] = String(val).split(":");
+          if (eff && eff !== "ready") w.setAttribute("state", eff);
+          else w.removeAttribute("state");
+          if (analysis) w.setAttribute("analysis-state", analysis);
+        }
+      }
+      if (state.filters) {
+        this._dashFilters = state.filters;
+        this.dispatchEvent(new CustomEvent("contour:dash-state-restore", { bubbles: true, composed: true, detail: { filters: state.filters, widgets: state.widgets || {} } }));
+      }
+    }
+    enhance() {
+      if (this._wiredDashShell) return;
+      this._wiredDashShell = true;
+      if (!this._dashStateParam()) return;
+      this._restoreDashState();
+      const onState = (e) => {
+        if (e.target && this.contains(e.target)) this._writeDashState();
+      };
+      const onFilter = (e) => {
+        if (e.target && this.contains(e.target)) {
+          this._dashFilters = e.detail && e.detail.filter !== undefined ? e.detail.filter : e.detail;
+          this._writeDashState();
+        }
+      };
+      this.addEventListener("contour:state-change", onState);
+      this.addEventListener("contour:filter-change", onFilter);
+      onDispose(this, () => {
+        this.removeEventListener("contour:state-change", onState);
+        this.removeEventListener("contour:filter-change", onFilter);
+      });
+    }
     render() {
       this.classList.add("c-dash-shell");
       this.setAttribute("role", "region");
@@ -7162,7 +7243,13 @@ class ContourKpi extends ContourBase {
             layer.className = "c-kpi__count";
             layer.setAttribute("aria-hidden", "true");
             v.appendChild(layer);
-            const dur = 900;
+            const dur = (() => {
+              try {
+                const raw = getComputedStyle(this).getPropertyValue("--dur-count-up").trim();
+                const n = parseFloat(raw);
+                return Number.isFinite(n) && n > 0 ? n : 900;
+              } catch (e) { return 900; }
+            })();
             const t0 = performance.now();
             const step = (now) => {
               if (!layer.isConnected) return;
@@ -10726,8 +10813,8 @@ class ContourStreamingChart extends ContourBase {
       // resume when it returns. The document listener is removed on dispose.
       this._tabVisible = !document.hidden;
       const onVis = () => { this._tabVisible = !document.hidden; sync(); };
-      document.addEventListener("visibilitychange", onVis);
-      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } document.removeEventListener("visibilitychange", onVis); });
+      this.listen(document, "visibilitychange", onVis);
+      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } });
 // Keyboard: Space/Enter toggles pause (BY-08); internal flag prevents re-render re-entry.
       this._streamPausedByUser = false;
 // Delegate pause/play click on host: generated button dies on re-render; host listener survives (rule 12).
@@ -15027,12 +15114,8 @@ class ContourDocsNav extends ContourBase {
       // Static docs navigate by URL, so highlight follows the URL not the click; a host passing `current` owns state and this is a no-op.
       if (typeof window !== "undefined" && window.addEventListener) {
         const sync = () => this.applyCurrent();
-        window.addEventListener("hashchange", sync);
-        window.addEventListener("popstate", sync);
-        onDispose(this, () => {
-          window.removeEventListener("hashchange", sync);
-          window.removeEventListener("popstate", sync);
-        });
+        this.listen(window, "hashchange", sync);
+        this.listen(window, "popstate", sync);
       }
     }
   }
@@ -18887,8 +18970,7 @@ class ContourShortcutPanelFull extends ContourBase {
           this.hide();
         }
       };
-      document.addEventListener("keydown", keyHandler);
-      onDispose(this, () => document.removeEventListener("keydown", keyHandler));
+      this.listen(document, "keydown", keyHandler);
       this.addEventListener("click", (e) => {
         if (e.target === this) this.hide();
       });
@@ -21281,8 +21363,8 @@ class ContourMapSlot extends ContourBase {
   }
   define("contour-map-slot", ContourMapSlot);
 class ContourMapArea extends ContourBase {
-    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src", "fallback"]; }
-    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" }, fallback: { attribute: "fallback" } }; }
+    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src", "fallback", "data-url-state"]; }
+    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" }, fallback: { attribute: "fallback" }, "data-url-state": { attribute: "data-url-state" } }; }
     render() {
       this.classList.add("c-map-area");
       // R31-92: the engine container is styled through `.c-map-slot` (the seam
@@ -21409,7 +21491,29 @@ class ContourMapArea extends ContourBase {
       // The viewport is announced on every moveend so a table, a filter or a
       // minimap can follow the engine without polling getViewport().
       this._emitViewport = () => {
-        this.dispatchEvent(new CustomEvent("contour:map-viewport", { bubbles: true, composed: true, detail: this.getViewport() }));
+        const vp = this.getViewport();
+        this.dispatchEvent(new CustomEvent("contour:map-viewport", { bubbles: true, composed: true, detail: vp }));
+        // R37-058: shareable state URL. Opt-in via data-url-state (param name,
+        // default "map"): viewport as lng,lat,zoom plus the active style.
+        // URL wins on load (restore in attachMap); writes use replaceState.
+        const param = this.getAttribute("data-url-state");
+        if (param !== null && vp) {
+          try {
+            const key = String(param).trim() || "map";
+            const c = vp.center || {};
+            // Bounds-form viewports (getBounds) carry no center/zoom: derive
+            // the center from the box; zoom stays absent rather than invented.
+            const lng = Number(c.lng !== undefined ? c.lng : (c[0] !== undefined ? c[0] : (vp.west + vp.east) / 2));
+            const lat = Number(c.lat !== undefined ? c.lat : (c[1] !== undefined ? c[1] : (vp.south + vp.north) / 2));
+            const zoom = Number(vp.zoom);
+            if (Number.isFinite(lng) && Number.isFinite(lat)) {
+              const patch = { [key]: `${lng.toFixed(5)},${lat.toFixed(5)}${Number.isFinite(zoom) ? "," + zoom.toFixed(2) : ""}` };
+              const style = this.getAttribute("style");
+              if (style) patch[key + "-style"] = style;
+              writeUrlState(patch);
+            }
+          } catch (e) { /* no history API */ }
+        }
       };
       // R31-78: detach the previous engine's listeners and observer before a new
       // engine overwrites `this._map`, so a swapped engine does not leave the old
@@ -21510,6 +21614,29 @@ class ContourMapArea extends ContourBase {
           } catch (e) { this._mapRO = null; }
         }
         this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true, detail: { capabilities: { ...(this._capabilities || {}) } } }));
+        // R37-058: restore shared viewport from the URL hash (URL wins over
+        // the engine's initial view). jumpTo is instant — a shared link must
+        // land on the view, not fly there.
+        {
+          const param = this.getAttribute("data-url-state");
+          if (param !== null && this._map) {
+            try {
+              const key = String(param).trim() || "map";
+              const st = readUrlState();
+              const raw = st && st[key];
+              if (raw) {
+                const parts = String(raw).split(",").map(Number);
+                if (parts.length >= 2 && parts.every(Number.isFinite)) {
+                  const opts = { center: { lng: parts[0], lat: parts[1] } };
+                  if (parts.length >= 3) opts.zoom = parts[2];
+                  if (typeof this.jumpTo === "function") this.jumpTo(opts);
+                  const style = st[key + "-style"];
+                  if (style && style !== this.getAttribute("style")) this.setAttribute("style", style);
+                }
+              }
+            } catch (e) { /* no location */ }
+          }
+        }
         this._emitViewport();
         // R34-160: WebGL context-loss recovery. A lost context is recoverable —
         // the engine restores itself and keeps its viewport/data — so the seam
@@ -23789,16 +23916,11 @@ class ContourTocFull extends ContourBase {
         if (queued) return;
         queued = requestAnimationFrame(() => { queued = 0; update(); });
       };
-      window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule);
-      window.addEventListener("hashchange", schedule);
+      this.listen(window, "scroll", schedule, { passive: true });
+      this.listen(window, "resize", schedule);
+      this.listen(window, "hashchange", schedule);
       update();
-      onDispose(this, () => {
-        window.removeEventListener("scroll", schedule);
-        window.removeEventListener("resize", schedule);
-        window.removeEventListener("hashchange", schedule);
-        if (queued) cancelAnimationFrame(queued);
-      });
+      onDispose(this, () => { if (queued) cancelAnimationFrame(queued); });
       // Smooth scroll on link click (F-23).
       if (!this._wiredTocScroll) {
         this._wiredTocScroll = true;
@@ -23917,8 +24039,7 @@ class ContourHeader extends ContourBase {
         this.classList.toggle("c-header--scrolled", y > 8);
       };
       update();
-      window.addEventListener("scroll", update, { passive: true });
-      onDispose(this, () => window.removeEventListener("scroll", update));
+      this.listen(window, "scroll", update, { passive: true });
       // Toggle: button shows/hides nav under 60rem and keeps aria-expanded in step. Close on Escape while open.
       this.addEventListener("click", (e) => {
         const toggle = e.target && e.target.closest ? e.target.closest(".c-header__toggle") : null;
@@ -24109,8 +24230,7 @@ class ContourSchemeToggle extends ContourBase {
       const onStorage = (e) => {
         if (e.key === null || e.key === "contour-scheme") this._render(this._stored());
       };
-      window.addEventListener("storage", onStorage);
-      onDispose(this, () => window.removeEventListener("storage", onStorage));
+      this.listen(window, "storage", onStorage);
       // Migrate the pre-R25 `contour-theme` key once, then restore the stored
       // override so a standalone consumer page (no ds.js) lands on its theme.
       try {
@@ -26856,8 +26976,7 @@ class ContourDropdown extends ContourBase {
         const b = btn();
         if (m && !m.hidden && !this.contains(e.target)) { setMenuOpen(this, m, btn, false, false); if (b) b.setAttribute("aria-expanded", "false"); }
       };
-      document.addEventListener("click", docClick);
-      onDispose(this, () => document.removeEventListener("click", docClick));
+      this.listen(document, "click", docClick);
       onDispose(this, () => disarmMenuReposition(this));
        const keyHandler = (e) => {
         const m = menu(); const b = btn();
@@ -29324,8 +29443,7 @@ class ContourShortcut extends ContourBase {
           this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true }));
         }
       };
-      document.addEventListener("keydown", handler);
-      onDispose(this, () => document.removeEventListener("keydown", handler));
+      this.listen(document, "keydown", handler);
     }
   }
   define("contour-shortcut", ContourShortcut);
@@ -30841,8 +30959,7 @@ class ContourNotificationCenter extends ContourBase {
         const btn = this.querySelector(".c-notification-center__trigger");
         if (panel && !panel.hidden && !this.contains(e.target)) { panel.hidden = true; this._notifOpen = false; if (btn) btn.setAttribute("aria-expanded", "false"); }
       };
-      document.addEventListener("click", docClick);
-      onDispose(this, () => document.removeEventListener("click", docClick));
+      this.listen(document, "click", docClick);
       const keyHandler = (e) => {
         const panel = this.querySelector(".c-notification-center__panel");
         const btn = this.querySelector(".c-notification-center__trigger");
@@ -30869,8 +30986,7 @@ class ContourNotificationCenter extends ContourBase {
         }
         navKey(e, items, { wrap: true, onNavigate: (i) => { items.forEach((r, j) => { r.tabIndex = j === i ? 0 : -1; }); } });
       };
-      document.addEventListener("keydown", keyHandler);
-      onDispose(this, () => document.removeEventListener("keydown", keyHandler));
+      this.listen(document, "keydown", keyHandler);
     }
   }
   define("contour-notification-center", ContourNotificationCenter);
@@ -31605,10 +31721,9 @@ class ContourCarousel extends ContourBase {
       this._wiredCarousel = true;
       onDispose(this, () => {
         if (this._carouselTimer) { clearInterval(this._carouselTimer); this._carouselTimer = null; }
-        if (typeof document !== "undefined") document.removeEventListener("visibilitychange", this._onVisibility);
       });
       this._onVisibility = () => this._syncCarouselTimer();
-      if (typeof document !== "undefined") document.addEventListener("visibilitychange", this._onVisibility);
+      if (typeof document !== "undefined") this.listen(document, "visibilitychange", this._onVisibility);
       // R37-112: the slide offset is measured in px, so a resize re-renders
       // (render() re-measures) without a transition jump.
       if (typeof ResizeObserver === "function") {

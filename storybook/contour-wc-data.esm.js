@@ -743,7 +743,13 @@ class ContourKpi extends ContourBase {
             layer.className = "c-kpi__count";
             layer.setAttribute("aria-hidden", "true");
             v.appendChild(layer);
-            const dur = 900;
+            const dur = (() => {
+              try {
+                const raw = getComputedStyle(this).getPropertyValue("--dur-count-up").trim();
+                const n = parseFloat(raw);
+                return Number.isFinite(n) && n > 0 ? n : 900;
+              } catch (e) { return 900; }
+            })();
             const t0 = performance.now();
             const step = (now) => {
               if (!layer.isConnected) return;
@@ -4307,8 +4313,8 @@ class ContourStreamingChart extends ContourBase {
       // resume when it returns. The document listener is removed on dispose.
       this._tabVisible = !document.hidden;
       const onVis = () => { this._tabVisible = !document.hidden; sync(); };
-      document.addEventListener("visibilitychange", onVis);
-      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } document.removeEventListener("visibilitychange", onVis); });
+      this.listen(document, "visibilitychange", onVis);
+      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } });
 // Keyboard: Space/Enter toggles pause (BY-08); internal flag prevents re-render re-entry.
       this._streamPausedByUser = false;
 // Delegate pause/play click on host: generated button dies on re-render; host listener survives (rule 12).

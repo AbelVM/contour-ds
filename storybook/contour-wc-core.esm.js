@@ -239,6 +239,7 @@ export function copyFeedback(trigger, ok) {
     "contour:duplicate": { payload: ["name"], composed: true },
     "contour:apply": { payload: ["name"], composed: true },
     "contour:dash-action": { payload: ["label"], composed: true },
+    "contour:dash-state-restore": { payload: ["filters", "widgets"], composed: true },
     "contour:diff-activate": { payload: ["kind", "text"], composed: true },
     "contour:dismiss": { payload: ["label"], composed: true },
     "contour:toast-action": { payload: ["action"], composed: true },
@@ -4767,12 +4768,8 @@ export function withResilience(Base) {
         this.removeAttribute("data-offline");
         emitState(this, "contour:online", {});
       };
-      window.addEventListener("offline", this._onOffline);
-      window.addEventListener("online", this._onOnline);
-      onDispose(this, () => {
-        window.removeEventListener("offline", this._onOffline);
-        window.removeEventListener("online", this._onOnline);
-      });
+      this.listen(window, "offline", this._onOffline);
+      this.listen(window, "online", this._onOnline);
       if (offlineFlag()) this._onOffline();
     }
     attributeChangedCallback(name, old, val) {

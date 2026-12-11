@@ -187,8 +187,7 @@ class ContourShortcutPanelFull extends ContourBase {
           this.hide();
         }
       };
-      document.addEventListener("keydown", keyHandler);
-      onDispose(this, () => document.removeEventListener("keydown", keyHandler));
+      this.listen(document, "keydown", keyHandler);
       this.addEventListener("click", (e) => {
         if (e.target === this) this.hide();
       });

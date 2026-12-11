@@ -1,4 +1,4 @@
-import { ContourBase, define, formatValue, navKey , warnBadJson, labelText, applyLabel, isRtl } from './core.mjs';
+import { ContourBase, define, formatValue, navKey , warnBadJson, labelText, applyLabel, isRtl, readUrlState, writeUrlState, onDispose } from './core.mjs';
 import { renderJsonError, clearJsonError } from './states.mjs';
 
 /**
@@ -53,8 +53,92 @@ import { renderJsonError, clearJsonError } from './states.mjs';
  *     every level. Shedding is display-only and reversible.
  */
 class ContourDashShell extends ContourBase {
-    static get observed() { return ["title"]; }
-    static get properties() { return { title: { attribute: "title" } }; }
+    static get observed() { return ["title", "data-url-state"]; }
+    static get properties() { return { title: { attribute: "title" }, "data-url-state": { attribute: "data-url-state" } }; }
+    // R37-058: shareable dashboard state. Opt-in via data-url-state (param
+    // name, default "dash"). The hash carries, compactly:
+    //   widgets: { <id>: <effective state> } for descendant contour-widget-state
+    //            hosts (ready omitted — the neutral default stays out of the URL)
+    //   filters: the last contour:filter-change detail seen inside the shell
+    //            (table column filters/sort/page/selection, chart filters)
+    // Restore runs on enhance (URL wins): widget states are re-applied and a
+    // contour:dash-state-restore event carries the filters for consumers to
+    // re-apply to their engines/tables. Writes use replaceState (no scroll).
+    _dashStateParam() {
+      const v = this.getAttribute("data-url-state");
+      return v === null ? null : (String(v).trim() || "dash");
+    }
+    _collectDashState() {
+      const widgets = {};
+      this.querySelectorAll("contour-widget-state").forEach((w) => {
+        const id = w.id || w.getAttribute("name") || w.getAttribute("data-widget");
+        if (!id) return;
+        const state = w.getAttribute("data-state") || (typeof w._effectiveState === "function" ? w._effectiveState() : "ready");
+        const analysis = w.getAttribute("data-analysis-state") || "";
+        if (state !== "ready" || analysis) widgets[id] = analysis ? `${state}:${analysis}` : state;
+      });
+      const out = {};
+      if (Object.keys(widgets).length) out.widgets = widgets;
+      if (this._dashFilters) out.filters = this._dashFilters;
+      return out;
+    }
+    _writeDashState() {
+      const param = this._dashStateParam();
+      if (!param) return;
+      try {
+        const state = this._collectDashState();
+        if (!Object.keys(state).length) { writeUrlState({ [param]: null }); return; }
+        writeUrlState({ [param]: JSON.stringify(state) });
+      } catch (e) { /* no history API / circular detail */ }
+    }
+    _restoreDashState() {
+      const param = this._dashStateParam();
+      if (!param) return;
+      let state = null;
+      try {
+        const st = readUrlState();
+        const raw = st && st[param];
+        if (raw) state = JSON.parse(raw);
+      } catch (e) { state = null; }
+      if (!state || typeof state !== "object") return;
+      if (state.widgets && typeof state.widgets === "object") {
+        for (const [id, val] of Object.entries(state.widgets)) {
+          const w = this.querySelector(`contour-widget-state[id="${CSS.escape(id)}"]`)
+            || this.querySelector(`contour-widget-state[name="${CSS.escape(id)}"]`)
+            || this.querySelector(`contour-widget-state[data-widget="${CSS.escape(id)}"]`);
+          if (!w) continue;
+          const [eff, analysis] = String(val).split(":");
+          if (eff && eff !== "ready") w.setAttribute("state", eff);
+          else w.removeAttribute("state");
+          if (analysis) w.setAttribute("analysis-state", analysis);
+        }
+      }
+      if (state.filters) {
+        this._dashFilters = state.filters;
+        this.dispatchEvent(new CustomEvent("contour:dash-state-restore", { bubbles: true, composed: true, detail: { filters: state.filters, widgets: state.widgets || {} } }));
+      }
+    }
+    enhance() {
+      if (this._wiredDashShell) return;
+      this._wiredDashShell = true;
+      if (!this._dashStateParam()) return;
+      this._restoreDashState();
+      const onState = (e) => {
+        if (e.target && this.contains(e.target)) this._writeDashState();
+      };
+      const onFilter = (e) => {
+        if (e.target && this.contains(e.target)) {
+          this._dashFilters = e.detail && e.detail.filter !== undefined ? e.detail.filter : e.detail;
+          this._writeDashState();
+        }
+      };
+      this.addEventListener("contour:state-change", onState);
+      this.addEventListener("contour:filter-change", onFilter);
+      onDispose(this, () => {
+        this.removeEventListener("contour:state-change", onState);
+        this.removeEventListener("contour:filter-change", onFilter);
+      });
+    }
     render() {
       this.classList.add("c-dash-shell");
       this.setAttribute("role", "region");

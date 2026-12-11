@@ -781,12 +781,8 @@ class ContourDocsNav extends ContourBase {
       // Static docs navigate by URL, so highlight follows the URL not the click; a host passing `current` owns state and this is a no-op.
       if (typeof window !== "undefined" && window.addEventListener) {
         const sync = () => this.applyCurrent();
-        window.addEventListener("hashchange", sync);
-        window.addEventListener("popstate", sync);
-        onDispose(this, () => {
-          window.removeEventListener("hashchange", sync);
-          window.removeEventListener("popstate", sync);
-        });
+        this.listen(window, "hashchange", sync);
+        this.listen(window, "popstate", sync);
       }
     }
   }

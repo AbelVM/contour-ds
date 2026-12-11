@@ -92,8 +92,7 @@ class ContourHeader extends ContourBase {
         this.classList.toggle("c-header--scrolled", y > 8);
       };
       update();
-      window.addEventListener("scroll", update, { passive: true });
-      onDispose(this, () => window.removeEventListener("scroll", update));
+      this.listen(window, "scroll", update, { passive: true });
       // Toggle: button shows/hides nav under 60rem and keeps aria-expanded in step. Close on Escape while open.
       this.addEventListener("click", (e) => {
         const toggle = e.target && e.target.closest ? e.target.closest(".c-header__toggle") : null;
@@ -284,8 +283,7 @@ class ContourSchemeToggle extends ContourBase {
       const onStorage = (e) => {
         if (e.key === null || e.key === "contour-scheme") this._render(this._stored());
       };
-      window.addEventListener("storage", onStorage);
-      onDispose(this, () => window.removeEventListener("storage", onStorage));
+      this.listen(window, "storage", onStorage);
       // Migrate the pre-R25 `contour-theme` key once, then restore the stored
       // override so a standalone consumer page (no ds.js) lands on its theme.
       try {

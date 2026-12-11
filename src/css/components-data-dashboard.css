@@ -6,11 +6,18 @@
   .c-chart-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-md);
+    /* R36-048: cap the gap at 8% of the container so 11 gaps can never exceed
+       it at font-zoom 200% (rem gaps grow with the root font-size; the
+       container does not). Desktop is unaffected (--space-md wins). */
+    gap: min(var(--space-md), 8%);
   }
 
   .c-chart-grid > * {
     grid-column: span 12;
+    /* R36-048: grid items must shrink below min-content at font-zoom 200% —
+       otherwise a panel's unwrappable row (head + segmented) blows the track
+       past the viewport. */
+    min-inline-size: 0;
   }
 
   @media (width >= 40rem) {

@@ -2040,8 +2040,7 @@ class ContourDropdown extends ContourBase {
         const b = btn();
         if (m && !m.hidden && !this.contains(e.target)) { setMenuOpen(this, m, btn, false, false); if (b) b.setAttribute("aria-expanded", "false"); }
       };
-      document.addEventListener("click", docClick);
-      onDispose(this, () => document.removeEventListener("click", docClick));
+      this.listen(document, "click", docClick);
       onDispose(this, () => disarmMenuReposition(this));
        const keyHandler = (e) => {
         const m = menu(); const b = btn();
@@ -4508,8 +4507,7 @@ class ContourShortcut extends ContourBase {
           this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true }));
         }
       };
-      document.addEventListener("keydown", handler);
-      onDispose(this, () => document.removeEventListener("keydown", handler));
+      this.listen(document, "keydown", handler);
     }
   }
   define("contour-shortcut", ContourShortcut);
@@ -6025,8 +6023,7 @@ class ContourNotificationCenter extends ContourBase {
         const btn = this.querySelector(".c-notification-center__trigger");
         if (panel && !panel.hidden && !this.contains(e.target)) { panel.hidden = true; this._notifOpen = false; if (btn) btn.setAttribute("aria-expanded", "false"); }
       };
-      document.addEventListener("click", docClick);
-      onDispose(this, () => document.removeEventListener("click", docClick));
+      this.listen(document, "click", docClick);
       const keyHandler = (e) => {
         const panel = this.querySelector(".c-notification-center__panel");
         const btn = this.querySelector(".c-notification-center__trigger");
@@ -6053,8 +6050,7 @@ class ContourNotificationCenter extends ContourBase {
         }
         navKey(e, items, { wrap: true, onNavigate: (i) => { items.forEach((r, j) => { r.tabIndex = j === i ? 0 : -1; }); } });
       };
-      document.addEventListener("keydown", keyHandler);
-      onDispose(this, () => document.removeEventListener("keydown", keyHandler));
+      this.listen(document, "keydown", keyHandler);
     }
   }
   define("contour-notification-center", ContourNotificationCenter);
@@ -6789,10 +6785,9 @@ class ContourCarousel extends ContourBase {
       this._wiredCarousel = true;
       onDispose(this, () => {
         if (this._carouselTimer) { clearInterval(this._carouselTimer); this._carouselTimer = null; }
-        if (typeof document !== "undefined") document.removeEventListener("visibilitychange", this._onVisibility);
       });
       this._onVisibility = () => this._syncCarouselTimer();
-      if (typeof document !== "undefined") document.addEventListener("visibilitychange", this._onVisibility);
+      if (typeof document !== "undefined") this.listen(document, "visibilitychange", this._onVisibility);
       // R37-112: the slide offset is measured in px, so a resize re-renders
       // (render() re-measures) without a transition jump.
       if (typeof ResizeObserver === "function") {

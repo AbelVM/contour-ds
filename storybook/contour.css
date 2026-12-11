@@ -1864,12 +1864,24 @@
       0 6px 18px var(--shadow-color-primary);
   }
 
+  /* R37-124: hover/active derive at the use site from --color-primary, so a
+     subtree --color-primary override propagates to interactive states (the
+     :root tokens resolve eagerly from --brand-* and cannot follow). Mixes
+     tuned to the brand steps they replace (light: darken to L41; dark:
+     lighten to L85 / darken to L70.4); --color-primary-text stays a token
+     because its contrast pairs are gate-measured. */
   .c-btn--primary:hover {
-    --btn-bg: var(--color-primary-hover);
+    --btn-bg: light-dark(
+      color-mix(in oklab, var(--color-primary) 82%, black),
+      color-mix(in oklab, var(--color-primary) 70%, white)
+    );
   }
 
   .c-btn--primary:active {
-    --btn-bg: var(--color-primary-active);
+    --btn-bg: light-dark(
+      color-mix(in oklab, var(--color-primary) 82%, black),
+      color-mix(in oklab, var(--color-primary) 90%, black)
+    );
   }
 
   .c-btn--secondary {
@@ -5383,7 +5395,7 @@
      (tools/gen-spot-illustrations.py) — iso-lines, never hand-drawn.
      Decorative: the title/text carry the meaning. */
   .c-empty__illustration svg {
-    inline-size: calc(8rem * var(--density, 1));
+    inline-size: var(--space-illustration, 8rem);
     block-size: auto;
     color: var(--color-text-subtle);
     opacity: 0.7;
@@ -9003,11 +9015,18 @@
   .c-chart-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-md);
+    /* R36-048: cap the gap at 8% of the container so 11 gaps can never exceed
+       it at font-zoom 200% (rem gaps grow with the root font-size; the
+       container does not). Desktop is unaffected (--space-md wins). */
+    gap: min(var(--space-md), 8%);
   }
 
   .c-chart-grid > * {
     grid-column: span 12;
+    /* R36-048: grid items must shrink below min-content at font-zoom 200% —
+       otherwise a panel's unwrappable row (head + segmented) blows the track
+       past the viewport. */
+    min-inline-size: 0;
   }
 
   @media (width >= 40rem) {
@@ -9942,7 +9961,7 @@
      --chart-index per series (or per mark inline); the delay collapses under
      reduced motion via the global reset. Mount-only (.is-revealing). */
   .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice) {
-    animation-delay: calc(min(var(--chart-index, 0), 5) * 40ms);
+    animation-delay: calc(min(var(--chart-index, 0), 5) * var(--dur-stagger-step));
   }
   /* The per-mark stagger delay is set inline by the component (style.animationDelay),
      not in CSS: family-gate forbids raw ms in an animation-* declaration. */
@@ -11496,7 +11515,11 @@
   }
 
   .c-time-slider__play:hover {
-    background: var(--color-primary-hover, var(--color-primary));
+    /* R37-124: use-site derivation (see components-buttons.css). */
+    background: light-dark(
+      color-mix(in oklab, var(--color-primary) 82%, black),
+      color-mix(in oklab, var(--color-primary) 70%, white)
+    );
     transform: translateY(-1px);
   }
 
@@ -12192,7 +12215,7 @@
      collision pass hid at this zoom, so hiding is accounted, not silent. */
   .c-map-footer__chip {
     align-self: center;
-    font-size: var(--text-xs);
+    font-size: var(--type-xs);
     color: var(--color-text-muted);
     background: var(--color-surface-2);
     border: 1px solid var(--color-border-subtle);

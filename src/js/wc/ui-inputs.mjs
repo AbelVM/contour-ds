@@ -297,8 +297,7 @@ class ContourShortcut extends ContourBase {
           this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true }));
         }
       };
-      document.addEventListener("keydown", handler);
-      onDispose(this, () => document.removeEventListener("keydown", handler));
+      this.listen(document, "keydown", handler);
     }
   }
   define("contour-shortcut", ContourShortcut);

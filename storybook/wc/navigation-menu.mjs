@@ -765,16 +765,11 @@ class ContourTocFull extends ContourBase {
         if (queued) return;
         queued = requestAnimationFrame(() => { queued = 0; update(); });
       };
-      window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule);
-      window.addEventListener("hashchange", schedule);
+      this.listen(window, "scroll", schedule, { passive: true });
+      this.listen(window, "resize", schedule);
+      this.listen(window, "hashchange", schedule);
       update();
-      onDispose(this, () => {
-        window.removeEventListener("scroll", schedule);
-        window.removeEventListener("resize", schedule);
-        window.removeEventListener("hashchange", schedule);
-        if (queued) cancelAnimationFrame(queued);
-      });
+      onDispose(this, () => { if (queued) cancelAnimationFrame(queued); });
       // Smooth scroll on link click (F-23).
       if (!this._wiredTocScroll) {
         this._wiredTocScroll = true;

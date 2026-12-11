@@ -1,6 +1,6 @@
 # Playground
 
-Section `playground` — marker `20`, position 21 of 27 in the guide.
+Section `playground` — marker `20`, position 21 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -47,4 +47,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `93e678267e02f4b0` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d10f2aba011c02f1` · last committed 2026-12-11T00:53:10+01:00 · no URL: the project is private until v1.0.

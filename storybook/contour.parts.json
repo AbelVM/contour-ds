@@ -1,0 +1,745 @@
+{
+  "statement": "Contour ::part theming contract (R37-023): every shadow wrapper's root carries part=\"base\" (plus its block-named part); structured templates publish element parts (title/body/close/value…). Style via ::part(base) for any wrapper, ::part(<name>) for the specific part. Generated from src/js/wc/shadow.mjs by tools/lib/parts.mjs — do not hand-edit.",
+  "wrappers": 165,
+  "parts": {
+    "contour-shadow-accordion": [
+      "accordion",
+      "base"
+    ],
+    "contour-shadow-activity": [
+      "activity",
+      "base"
+    ],
+    "contour-shadow-advanced": [
+      "advanced",
+      "base"
+    ],
+    "contour-shadow-affordance": [
+      "affordance",
+      "base"
+    ],
+    "contour-shadow-affordances": [
+      "affordances",
+      "base"
+    ],
+    "contour-shadow-alert": [
+      "alert",
+      "title",
+      "body",
+      "actions",
+      "close",
+      "base"
+    ],
+    "contour-shadow-anchor": [
+      "anchor",
+      "base"
+    ],
+    "contour-shadow-app": [
+      "app",
+      "base"
+    ],
+    "contour-shadow-app-body": [
+      "app-body",
+      "base"
+    ],
+    "contour-shadow-avatar": [
+      "avatar",
+      "base"
+    ],
+    "contour-shadow-axis": [
+      "axis",
+      "base"
+    ],
+    "contour-shadow-badge": [
+      "badge",
+      "base"
+    ],
+    "contour-shadow-bivariate": [
+      "bivariate",
+      "matrix",
+      "base"
+    ],
+    "contour-shadow-bivariate-legend": [
+      "legend",
+      "matrix",
+      "base"
+    ],
+    "contour-shadow-box": [
+      "box",
+      "base"
+    ],
+    "contour-shadow-brand": [
+      "brand",
+      "mark",
+      "name",
+      "base"
+    ],
+    "contour-shadow-breadcrumb": [
+      "breadcrumb",
+      "base"
+    ],
+    "contour-shadow-brownout": [
+      "brownout",
+      "base"
+    ],
+    "contour-shadow-brush": [
+      "brush",
+      "selection",
+      "base"
+    ],
+    "contour-shadow-btn": [
+      "btn",
+      "base"
+    ],
+    "contour-shadow-btn-group": [
+      "btn-group",
+      "base"
+    ],
+    "contour-shadow-callout": [
+      "callout",
+      "title",
+      "body",
+      "close",
+      "base"
+    ],
+    "contour-shadow-card": [
+      "card",
+      "head",
+      "body",
+      "foot",
+      "base"
+    ],
+    "contour-shadow-catchment": [
+      "catchment",
+      "base"
+    ],
+    "contour-shadow-category": [
+      "category",
+      "base"
+    ],
+    "contour-shadow-chart": [
+      "chart",
+      "plot",
+      "base"
+    ],
+    "contour-shadow-chart-grid": [
+      "chart-grid",
+      "base"
+    ],
+    "contour-shadow-check": [
+      "check",
+      "base"
+    ],
+    "contour-shadow-chip": [
+      "chip",
+      "base"
+    ],
+    "contour-shadow-cluster": [
+      "cluster",
+      "base"
+    ],
+    "contour-shadow-code": [
+      "code",
+      "copy",
+      "base"
+    ],
+    "contour-shadow-code-tabs": [
+      "code-tabs",
+      "list",
+      "base"
+    ],
+    "contour-shadow-combobox": [
+      "combobox",
+      "input",
+      "list",
+      "base"
+    ],
+    "contour-shadow-command": [
+      "command",
+      "base"
+    ],
+    "contour-shadow-compare": [
+      "compare",
+      "base"
+    ],
+    "contour-shadow-comparison": [
+      "comparison",
+      "base"
+    ],
+    "contour-shadow-compass": [
+      "compass",
+      "base"
+    ],
+    "contour-shadow-container": [
+      "container",
+      "base"
+    ],
+    "contour-shadow-contour-plot": [
+      "plot",
+      "base"
+    ],
+    "contour-shadow-coordinate": [
+      "coordinate",
+      "value",
+      "base"
+    ],
+    "contour-shadow-cta": [
+      "cta",
+      "base"
+    ],
+    "contour-shadow-dash-freshness": [
+      "dash-freshness",
+      "base"
+    ],
+    "contour-shadow-dash-kpi-row": [
+      "dash-kpi-row",
+      "base"
+    ],
+    "contour-shadow-dash-shell": [
+      "dash-shell",
+      "base"
+    ],
+    "contour-shadow-dash-toolbar": [
+      "dash-toolbar",
+      "base"
+    ],
+    "contour-shadow-datamark": [
+      "datamark",
+      "base"
+    ],
+    "contour-shadow-delta": [
+      "delta",
+      "base"
+    ],
+    "contour-shadow-destructive-hint": [
+      "destructive-hint",
+      "base"
+    ],
+    "contour-shadow-diff": [
+      "diff",
+      "before",
+      "after",
+      "base"
+    ],
+    "contour-shadow-disclosure": [
+      "disclosure",
+      "body",
+      "base"
+    ],
+    "contour-shadow-do-dont": [
+      "do-dont",
+      "do",
+      "dont",
+      "base"
+    ],
+    "contour-shadow-docs-nav": [
+      "docs-nav",
+      "base"
+    ],
+    "contour-shadow-docs-shell": [
+      "docs-shell",
+      "base"
+    ],
+    "contour-shadow-donut": [
+      "donut",
+      "ring",
+      "center",
+      "list",
+      "base"
+    ],
+    "contour-shadow-dot": [
+      "dot",
+      "base"
+    ],
+    "contour-shadow-drag-handle": [
+      "drag-handle",
+      "base"
+    ],
+    "contour-shadow-draggable": [
+      "draggable",
+      "base"
+    ],
+    "contour-shadow-drawer": [
+      "drawer",
+      "base"
+    ],
+    "contour-shadow-drop-indicator": [
+      "drop-indicator",
+      "base"
+    ],
+    "contour-shadow-drop-zone": [
+      "drop-zone",
+      "base"
+    ],
+    "contour-shadow-elevation": [
+      "elevation",
+      "base"
+    ],
+    "contour-shadow-empty": [
+      "empty",
+      "illustration",
+      "title",
+      "body",
+      "base"
+    ],
+    "contour-shadow-expandable": [
+      "expandable",
+      "body",
+      "base"
+    ],
+    "contour-shadow-faq": [
+      "faq",
+      "question",
+      "answer",
+      "base"
+    ],
+    "contour-shadow-feature": [
+      "feature",
+      "index",
+      "title",
+      "body",
+      "base"
+    ],
+    "contour-shadow-field": [
+      "field",
+      "label",
+      "hint",
+      "base"
+    ],
+    "contour-shadow-filter-bar": [
+      "filter-bar",
+      "base"
+    ],
+    "contour-shadow-filter-pill": [
+      "filter-pill",
+      "remove",
+      "base"
+    ],
+    "contour-shadow-flag": [
+      "flag",
+      "base"
+    ],
+    "contour-shadow-flow-map": [
+      "flow-map",
+      "base"
+    ],
+    "contour-shadow-footer": [
+      "footer",
+      "grid",
+      "brand",
+      "links",
+      "base"
+    ],
+    "contour-shadow-gauge": [
+      "gauge",
+      "dial",
+      "track",
+      "needle",
+      "hub",
+      "value",
+      "band",
+      "base"
+    ],
+    "contour-shadow-header": [
+      "header",
+      "inner",
+      "brand",
+      "nav",
+      "actions",
+      "base"
+    ],
+    "contour-shadow-heatmap": [
+      "heatmap",
+      "base"
+    ],
+    "contour-shadow-hexbin": [
+      "hexbin",
+      "base"
+    ],
+    "contour-shadow-icon-badge": [
+      "icon-badge",
+      "base"
+    ],
+    "contour-shadow-input-group": [
+      "input-group",
+      "base"
+    ],
+    "contour-shadow-install": [
+      "install",
+      "prompt",
+      "command",
+      "copy",
+      "base"
+    ],
+    "contour-shadow-instrument": [
+      "instrument",
+      "base"
+    ],
+    "contour-shadow-isochrone": [
+      "isochrone",
+      "base"
+    ],
+    "contour-shadow-kbd": [
+      "kbd",
+      "base"
+    ],
+    "contour-shadow-kpi": [
+      "kpi",
+      "value",
+      "label",
+      "foot",
+      "base"
+    ],
+    "contour-shadow-landing-features": [
+      "landing-features",
+      "base"
+    ],
+    "contour-shadow-landing-hero": [
+      "landing-hero",
+      "base"
+    ],
+    "contour-shadow-layer-panel": [
+      "layer-panel",
+      "base"
+    ],
+    "contour-shadow-layer-switch": [
+      "layer-switch",
+      "base"
+    ],
+    "contour-shadow-legend": [
+      "legend",
+      "base"
+    ],
+    "contour-shadow-link": [
+      "link",
+      "base"
+    ],
+    "contour-shadow-linkish": [
+      "linkish",
+      "base"
+    ],
+    "contour-shadow-live-badge": [
+      "live-badge",
+      "base"
+    ],
+    "contour-shadow-loading": [
+      "loading",
+      "spinner",
+      "base"
+    ],
+    "contour-shadow-logos": [
+      "logos",
+      "base"
+    ],
+    "contour-shadow-map-area": [
+      "map-area",
+      "base"
+    ],
+    "contour-shadow-map-footer": [
+      "map-footer",
+      "base"
+    ],
+    "contour-shadow-map-panel": [
+      "map-panel",
+      "base"
+    ],
+    "contour-shadow-map-slot": [
+      "map-slot",
+      "base"
+    ],
+    "contour-shadow-mark": [
+      "mark",
+      "base"
+    ],
+    "contour-shadow-measure": [
+      "measure",
+      "base"
+    ],
+    "contour-shadow-menu": [
+      "menu",
+      "base"
+    ],
+    "contour-shadow-meter": [
+      "meter",
+      "core",
+      "value",
+      "label",
+      "base"
+    ],
+    "contour-shadow-metrics": [
+      "metrics",
+      "base"
+    ],
+    "contour-shadow-minimap": [
+      "minimap",
+      "base"
+    ],
+    "contour-shadow-pager": [
+      "pager",
+      "base"
+    ],
+    "contour-shadow-pagination": [
+      "pagination",
+      "base"
+    ],
+    "contour-shadow-panel": [
+      "panel",
+      "base"
+    ],
+    "contour-shadow-pill": [
+      "pill",
+      "base"
+    ],
+    "contour-shadow-plate": [
+      "plate",
+      "base"
+    ],
+    "contour-shadow-pressable": [
+      "pressable",
+      "base"
+    ],
+    "contour-shadow-price": [
+      "price",
+      "base"
+    ],
+    "contour-shadow-pricing": [
+      "pricing",
+      "base"
+    ],
+    "contour-shadow-progress": [
+      "progress",
+      "base"
+    ],
+    "contour-shadow-prose": [
+      "prose",
+      "base"
+    ],
+    "contour-shadow-pullquote": [
+      "pullquote",
+      "base"
+    ],
+    "contour-shadow-radio": [
+      "radio",
+      "base"
+    ],
+    "contour-shadow-radio-list": [
+      "radio-list",
+      "base"
+    ],
+    "contour-shadow-range": [
+      "range",
+      "base"
+    ],
+    "contour-shadow-range-scale": [
+      "range-scale",
+      "base"
+    ],
+    "contour-shadow-readout": [
+      "readout",
+      "base"
+    ],
+    "contour-shadow-recipe": [
+      "recipe",
+      "base"
+    ],
+    "contour-shadow-reserved": [
+      "reserved",
+      "base"
+    ],
+    "contour-shadow-resizable": [
+      "resizable",
+      "base"
+    ],
+    "contour-shadow-resize-handle": [
+      "resize-handle",
+      "base"
+    ],
+    "contour-shadow-row": [
+      "row",
+      "base"
+    ],
+    "contour-shadow-row-action": [
+      "row-action",
+      "base"
+    ],
+    "contour-shadow-scale-bar": [
+      "scale-bar",
+      "base"
+    ],
+    "contour-shadow-scrim": [
+      "scrim",
+      "base"
+    ],
+    "contour-shadow-scroll-area": [
+      "scroll-area",
+      "base"
+    ],
+    "contour-shadow-search-trigger": [
+      "trigger",
+      "base"
+    ],
+    "contour-shadow-section-head": [
+      "head",
+      "title",
+      "desc",
+      "base"
+    ],
+    "contour-shadow-segmented": [
+      "segmented",
+      "base"
+    ],
+    "contour-shadow-sheet": [
+      "sheet",
+      "base"
+    ],
+    "contour-shadow-shortcut-list": [
+      "shortcut-list",
+      "base"
+    ],
+    "contour-shadow-shortcut-overlay": [
+      "shortcut-overlay",
+      "base"
+    ],
+    "contour-shadow-shortcut-panel": [
+      "shortcut-panel",
+      "base"
+    ],
+    "contour-shadow-shortcut-row": [
+      "shortcut-row",
+      "base"
+    ],
+    "contour-shadow-showcase": [
+      "showcase",
+      "base"
+    ],
+    "contour-shadow-sidebar": [
+      "sidebar",
+      "base"
+    ],
+    "contour-shadow-skeleton": [
+      "skeleton",
+      "base"
+    ],
+    "contour-shadow-sparkline": [
+      "sparkline",
+      "base"
+    ],
+    "contour-shadow-spinner": [
+      "spinner",
+      "base"
+    ],
+    "contour-shadow-stack": [
+      "stack",
+      "base"
+    ],
+    "contour-shadow-stacked-bar": [
+      "bar",
+      "base"
+    ],
+    "contour-shadow-stat": [
+      "stat",
+      "value",
+      "label",
+      "delta",
+      "base"
+    ],
+    "contour-shadow-steps": [
+      "steps",
+      "base"
+    ],
+    "contour-shadow-streaming-chart": [
+      "streaming-chart",
+      "base"
+    ],
+    "contour-shadow-survey": [
+      "survey",
+      "base"
+    ],
+    "contour-shadow-switch": [
+      "switch",
+      "base"
+    ],
+    "contour-shadow-table-wrap": [
+      "table-wrap",
+      "base"
+    ],
+    "contour-shadow-tabs": [
+      "tabs",
+      "list",
+      "base"
+    ],
+    "contour-shadow-tag": [
+      "tag",
+      "remove",
+      "base"
+    ],
+    "contour-shadow-testimonial": [
+      "testimonial",
+      "quote",
+      "byline",
+      "name",
+      "role",
+      "base"
+    ],
+    "contour-shadow-theme-scope": [
+      "theme-scope",
+      "base"
+    ],
+    "contour-shadow-threshold": [
+      "threshold",
+      "value",
+      "target",
+      "base"
+    ],
+    "contour-shadow-time-range": [
+      "time-range",
+      "base"
+    ],
+    "contour-shadow-time-slider": [
+      "time-slider",
+      "base"
+    ],
+    "contour-shadow-timeline": [
+      "timeline",
+      "base"
+    ],
+    "contour-shadow-toast": [
+      "toast",
+      "base"
+    ],
+    "contour-shadow-toast-host": [
+      "toast-host",
+      "base"
+    ],
+    "contour-shadow-toc": [
+      "toc",
+      "title",
+      "list",
+      "base"
+    ],
+    "contour-shadow-toolbar": [
+      "toolbar",
+      "base"
+    ],
+    "contour-shadow-tooltip": [
+      "tooltip",
+      "base"
+    ],
+    "contour-shadow-tree": [
+      "tree",
+      "base"
+    ],
+    "contour-shadow-version": [
+      "version",
+      "base"
+    ],
+    "contour-shadow-version-banner": [
+      "banner",
+      "base"
+    ],
+    "contour-shadow-widget-state": [
+      "widget-state",
+      "base"
+    ]
+  }
+}

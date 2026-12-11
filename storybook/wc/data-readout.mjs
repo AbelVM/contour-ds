@@ -104,7 +104,13 @@ class ContourKpi extends ContourBase {
             layer.className = "c-kpi__count";
             layer.setAttribute("aria-hidden", "true");
             v.appendChild(layer);
-            const dur = 900;
+            const dur = (() => {
+              try {
+                const raw = getComputedStyle(this).getPropertyValue("--dur-count-up").trim();
+                const n = parseFloat(raw);
+                return Number.isFinite(n) && n > 0 ? n : 900;
+              } catch (e) { return 900; }
+            })();
             const t0 = performance.now();
             const step = (now) => {
               if (!layer.isConnected) return;

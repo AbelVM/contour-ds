@@ -138,6 +138,9 @@ const BUDGETS = {
   // The degradation ladder (R37-128): per-data-block L0–L3 rungs. No browser
   // loads it; the budget catches a jump nobody intended.
   "contour.degradation.json": 16 * 1024,
+  // The ::part contract (R37-023): per-wrapper part names. No browser loads
+  // it; the budget catches a jump nobody intended.
+  "contour.parts.json": 16 * 1024,
   // SRI manifest (R37-068): one hash per shipped file. No browser loads it;
   // the budget catches a jump nobody intended.
   "contour.sri.json": 32 * 1024,

@@ -8341,6 +8341,13 @@
           "description": "Contour component c-dash-shell (composition).",
           "attributes": [
             {
+              "name": "data-url-state",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-dash-shell."
+            },
+            {
               "name": "title",
               "type": {
                 "text": "string"
@@ -8349,6 +8356,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "dataUrlState",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "data-url-state"
+            },
             {
               "kind": "field",
               "name": "title",
@@ -8367,6 +8382,15 @@
           "cssParts": [
             {
               "name": "dash-shell"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:dash-state-restore",
+              "type": {
+                "text": "CustomEvent<{ filters, widgets }>"
+              },
+              "description": "Dispatched by contour-dash-shell."
             }
           ]
         },
@@ -18427,6 +18451,13 @@
               "description": "Attribute for c-map-area."
             },
             {
+              "name": "data-url-state",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-area."
+            },
+            {
               "name": "fallback",
               "type": {
                 "text": "string"
@@ -18486,6 +18517,14 @@
                 "text": "string | null"
               },
               "attribute": "controls"
+            },
+            {
+              "kind": "field",
+              "name": "dataUrlState",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "data-url-state"
             },
             {
               "kind": "field",
@@ -38400,6 +38439,13 @@
       "name": "contour:dash-action",
       "keys": [
         "label"
+      ]
+    },
+    {
+      "name": "contour:dash-state-restore",
+      "keys": [
+        "filters",
+        "widgets"
       ]
     },
     {

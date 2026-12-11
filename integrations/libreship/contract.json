@@ -703,6 +703,10 @@
     "contour:dash-action": [
       "label"
     ],
+    "contour:dash-state-restore": [
+      "filters",
+      "widgets"
+    ],
     "contour:diff-activate": [
       "kind",
       "text"

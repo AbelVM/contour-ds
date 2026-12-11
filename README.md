@@ -138,6 +138,8 @@ document — a bundle nobody names is a bundle nobody finds.
 | `agent-rules.json` | the constraints for a machine generating UI, each naming the gate that enforces it |
 | `agent-cookbook.json` | the intent + blueprint layer: single tasks mapped to the block (and variants) that serve them, plus multi-block compositions (a map workspace, a choropleth, a time-slider playback) with the events and tokens that wire them — every name validated against the contract, `CONTOUR_EVENTS` and the token census |
 | `contour.a11y.json` | the accessibility layer: per-block role, required ARIA, keyboard, and the gotchas that make a correct-looking block wrong, every entry validated against the component contract |
+| `contour.parts.json` | the `::part` theming contract: every shadow wrapper's published part names (uniform `base` plus block/element parts), derived from `shadow.mjs` |
+| `contour.degradation.json` | the degradation ladder: per-data-block L0–L3 rung declarations (full → brownout → offline → error) |
 | `agent-map-wiring.json` | the map-engine seam: how Contour chrome attaches to MapLibre / Mapbox / Leaflet (`attachMap`), the engine event behind each `contour:*` event, the chrome to mount and the tokens that theme it — every name validated against `CONTOUR_EVENTS`, the contract and the token census |
 | `agent-examples.json` | clean, copy-pasteable markup for the most-used blocks — real classes, real attributes, the required ARIA, no editor placeholders — every class validated against the shipped CSS and the component contract |
 | `map-chrome.maplibre.css` / `map-chrome.mapbox.css` | the map control chrome, re-keyed per engine |
