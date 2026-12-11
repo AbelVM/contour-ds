@@ -1,6 +1,6 @@
 {
   "version": "1.18.0",
-  "sourceRevision": "441f0ed6adca9dcff8e82d0844f1618c3f1ffafe",
+  "sourceRevision": "65269c193a0bf51ed6eadf6b46ed475a4ab82dd6",
   "sources": {
     "src/css/base.css": {
       "bytes": 15549,
@@ -323,9 +323,9 @@
       "sha256": "6c7d97bcf46f1a5e"
     },
     "src/js/wc/interaction.mjs": {
-      "bytes": 45674,
-      "mtimeMs": 1796979027607.2056,
-      "sha256": "a818f72727c6baa8"
+      "bytes": 46785,
+      "mtimeMs": 1796999021353.2053,
+      "sha256": "89a24384f8497ad4"
     },
     "src/js/wc/layout.mjs": {
       "bytes": 15686,
@@ -429,39 +429,11 @@
     },
     "index.html": {
       "bytes": 1882053,
-      "mtimeMs": 1796998457173.8318,
+      "mtimeMs": 1796999054181.8306,
       "sha256": "ba1cfcb2b850b038"
     }
   },
-  "outputs": {
-    "contour.css": 554980,
-    "contour.min.css": 358512,
-    "contour.js": 97727,
-    "contour.min.js": 40555,
-    "contour.tokens.json": 68483,
-    "contour.themes.json": 24313,
-    "contour.components.json": 701884,
-    "docs/index.json": 7490,
-    "registry/registry.json": 8952,
-    "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 242080,
-    "surfaces/contour-data.min.css": 332128,
-    "surfaces/contour-docs.min.css": 259800,
-    "surfaces/contour-landing.min.css": 250725,
-    "contour-wc-content.esm.min.js": 66057,
-    "contour-wc-core.esm.min.js": 101234,
-    "contour-wc-dashboard.esm.min.js": 281794,
-    "contour-wc-data.esm.min.js": 258638,
-    "contour-wc-docs.esm.min.js": 35525,
-    "contour-wc-feedback.esm.min.js": 68565,
-    "contour-wc-forms.esm.min.js": 89696,
-    "contour-wc-interaction.esm.min.js": 54895,
-    "contour-wc-layout.esm.min.js": 35322,
-    "contour-wc-map.esm.min.js": 120842,
-    "contour-wc-misc.esm.min.js": 37826,
-    "contour-wc-navigation.esm.min.js": 98148,
-    "contour-wc-ui.esm.min.js": 250795
-  },
+  "outputs": {},
   "storybookSources": {
     "stories/accordion.stories.js": {
       "bytes": 3437,
@@ -1105,7 +1077,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 33339,
-      "mtimeMs": 1796998459644.8853,
+      "mtimeMs": 1796999056187.3496,
       "sha256": "b3e8d02a4d565bce"
     },
     "stories/route-panel.stories.js": {

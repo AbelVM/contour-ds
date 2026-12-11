@@ -82,6 +82,11 @@ class ContourShortcutListFull extends ContourBase {
     render() {
       this.classList.add("c-shortcut-list");
       this.setAttribute("role", "list");
+      // R38-I: the list owns the listitem contract for its rows (a row
+      // mounted standalone claims no role — see ContourShortcutRowFull).
+      this.querySelectorAll("contour-shortcut-row").forEach((r) => {
+        if (!r.hasAttribute("role")) r.setAttribute("role", "listitem");
+      });
       const title = this.getAttribute("title");
       if (title) {
         const t = this.ensure(".c-shortcut-list__title", () => { const el = document.createElement("div"); el.className = "c-shortcut-list__title"; return el; });
@@ -95,8 +100,12 @@ class ContourShortcutRowFull extends ContourBase {
     static get properties() { return { desc: { attribute: "desc" }, key: { attribute: "key" } }; }
     render() {
       this.classList.add("c-shortcut-row");
-// rows get role=listitem so list > listitem is valid.
-      if (!this.hasAttribute("role")) this.setAttribute("role", "listitem");
+// Rows get role=listitem so list > listitem is valid — but only inside a
+// list. A standalone row claiming listitem violates aria-required-parent
+// (R38-I); contour-shortcut-list stamps its rows, and a row rendered into
+// any list ancestor claims the role itself.
+      const inList = this.closest("contour-shortcut-list, [role='list'], ul, ol");
+      if (!this.hasAttribute("role") && inList) this.setAttribute("role", "listitem");
       const key = this.getAttribute("key");
       const desc = this.getAttribute("desc");
       if (key) {
@@ -199,15 +208,21 @@ class ContourRowActionFull extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-row-action");
-      if (!this.hasAttribute("role")) this.setAttribute("role", "button");
+      const label = this.getAttribute("label");
+      // R38-I: an unnamed button is never valid (axe aria-command-name), so
+      // the button role + tab stop are claimed only when a name source
+      // exists — label attribute, authored text, or an aria name. A bare
+      // mount renders inert instead of violating.
+      const named = !!(label || this.hasAttribute("aria-label") || this.hasAttribute("aria-labelledby") || (this.textContent || "").trim());
+      if (!this.hasAttribute("role") && named) this.setAttribute("role", "button");
+      const actionable = named || this.hasAttribute("role");
       if (this.hasAttribute("disabled")) {
         this.setAttribute("aria-disabled", "true");
         this.setAttribute("tabindex", "-1");
       } else {
         this.removeAttribute("aria-disabled");
-        if (!this.hasAttribute("tabindex") || this.getAttribute("tabindex") === "-1") this.setAttribute("tabindex", "0");
+        if (actionable && (!this.hasAttribute("tabindex") || this.getAttribute("tabindex") === "-1")) this.setAttribute("tabindex", "0");
       }
-      const label = this.getAttribute("label");
       if (label && !this.hasChildNodes()) this.textContent = label;
       if (label && !this.hasAttribute("aria-label")) this.setAttribute("aria-label", label);
     }
