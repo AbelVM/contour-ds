@@ -14,7 +14,7 @@ component (tag) names, the `contour:*` event vocabulary with each event's payloa
 keys, the `c-*` CSS block names and the map-engine seam.
 
 The release-tested range is **`>=1.17.0 <2.0.0`** (the current Contour release is
-`1.17.1`). Libreship's `contour-ds` dependency MUST satisfy that range and MUST
+`1.18.0`). Libreship's `contour-ds` dependency MUST satisfy that range and MUST
 validate its bindings against `contract.json`; a pin outside the range (e.g. the
 stale `^1.8.1`) is a machine-detectable drift, not a silent mismatch. When Contour
 bumps a minor, the contract's `version` moves with it and Libreship re-validates.

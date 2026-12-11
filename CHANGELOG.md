@@ -3,6 +3,51 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.18.0] - 2026-12-11
+
+Closes review_37 Batch G (step-ahead ecosystem + polish), the R37 remainder
+pass, and review_38 (Batches H–K): device APIs, state-in-URL for maps and
+dashboards, a tooling surface (scaffold, codemod, critical CSS, Figma sync,
+VS Code extension, SRI/CSP kit), the parts and degradation contracts, visual
+baselines at 255/255 elements, and a gate-discipline pass that turned the
+long-red browser lane green — catching two shipped carousel bugs on the way
+(a render-path throw and an invalid transform string). Census: 277
+components, 337 tokens.
+
+### Added
+
+- **State in the URL (R37-058):** `contour-map-area` writes viewport + style to a hash param on move-end and restores on attach; `contour-dash-shell` persists widget states and the last applied filters, restoring via the new `contour:dash-state-restore` event. Anchor hashes are preserved.
+- **Device APIs (R37-076…080):** `src/js/wc/device.mjs` — cross-tab sync, wake lock, app badge, haptics, file save — feature-detected, no-ops where unsupported.
+- **Tooling:** `contour new`/`generate` scaffolder with kebab-case name validation (R38-008); codemod CLI with an empty ledger for the next major (R37-040); critical-CSS extractor (landing ≈32 kB, budget-gated); Figma token sync (dry-run); VS Code extension (token/component completion); stylelint preset; SRI manifest + CSP kit; mutation harness; release-notes and gate-dashboard generators.
+- **Contracts:** `dist/contour.parts.json` (165 wrappers: slot + structured, R37-023) and `dist/contour.degradation.json` (20 data blocks × L0–L3, R37-128), both gated byte-for-byte.
+- **Polish surfaces:** carousel transform-track slide (R37-112), segmented sliding indicator (R37-113), progress unitless-fraction contract with legacy `%` fallback (R37-114), KPI count-up with an `aria-hidden` visual layer and instant reduced-motion rendering (R37-115, specimen R38-007), overlay exit choreography, unified `copyFeedback()` live-region confirmations (R37-119), generated spot illustrations (R37-044).
+- **Platform ladder (R38-011):** customizable select — inside `@supports (appearance: base-select)` the option list is a themed `::picker` popover with `::picker-icon`; elsewhere the native list and styled closed control stand (AGENTS rule 11 amended). `::details-content` recorded as Baseline 2025 contract styling (R38-012).
+- **Gates guide section (§25):** the gate dashboard as a guide section, generated from the size budgets and doctor inventory.
+- **RFC process (R37-087)** and **RFC 0001** (R38-013): shipped locale packs deferred past v1.0 with a flip trigger; consumers localize via the documented `labelText`/`Intl` hooks.
+
+### Changed
+
+- **Primary derivation (R37-124):** button and time-slider hover/active colours derive at the use site from `--color-primary` via `light-dark(color-mix(...))`, so subtree brand overrides propagate; `--color-primary-text` stays token-based (contrast-gated).
+- **Dialog invokers (R37-017):** remaining guide dialog foot buttons use `commandfor`/`command="close"`.
+- **Listener hygiene (R37-019):** mount-scoped document/window listeners migrated to `ContourBase.listen()` (AbortController teardown) across nine WC modules.
+- **Map panel sheet (R38-H):** below 40rem the panel keeps `--space-2xs` inline/block-end clearance so its focus ring is never clipped by the map area.
+- **Doctor verdict (R38-018):** the summary line names unmeasured lanes — a `--node-only` run no longer reads as a full pass.
+- **Visual harness (R38-017):** 45s per-story budget with heartbeat (a wedged story is a named failure, not a silent hang), an 8/255 antialiasing jitter band, a narrow chartworker tolerance override for dense-chart raster variance, and captures pinned to scroll 0. `capture-tranche` gained freeze parity with the verify pass.
+
+### Fixed
+
+- **Carousel render throw (R38-001):** the R37-112 transform block referenced `items`/`idx` before declaration — `ContourCarousel.render()` threw and the WC carousel never rendered. Caught by failing unit tests; wc-contract now asserts the track and transform directly (R38-002).
+- **Carousel slide never ran (R38-H):** the transform string `translateX(-1 * Npx)` is invalid CSS (multiplication needs `calc()`) and was silently dropped. Now a signed px value; the new wc-contract arm caught it.
+- **Reflow lane (R38-003…006):** 23 pre-existing failures fixed — playground grid min-content overflow, inoperable `.c-table-wrap` scrollers (data-grid and flow-map wraps now named + focusable, as are the attribute-table, gates, and example specimens), the map-sheet focus-ring clip, and a wordmark-arm false positive on ellipsis fragment rects. `check-reflow` and `guide-hydration` are green.
+- **Font-zoom grid collapse (R36-048):** percentage-capped gaps + `min-inline-size: 0` on chart-grid items; 200% zoom at 390px no longer crushes tracks to zero.
+- **Live-badge reactivity:** `data-no-badge` is now observed (read-but-never-observed meant attribute changes never re-rendered).
+- **Map style restore:** URL-state restore no longer writes the observed `style` attribute (drives the seam event instead).
+
+### Compatibility
+
+- **Range:** unchanged — `>=1.17.0 <2.0.0` covers 1.18.0; seam `schemaVersion` stays `1.0.0`.
+- **Visual baselines:** recaptured for the map-sheet, carousel, and select-ladder changes (1180 captures, 0 differ).
+
 ## [1.17.1] - 2026-12-10
 
 Closes review_37 Batch F3 (spatial UX & composites): map control deck,

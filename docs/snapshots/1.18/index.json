@@ -1,0 +1,283 @@
+{
+  "version": "1.0",
+  "source": "index.html",
+  "sourceSha256": "09a927553edbd046",
+  "lastUpdated": "2026-12-11T10:03:28+01:00",
+  "generatedBy": "tools/build.mjs, from index.html",
+  "statement": "Machine-readable copy of the style guide's prose, generated and never hand-edited. Sections are listed in guide order; titles, prose and counts are quoted or counted, not authored. Prose is verbatim: a paragraph here is the guide's own sentence, never a sentence this generator wrote. Contains no URL: the project is private until v1.0.",
+  "counts": {
+    "sections": 28,
+    "inRail": 28,
+    "titled": 27,
+    "blocksReferenced": 250,
+    "guideOnlyClasses": 0
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": null,
+      "marker": "00",
+      "file": "docs/overview.md",
+      "blocks": 2,
+      "inRail": true
+    },
+    {
+      "id": "principles",
+      "title": "Principles",
+      "marker": "01",
+      "file": "docs/principles.md",
+      "blocks": 6,
+      "inRail": true
+    },
+    {
+      "id": "colour",
+      "title": "Colour",
+      "marker": "02",
+      "file": "docs/colour.md",
+      "blocks": 9,
+      "inRail": true
+    },
+    {
+      "id": "type",
+      "title": "Typography",
+      "marker": "03",
+      "file": "docs/type.md",
+      "blocks": 4,
+      "inRail": true
+    },
+    {
+      "id": "space",
+      "title": "Space & shape",
+      "marker": "04",
+      "file": "docs/space.md",
+      "blocks": 9,
+      "inRail": true
+    },
+    {
+      "id": "motion",
+      "title": "Motion",
+      "marker": "05",
+      "file": "docs/motion.md",
+      "blocks": 16,
+      "inRail": true
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "marker": "06",
+      "file": "docs/actions.md",
+      "blocks": 10,
+      "inRail": true
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "marker": "07",
+      "file": "docs/forms.md",
+      "blocks": 39,
+      "inRail": true
+    },
+    {
+      "id": "status",
+      "title": "Status & labels",
+      "marker": "08",
+      "file": "docs/status.md",
+      "blocks": 17,
+      "inRail": true
+    },
+    {
+      "id": "surfaces",
+      "title": "Surfaces",
+      "marker": "09",
+      "file": "docs/surfaces.md",
+      "blocks": 14,
+      "inRail": true
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "marker": "10",
+      "file": "docs/navigation.md",
+      "blocks": 26,
+      "inRail": true
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback",
+      "marker": "11",
+      "file": "docs/feedback.md",
+      "blocks": 21,
+      "inRail": true
+    },
+    {
+      "id": "overlays",
+      "title": "Overlays",
+      "marker": "12",
+      "file": "docs/overlays.md",
+      "blocks": 26,
+      "inRail": true
+    },
+    {
+      "id": "data",
+      "title": "Data display",
+      "marker": "13",
+      "file": "docs/data.md",
+      "blocks": 45,
+      "inRail": true
+    },
+    {
+      "id": "field",
+      "title": "Field",
+      "marker": "14",
+      "file": "docs/field.md",
+      "blocks": 41,
+      "inRail": true
+    },
+    {
+      "id": "docs",
+      "title": "Documentation",
+      "marker": "15",
+      "file": "docs/docs.md",
+      "blocks": 18,
+      "inRail": true
+    },
+    {
+      "id": "landing",
+      "title": "Landing",
+      "marker": "16",
+      "file": "docs/landing.md",
+      "blocks": 16,
+      "inRail": true
+    },
+    {
+      "id": "patterns",
+      "title": "Patterns",
+      "marker": "17",
+      "file": "docs/patterns.md",
+      "blocks": 21,
+      "inRail": true
+    },
+    {
+      "id": "affordances",
+      "title": "Affordances",
+      "marker": "18",
+      "file": "docs/affordances.md",
+      "blocks": 31,
+      "inRail": true
+    },
+    {
+      "id": "recipes",
+      "title": "Recipes",
+      "marker": "19",
+      "file": "docs/recipes.md",
+      "blocks": 60,
+      "inRail": true
+    },
+    {
+      "id": "playground",
+      "title": "Playground",
+      "marker": "20",
+      "file": "docs/playground.md",
+      "blocks": 15,
+      "inRail": true
+    },
+    {
+      "id": "theming",
+      "title": "Theming",
+      "marker": "21",
+      "file": "docs/theming.md",
+      "blocks": 14,
+      "inRail": true
+    },
+    {
+      "id": "webcomponents",
+      "title": "Web components",
+      "marker": "22",
+      "file": "docs/webcomponents.md",
+      "blocks": 27,
+      "inRail": true
+    },
+    {
+      "id": "mapengine",
+      "title": "Map engine",
+      "marker": "23",
+      "file": "docs/mapengine.md",
+      "blocks": 10,
+      "inRail": true
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "marker": "24",
+      "file": "docs/install.md",
+      "blocks": 7,
+      "inRail": true
+    },
+    {
+      "id": "gates",
+      "title": "Gate & budget dashboard",
+      "marker": "25",
+      "file": "docs/gates.md",
+      "blocks": 5,
+      "inRail": true
+    },
+    {
+      "id": "apireference",
+      "title": "API reference",
+      "marker": "26",
+      "file": "docs/apireference.md",
+      "blocks": 6,
+      "inRail": true
+    },
+    {
+      "id": "componentindex",
+      "title": "Component index",
+      "marker": "27",
+      "file": "docs/componentindex.md",
+      "blocks": 6,
+      "inRail": true
+    }
+  ],
+  "coverage": {
+    "contractBlocks": 277,
+    "namedBySections": 250,
+    "notNamedByAnySection": [
+      "c-code-tabs-panel",
+      "c-combobox-list",
+      "c-combobox-option",
+      "c-command-list",
+      "c-dash-chart-plot",
+      "c-dash-chart-svg",
+      "c-dash-main",
+      "c-dash-scale-line",
+      "c-dash-table-wrap",
+      "c-dash-threshold",
+      "c-donut-glyph",
+      "c-gesture-hints",
+      "c-icon",
+      "c-landing-field",
+      "c-map-deck",
+      "c-map-shell",
+      "c-presence",
+      "c-purity-ring",
+      "c-shortcut-list",
+      "c-shortcut-overlay",
+      "c-shortcut-panel",
+      "c-shortcut-row",
+      "c-sparkline-glyph",
+      "c-speed-dial",
+      "c-sync-maps",
+      "c-tabs-panel",
+      "c-temporal-deck"
+    ]
+  },
+  "contracts": {
+    "tokens": "../contour.tokens.json",
+    "themes": "../contour.themes.json",
+    "components": "../contour.components.json"
+  },
+  "tables": {
+    "taxonomy-table": "| Group | Count | Read | Unread | Covers |\n|---|---|---|---|---|\n| Colour ramps | 53 | 53 | — | `--basalt-…`, `--tidal-…`, `--lumen-…`, `--plasma-…`, `--sol-…`, `--clay-…` |\n| Brand ramp | 8 | 8 | — | `--brand-hue` and the ramp derived from it |\n| Semantic colours | 76 | 70 | 6 | `--color-…` — text, surface, border, primary; every one `light-dark()` |\n| Chart | 52 | 52 | — | categorical, sequential, diverging, dash patterns, chart chrome |\n| Fill patterns | 6 | 6 | — | `--fill-hatch-…`, `--fill-dot` — the shape branch of a filled mark |\n| Gradients | 4 | 4 | — | canvas, plate, heat, rule |\n| Typography | 32 | 32 | — | families, sizes, weights, leading, tracking, measures |\n| Space and layout | 22 | 22 | — | the 4 px scale, containers, gutter, header height, target sizes |\n| Shape | 21 | 21 | — | radii, borders, hairline, shadows, elevation |\n| Motion | 19 | 16 | 3 | durations and easings |\n| Z-index | 7 | 7 | — | `--z-raised` … `--z-tooltip` |\n| Density | 6 | 6 | — | row height, cell padding, label size |\n| Focus | 1 | 1 | — | the focus ring perimeter |\n| Miscellaneous | 30 | 27 | 3 | no documented prefix — fix the taxonomy |\n| **Total** | **337** | **325** | **12** | unique custom properties in `src/css/tokens.css` |"
+  },
+  "missingRail": []
+}

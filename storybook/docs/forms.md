@@ -12,8 +12,6 @@ Equivalent contour-* elements are catalogued in §22.
 
 Every control has a visible label, a visible focus state and room for an error message that explains rather than scolds.
 
-One field block in its four working states: a labelled search with an input group and a hint, a native select, an invalid value with an error that explains, and a textarea.
-
 A slider with a live output and a printed scale. The output is associated with aria-describedby, so the value is announced as it moves.
 
 Controls that compose a field with a list, a calendar, a swatch or a drop target. Each keeps the native control underneath where the platform already ships one that works.
@@ -85,4 +83,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `282fd9cd9c59e228` · last committed 2026-12-11T10:03:28+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `ba1cfcb2b850b038` · last committed 2026-12-11T15:07:02+01:00 · no URL: the project is private until v1.0.
