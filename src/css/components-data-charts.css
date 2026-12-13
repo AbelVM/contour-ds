@@ -675,11 +675,11 @@
     background: var(--color-surface-2);
   }
 
-  .c-legend__item[aria-pressed="false"] {
+  .c-legend__item[aria-pressed="false"], .c-legend__item[aria-selected="false"] {
     color: var(--color-text-muted);
   }
 
-  .c-legend__item[aria-pressed="false"] .c-legend__swatch {
+  .c-legend__item[aria-pressed="false"] .c-legend__swatch, .c-legend__item[aria-selected="false"] .c-legend__swatch {
     opacity: 0.4;
   }
 
@@ -949,6 +949,10 @@
     box-sizing: border-box;
   }
   .c-stacked-bar__segment--zero { min-inline-size: 0; }
+  .c-stacked-bar__segment.is-selected { outline: var(--focus-width) solid var(--color-focus-ring); outline-offset: -2px; }
+  .c-heatmap__header { font-size: var(--type-xs); font-weight: var(--weight-semibold); color: var(--color-text-muted); padding: var(--space-3xs); text-align: center; }
+  .c-heatmap__header-row { display: contents; }
+  .c-time-series__band { fill-opacity: 0.25; }
 
   /* CATEGORY — listbox with bar tracks */
   .c-category {
@@ -968,8 +972,20 @@
   .c-category__bar {
     block-size: 6px;
     border-radius: var(--radius-pill);
-    background: var(--color-primary);
+    background: var(--category-color, var(--color-primary));
   }
+  .c-category__item[data-shape] .c-category__label::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-inline-end: var(--space-2xs);
+    background: var(--category-color, var(--color-primary));
+    vertical-align: middle;
+  }
+  .c-category__item[data-shape="circle"] .c-category__label::before { border-radius: 50%; }
+  .c-category__item[data-shape="square"] .c-category__label::before { border-radius: 0; }
+  .c-category__item[data-shape="diamond"] .c-category__label::before { transform: rotate(45deg); }
   .c-category__label { font-size: var(--type-sm); }
   .c-category__value { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-text-muted); }
 

@@ -3,6 +3,44 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.19.0] - 2026-12-13
+
+Minor release: closes the 21 upstream proposals from Libreship's
+blueprint_5 spikes (contour-upstream-proposals.md) — style-panel apply
+semantics, map-popup focus, typed map seam, snap behaviour, legend
+parts/semantics, docked overlays, and the data-display residuals.
+Census: 278 components, 337 tokens, 422 custom elements. Compatibility
+range `>=1.17.0 <2.0.0` unchanged; all changes are additive except the
+legend selectable semantics and the focus-ring token values (below).
+
+### Added
+
+- **Style panel apply contract (P1):** `contour-style-panel[single]` Apply omits untouched `colors` (palette authority) and reports `edited: {colors}`; classification gains ckmeans/head-tail/logarithmic/bins/standard-deviation/symmetrical/categorical; palette is a datalist picker of known ids (matplotlib/colorbrewer/crameri/carto/nicopal families).
+- **Map seam types (P8):** `ContourMapAreaElement` declares `attachMap`/`detachMap`/`getCapabilities`/`fitBounds`/`flyTo`/`jumpTo`/`toggleFullscreen`/`getViewport`/`map`, plus `ContourMapCapabilities` and `ContourMapViewport` — no consumer casts needed.
+- **Map panel snap (P9):** `contour-map-panel` owns `data-snap` — the handle cycles peek/full by click, keyboard and drag, emitting `contour:map-snap`.
+- **Docked overlays (P4/P5):** `mode="docked"` on drawer/sheet/side-sheet keeps authored children in place (in-flow at wide viewports, overlay below 64rem); drawer/sheet size via `--drawer-*`/`--sheet-*` hook tokens instead of specificity overrides.
+- **Category colour/shape (P3):** per-item `color`/`shape` (JSON or authored `data-color`/`data-shape`) tints the bar via `--category-color` and marks the label.
+- **Panel label density (P6):** `density="label"` renders the title at label weight for instrument widgets.
+- **Find-in-page (P7):** collapsed `contour-panel` body uses `hidden="until-found"` where supported; `contour-disclosure` opens on `beforematch`.
+- **Annotation list (P18):** new `contour-annotation-list` — add/remove/select over pins, emitting `contour:annotation-action` and `contour:select`.
+- **Data residuals (P18):** heatmap `headers`/`row-headers`; time-series `band` series kind; chart-grid `layout="sparkline-grid"`; small-multiples authored cells win over generated; skeleton-group `variant`/`variants` proportions; stacked-bar controlled `selected` with `is-selected`/`aria-current`.
+- **Brownout for framework bases (P20):** `brownoutLevelFrom`/`shouldShed`/`brownoutDetailFor` framework-neutral helpers (Lit-compatible); `withBrownout` remains the vanilla path.
+- **CSS side-effect types (P21):** `dist/contour-css.d.ts` wildcard declarations + `types` conditions on CSS exports — `import "contour-ds/contour.css"` type-checks with no consumer shim.
+
+### Changed
+
+- **Legend semantics (P11):** selectable items are now `role="option"` in a `listbox` with `aria-selected` (was button/`aria-pressed`); parts `items`/`item`/`swatch`/`label`/`glyph` published, and contour applies the glyph shape to the swatch itself. Event payloads unchanged (`pressed` still reported). Authored `aria-pressed` markup keeps its dimming CSS.
+- **Focus ring (P15):** `--color-focus-ring` is now `light-dark(oklch(18% …), oklch(60% …))` with a surface-colour dark halo — clears 3:1 on surfaces in both schemes (gate-measured) and on primary fill in light; dark fill pairing is the ring+halo composite. Token name unchanged, so name-resolving consumer gates keep working.
+- **Split view (P13):** `--split-view-block-size` token replaces the 30rem override; pane/divider parts published; `contour-split-map` projects `slot="left/right"` (verified real, as is `contour-sync-maps` viewport propagation).
+- **Map popup (P2):** focus moves into the popup on open and restores on close; standalone mode (no anchor) is visibly placed. Canonical seam documented: imperative `attachMap` for embedders, events as notification surface, `contour:map-ready` for readiness (P10).
+- **Tabs (P12):** late-appended authored tabs/panels re-render — declarative markup no longer needs create-before-connect ordering.
+- **Table (P16):** authored-wins-over-JSON composition documented as a stable contract; `part="header"/`"body"` published.
+
+### Compatibility
+
+- **Range:** unchanged — `>=1.17.0 <2.0.0` covers 1.19.0; seam `schemaVersion` stays `1.0.0`.
+- **Breaking-adjacent:** legend `aria-pressed` → `aria-selected` on generated items (event detail unchanged); focus-ring colour values changed (name stable).
+
 ## [1.18.1] - 2026-12-11
 
 Patch release: fixes a shipped family-bundle break (charts dead in

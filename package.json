@@ -1,6 +1,6 @@
 {
   "name": "contour-ds",
-  "version": "1.18.1",
+  "version": "1.19.0",
   "description": "A token-driven design system for spatial interfaces",
   "license": "MIT",
   "type": "module",
@@ -103,8 +103,14 @@
       "style": "./dist/contour.css",
       "default": "./dist/contour.css"
     },
-    "./contour.css": "./dist/contour.css",
-    "./contour.min.css": "./dist/contour.min.css",
+    "./contour.css": {
+      "types": "./dist/contour-css.d.ts",
+      "default": "./dist/contour.css"
+    },
+    "./contour.min.css": {
+      "types": "./dist/contour-css.d.ts",
+      "default": "./dist/contour.min.css"
+    },
     "./contour.js": "./dist/contour.js",
     "./contour.min.js": "./dist/contour.min.js",
     "./surfaces/*": "./dist/surfaces/*",
@@ -123,8 +129,14 @@
     "./build-manifest.json": "./dist/build-manifest.json",
     "./map-chrome/*": "./dist/map-chrome.*.css",
     "./svg/*": "./dist/svg/*",
-    "./hljs.css": "./dist/hljs.css",
-    "./contour.single.min.css": "./dist/contour.single.min.css",
+    "./hljs.css": {
+      "types": "./dist/contour-css.d.ts",
+      "default": "./dist/hljs.css"
+    },
+    "./contour.single.min.css": {
+      "types": "./dist/contour-css.d.ts",
+      "default": "./dist/contour.single.min.css"
+    },
     "./map-chrome/mapbox": "./dist/map-chrome.mapbox.css",
     "./map-chrome/maplibre": "./dist/map-chrome.maplibre.css",
     "./contour-wc.js": "./dist/contour-wc.js",

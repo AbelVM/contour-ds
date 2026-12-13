@@ -613,8 +613,20 @@ export function inventory() {
   // so custom-elements.json and the generated API docs can describe them.
   const LIGHT_SLOTS = {
     "c-split-view": ["left", "right"],
+    "c-split-map": ["left", "right"],
     "c-map-popup": ["", "body"],
   };
+  // Light-DOM parts published by render() (part= attributes on generated nodes).
+  const LIGHT_PARTS = {
+    "c-legend": ["legend", "items", "item", "swatch", "label", "glyph"],
+    "c-split-view": ["pane-left", "pane-right", "divider"],
+    "c-split-map": ["pane-left", "pane-right"],
+    "c-table": ["header", "body"],
+  };
+  for (const [block, parts] of Object.entries(LIGHT_PARTS)) {
+    if (!wcParts[block] || !wcParts[block].length) wcParts[block] = [...parts];
+    else for (const part of parts) if (!wcParts[block].includes(part)) wcParts[block].push(part);
+  }
   for (const [block, slots] of Object.entries(LIGHT_SLOTS)) {
     if (!wcSlots[block] || !wcSlots[block].length) wcSlots[block] = [...slots];
   }

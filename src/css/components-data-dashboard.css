@@ -12,6 +12,10 @@
     gap: min(var(--space-md), 8%);
   }
 
+  .c-chart-grid--sparkline-grid {
+    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  }
+  .c-chart-grid--sparkline-grid > * { grid-column: auto; }
   .c-chart-grid > * {
     grid-column: span 12;
     /* R36-048: grid items must shrink below min-content at font-zoom 200% —
@@ -361,6 +365,14 @@
     letter-spacing: -0.012em;
     color: var(--color-text-strong);
   }
+  /* Label density (P6): instrument widgets need label-weight titles, not heading-weight. */
+  .c-panel--label .c-panel__title {
+    font-family: var(--font-sans);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: normal;
+    color: var(--color-text);
+  }
   /* A title generated from the `title` attribute is a direct child of the
      panel (not inside .c-panel__head), so it carries the head's padding. */
   .c-panel > .c-panel__title {
@@ -396,6 +408,7 @@
   .c-panel--collapsed .c-panel__body {
     display: none;
   }
+  /* until-found bodies are skipped by the UA until found; no content-visibility override (C-60). */
 
   .c-panel__body--flush {
     padding: 0;

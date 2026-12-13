@@ -668,6 +668,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:loop-change</code></td><td><code>loop</code></td><td>true</td></tr>
          <tr><td><code>contour:map-attach</code></td><td><code>capabilities</code></td><td>true</td></tr>
          <tr><td><code>contour:map-ready</code></td><td>—</td><td>true</td></tr>
+         <tr><td><code>contour:map-snap</code></td><td><code>snap</code></td><td>true</td></tr>
          <tr><td><code>contour:map-control</code></td><td><code>control</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:map-fullscreen</code></td><td><code>fullscreen</code></td><td>true</td></tr>
          <tr><td><code>contour:map-detach</code></td><td>—</td><td>true</td></tr>
@@ -726,6 +727,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:zoom</code></td><td><code>data</code>, <code>index</code>, <code>row</code></td><td>true</td></tr>
        </tbody>
      </table>
+     <p class="muted">Event-name split is intentional: <code>contour-panel</code> emits <code>contour:collapse</code>; <code>contour-disclosure</code> and <code>contour-tree</code> emit <code>contour:toggle</code>. Listen to the name the element you use actually emits. Authored content wins over JSON attributes (<code>contour-table</code>, <code>contour-tabs</code>, <code>contour-legend</code>): when authored children exist the JSON path is skipped — this composition rule is a stable contract. <code>contour-tabs</code> re-renders when authored tabs/panels are appended after connection, so declarative markup needs no create-before-connect ordering. <code>contour-range</code> suppresses attribute write-back while dragging (<code>contour:input</code> is live, <code>contour:change</code> is commit). <code>contour-command-palette</code> supports <code>presentation="inline"</code> as well as the modal popover.</p>
    </div>
  </div>
             </div>
@@ -6193,7 +6195,7 @@ el.batch(() =&gt; {
             <div class="c-panel__body">
               <div class="c-table-wrap" role="region" aria-label="Component attribute reference" tabindex="0">
                 <table class="c-table">
-                  <caption>Component attribute reference (236 blocks)</caption>
+                  <caption>Component attribute reference (237 blocks)</caption>
                   <thead>
                     <tr>
                       <th>Block</th>
@@ -6289,6 +6291,14 @@ el.batch(() =&gt; {
       <td><code>c-annotation</code></td>
       <td><code>label</code>, <code>x</code>, <code>y</code>, <code>kind</code>, <code>locked</code></td>
       <td><code>locked</code></td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+
+    <tr>
+      <td><code>c-annotation-list</code></td>
+      <td><code>items</code>, <code>label</code>, <code>selected</code></td>
+      <td>—</td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -6495,7 +6505,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-chart-grid</code></td>
-      <td><code>title</code>, <code>series</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>title</code>, <code>series</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code>, <code>layout</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>chart-grid</code></td>
@@ -7047,7 +7057,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-heatmap</code></td>
-      <td><code>cells</code>, <code>count</code>, <code>columns</code>, <code>legend</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>values</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>dir</code>, <code>no-cache</code></td>
+      <td><code>cells</code>, <code>count</code>, <code>columns</code>, <code>legend</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>values</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>dir</code>, <code>no-cache</code>, <code>headers</code>, <code>row-headers</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>heatmap</code></td>
@@ -7186,7 +7196,7 @@ el.batch(() =&gt; {
       <td><code>title</code>, <code>ramp</code>, <code>scale</code>, <code>items</code>, <code>method</code>, <code>norm</code>, <code>selectable</code>, <code>selected</code>, <code>collapsible</code>, <code>collapsed</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>glyphs</code>, <code>thresholds</code>, <code>breaks</code>, <code>no-data-color</code>, <code>no-data-label</code>, <code>size</code>, <code>table</code>, <code>classification</code>, <code>audit</code>, <code>continuous</code>, <code>ends</code>, <code>caption</code>, <code>graduated</code>, <code>cache-key</code>, <code>no-cache</code>, <code>domain</code>, <code>reverse</code></td>
       <td><code>collapsed</code>, <code>collapsible</code>, <code>graduated</code>, <code>reverse</code>, <code>selectable</code></td>
       <td><code>(default)</code></td>
-      <td><code>legend</code></td>
+      <td><code>legend</code>, <code>items</code>, <code>item</code>, <code>swatch</code>, <code>label</code>, <code>glyph</code></td>
     </tr>
 
     <tr>
@@ -7239,7 +7249,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-map-panel</code></td>
-      <td><code>title</code></td>
+      <td><code>title</code>, <code>data-snap</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>map-panel</code></td>
@@ -7359,7 +7369,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-panel</code></td>
-      <td><code>title</code>, <code>subtitle</code>, <code>status</code>, <code>heading</code>, <code>collapsible</code>, <code>collapsed</code>, <code>flush</code></td>
+      <td><code>title</code>, <code>subtitle</code>, <code>status</code>, <code>heading</code>, <code>collapsible</code>, <code>collapsed</code>, <code>flush</code>, <code>density</code></td>
       <td><code>collapsed</code>, <code>collapsible</code>, <code>flush</code></td>
       <td><code>(default)</code></td>
       <td><code>panel</code></td>
@@ -7719,7 +7729,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-skeleton-group</code></td>
-      <td><code>count</code>, <code>size</code>, <code>shimmer</code></td>
+      <td><code>count</code>, <code>size</code>, <code>shimmer</code>, <code>variant</code>, <code>variants</code></td>
       <td><code>shimmer</code></td>
       <td>—</td>
       <td>—</td>
@@ -7794,12 +7804,12 @@ el.batch(() =&gt; {
       <td><code>direction</code>, <code>value</code>, <code>left-label</code>, <code>right-label</code></td>
       <td>—</td>
       <td><code>left</code>, <code>right</code></td>
-      <td>—</td>
+      <td><code>pane-left</code>, <code>pane-right</code>, <code>divider</code></td>
     </tr>
 
     <tr>
       <td><code>c-stacked-bar</code></td>
-      <td><code>segments</code>, <code>values</code>, <code>colors</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>max</code>, <code>no-cache</code></td>
+      <td><code>segments</code>, <code>values</code>, <code>colors</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>max</code>, <code>no-cache</code>, <code>selected</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>bar</code></td>
@@ -7898,7 +7908,7 @@ el.batch(() =&gt; {
       <td><code>columns</code>, <code>rows</code>, <code>page</code>, <code>page-size</code>, <code>sort</code>, <code>sort-dir</code>, <code>virtual</code>, <code>title</code>, <code>selected</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>persist</code>, <code>density</code>, <code>visible-columns</code>, <code>cache-key</code>, <code>lazy</code>, <code>no-cache</code>, <code>refresh</code>, <code>src</code>, <code>timeout</code></td>
       <td>—</td>
       <td>—</td>
-      <td>—</td>
+      <td><code>header</code>, <code>body</code></td>
     </tr>
 
     <tr>

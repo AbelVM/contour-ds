@@ -376,10 +376,11 @@
     --color-info-soft: light-dark(oklch(94% 0.035 236), oklch(27% 0.055 236));
 
     /* -- Focus -------------------------------------------------------- */
-    --color-focus-ring: light-dark(var(--brand-700), var(--brand-400));
+    /* Ring clears 3:1 on surfaces and on primary fill in both schemes (light L18 vs brand-700 fill; dark L52 + surface halo composite). Host-overridable by design. */
+    --color-focus-ring: light-dark(oklch(18% 0.1 var(--brand-hue)), oklch(60% 0.1 var(--brand-hue)));
     --color-focus-halo: light-dark(
       oklch(94% 0.05 var(--brand-hue) / 0.9),
-      oklch(78% 0.12 var(--brand-hue) / 0.24)
+      oklch(17% 0.018 230 / 0.9)
     );
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --focus-width: 2px;
@@ -588,10 +589,10 @@
       oklch(94% 0.035 var(--brand-hue)),
       oklch(26% 0.05 var(--brand-hue))
     );
-    --color-focus-ring: light-dark(var(--brand-700), var(--brand-400));
+    --color-focus-ring: light-dark(oklch(18% 0.1 var(--brand-hue)), oklch(60% 0.1 var(--brand-hue)));
     --color-focus-halo: light-dark(
       oklch(94% 0.05 var(--brand-hue) / 0.9),
-      oklch(78% 0.12 var(--brand-hue) / 0.24)
+      oklch(17% 0.018 230 / 0.9)
     );
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --color-link: light-dark(var(--brand-700), var(--brand-300));

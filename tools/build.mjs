@@ -222,6 +222,8 @@ writeFileSync(join(dist, "contour.css"), css, "utf-8");
 
 const minifiedCss = minifyCss(css);
 writeFileSync(join(dist, "contour.min.css"), `${minifiedCss}\n`, "utf-8");
+// CSS side-effect imports: wildcard declarations so `import "contour-ds/contour.css"` type-checks with no consumer shim (P21).
+writeFileSync(join(dist, "contour-css.d.ts"), 'declare module "contour-ds/*.css" { const css: string; export default css; }\ndeclare module "contour-ds/contour.css" { const css: string; export default css; }\ndeclare module "contour-ds/contour.min.css" { const css: string; export default css; }\ndeclare module "contour-ds/hljs.css" { const css: string; export default css; }\ndeclare module "contour-ds/map-chrome/*.css" { const css: string; export default css; }\ndeclare module "contour-ds/surfaces/*.css" { const css: string; export default css; }\n', "utf-8");
 
 // -- Opt-in single-file bundle (--single) ---------------------------------
 // Inlines the self-hosted fonts as data URIs so a consumer can ship ONE file.
@@ -446,7 +448,7 @@ const WC_CORE = [...WC_SHARED, ...WC_AUGMENT];
 const SHARED_EXPORTS = [
   "CLASS_ONLY", "CONTOUR_EVENTS", "ContourBase", "MERCATOR_MAX_LAT", "MODS", "OBSERVED", "REGISTERED",
   "applyLabel", "bearing", "clampLat", "contourId", "cssLength", "define", "flagOn", "flagOnValue",
-  "formatValue", "haversine", "headingTag", "iconMarkup", "isRtl", "labelText", "levelFromAttributes",
+  "formatValue", "haversine", "headingTag", "iconMarkup", "isRtl", "labelText", "levelFromAttributes", "brownoutLevelFrom", "shouldShed", "brownoutDetailFor",
   "mercatorResolution", "navKey", "normaliseLng", "onDispose", "safeColor", "safeHref", "sanitizeHtml",
   "setHTML", "simple", "statusIcon", "supportsUntilFound", "unwrapBounds", "warnBadJson", "wcEmitOverlay", "copyFeedback",
   "syncTabs", "wakeLock", "setBadge", "haptic", "saveFile",

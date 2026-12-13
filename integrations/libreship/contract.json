@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedFrom": "contour-ds",
-  "version": "1.18.1",
+  "version": "1.19.0",
   "compatibility": ">=1.17.0 <2.0.0",
   "compatibilityMatrix": [
     {
@@ -22,6 +22,7 @@
     "contour-anchor",
     "contour-animation-controls",
     "contour-annotation",
+    "contour-annotation-list",
     "contour-app",
     "contour-app-body",
     "contour-avatar",
@@ -280,6 +281,7 @@
     "c-anchor",
     "c-animation-controls",
     "c-annotation",
+    "c-annotation-list",
     "c-app",
     "c-app-body",
     "c-avatar",
@@ -875,6 +877,9 @@
       "capabilities"
     ],
     "contour:map-ready": [],
+    "contour:map-snap": [
+      "snap"
+    ],
     "contour:map-detach": [],
     "contour:map-popup-reposition": [
       "anchor",
@@ -1113,6 +1118,7 @@
       "contour:map-fullscreen",
       "contour:map-popup-reposition",
       "contour:map-ready",
+      "contour:map-snap",
       "contour:map-style",
       "contour:map-viewport"
     ]

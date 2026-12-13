@@ -75,6 +75,7 @@ class ContourRange extends ContourBase {
          if (step) input.step = step; else input.removeAttribute("step");
          if (this.hasAttribute("disabled")) input.setAttribute("disabled", ""); else input.removeAttribute("disabled");
          const attrVal = this.getAttribute("value") || "50";
+         // Drag write-back suppression (P17): while the user drags, a host re-render that writes `value` back must not move the thumb — the user's value wins until the attribute actually changes to a new value (then _rangeUserValue clears in attributeChangedCallback). contour:input is live, contour:change is commit.
          if (this._rangeUserValue !== null && this._rangeAttrAtDirty === (this.getAttribute("value") || "50")) {
            input.value = this._rangeUserValue;
          } else {

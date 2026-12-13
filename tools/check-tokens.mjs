@@ -104,7 +104,7 @@ const HOOK_LEDGER = new Set([
   // .c-chart__x-ticks as a percentage inset (host/JS-set hook).
   "--chart-x-pad-left", "--chart-x-pad-right",
   // Batch G (R37-112…122): host/JS-set hooks with fallbacks.
-  "--chart-index", "--drawer-dir", "--sweep-dir", "--progress-pct", "--space-illustration", "--y", "--play-hover-bg",
+  "--chart-index", "--drawer-dir", "--sweep-dir", "--progress-pct", "--space-illustration", "--y", "--play-hover-bg", "--category-color", "--split-view-block-size", "--drawer-block-size", "--drawer-inline-size", "--sheet-inline-size", "--sheet-block-size",
 ]);
 
 const escapeRe = (s) => s.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");

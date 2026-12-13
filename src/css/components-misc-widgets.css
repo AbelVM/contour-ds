@@ -135,6 +135,9 @@
   .c-side-sheet--sm { inline-size: min(18rem, 90vw); }
   .c-side-sheet--md { inline-size: min(24rem, 90vw); }
   .c-side-sheet--lg { inline-size: min(32rem, 90vw); }
+  /* Docked side-sheet (P4): in-flow at wide viewports, fixed overlay below. */
+  .c-side-sheet--docked { position: relative; inset: auto; transform: none; block-size: auto; }
+  @media (max-width: 64rem) { .c-side-sheet--docked { position: fixed; inset-block: 0; } .c-side-sheet--docked.c-side-sheet--end { inset-inline-end: 0; } .c-side-sheet--docked.c-side-sheet--start { inset-inline-start: 0; } }
   .c-side-sheet__title { font-size: var(--type-h4); font-weight: var(--weight-semibold); margin-block-end: var(--space-sm); }
   .c-side-sheet__panel {
     display: flex;

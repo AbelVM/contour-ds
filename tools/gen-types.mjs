@@ -284,6 +284,8 @@ lines.push("");
 lines.push("export interface ContourFormElementBase extends ContourElement{}");
 lines.push("");
 lines.push("export interface ContourDataElement extends ContourElement{}");
+lines.push("export interface ContourMapCapabilities{pitch:boolean;terrain:boolean;keyboardNav:boolean;featureState:boolean;threeD:boolean;bearing:boolean;}");
+lines.push("export interface ContourMapViewport{west?:number;south?:number;east?:number;north?:number;zoom?:number;center?:{lng:number;lat:number}|[number,number];}");
 lines.push("");
 
 // Per-component interfaces.
@@ -296,7 +298,11 @@ for (const ci of componentInterfaces) {
     propLines.push(`${safeName}?:${tsType};`);
   }
   const propsBlock = propLines.length ? propLines.join("") : "";
-  lines.push(`export interface ${ci.ifaceName} extends ${ci.base}{${propsBlock}}`);
+  // P8: contour-map-area's imperative seam is instance arrow properties (invisible on the prototype), so declare it here.
+  const extra = ci.tag === "contour-map-area"
+    ? "attachMap(map:unknown):void;detachMap():void;getCapabilities():ContourMapCapabilities;fitBounds(bounds:unknown,options?:unknown):void;flyTo(options:unknown):void;jumpTo(options:unknown):void;toggleFullscreen():void;getViewport():ContourMapViewport|null;map:unknown;"
+    : "";
+  lines.push(`export interface ${ci.ifaceName} extends ${ci.base}{${propsBlock}${extra}}`);
 }
 
 // The SSR surface. `renderShadowDSD` and `SHADOW_MARKUP` are exported from

@@ -87,7 +87,7 @@
       --color-info: var(--lumen-600);
       --color-info-text: var(--lumen-700);
       --color-info-soft: oklch(94% 0.035 236);
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-tooltip-bg: oklch(26% 0.02 230);
@@ -159,7 +159,7 @@
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
       --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);
@@ -258,8 +258,8 @@
         --color-info: var(--lumen-400);
         --color-info-text: var(--lumen-300);
         --color-info-soft: oklch(27% 0.055 236);
-        --color-focus-ring: var(--brand-400);
-        --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+        --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+        --color-focus-halo: oklch(17% 0.018 230 / 0.9);
         --color-selection: oklch(28% 0.05 var(--brand-hue));
         --color-tooltip-bg: oklch(88% 0.014 230);
         --color-tooltip-fg: oklch(20% 0.018 230);
@@ -330,8 +330,8 @@
         --color-primary-solid: var(--brand-400);
         --color-on-primary-solid: var(--basalt-1000);
         --color-primary-soft: oklch(26% 0.05 var(--brand-hue));
-        --color-focus-ring: var(--brand-400);
-        --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+        --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+        --color-focus-halo: oklch(17% 0.018 230 / 0.9);
         --color-selection: oklch(28% 0.05 var(--brand-hue));
         --color-link: var(--brand-300);
         --color-link-hover: var(--brand-200);
@@ -433,8 +433,8 @@
       --color-info: var(--lumen-400);
       --color-info-text: var(--lumen-300);
       --color-info-soft: oklch(27% 0.055 236);
-      --color-focus-ring: var(--brand-400);
-      --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+      --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+      --color-focus-halo: oklch(17% 0.018 230 / 0.9);
       --color-selection: oklch(28% 0.05 var(--brand-hue));
       --color-tooltip-bg: oklch(88% 0.014 230);
       --color-tooltip-fg: oklch(20% 0.018 230);
@@ -505,8 +505,8 @@
       --color-primary-solid: var(--brand-400);
       --color-on-primary-solid: var(--basalt-1000);
       --color-primary-soft: oklch(26% 0.05 var(--brand-hue));
-      --color-focus-ring: var(--brand-400);
-      --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+      --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+      --color-focus-halo: oklch(17% 0.018 230 / 0.9);
       --color-selection: oklch(28% 0.05 var(--brand-hue));
       --color-link: var(--brand-300);
       --color-link-hover: var(--brand-200);
@@ -602,7 +602,7 @@
       --color-info: var(--lumen-600);
       --color-info-text: var(--lumen-700);
       --color-info-soft: oklch(94% 0.035 236);
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-tooltip-bg: oklch(26% 0.02 230);
@@ -674,7 +674,7 @@
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
       --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);

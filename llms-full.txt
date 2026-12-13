@@ -28,7 +28,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -81,7 +81,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -137,7 +137,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -181,7 +181,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -229,7 +229,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -291,7 +291,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -342,7 +342,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -434,7 +434,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -485,7 +485,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -558,7 +558,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -648,7 +648,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -747,7 +747,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -846,7 +846,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -980,7 +980,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1085,7 +1085,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1202,7 +1202,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1281,7 +1281,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1367,7 +1367,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1498,7 +1498,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1724,7 +1724,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1780,7 +1780,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1846,7 +1846,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1880,6 +1880,8 @@ Toggle attributes live and watch the component re-render. The alert's variant an
 The form family — contour-input, contour-textarea, contour-field, contour-select (single and multiple), contour-combobox, contour-check, contour-radio, contour-switch, contour-range, contour-radio-list, contour-version, contour-checkbox-group, contour-search-field, contour-input-group, contour-number-field, contour-date-picker, contour-time-picker, contour-color-picker, contour-file-upload and contour-tags-input — participates in a native form via ElementInternals: values submit under the host's name (a multi-select and a checkbox group submit one entry per selected value), required reports validity, reset restores the authored default, and typed text survives an unrelated attribute change. The wc-contract gate measures each of these contracts. Submit the form below to see the FormData it produces.
 
 Every contour:* event the layer dispatches, the payload keys an emission site can carry, and the composed flag. Payload keys are the union of keys the emission sites pass; an empty payload is an event that carries no detail object. Composition here is what the flag is for: a component hosted inside another author's shadow root still surfaces its events to the document, and a consumer reads the same frozen list from window.ContourEvents.
+
+Event-name split is intentional: contour-panel emits contour:collapse; contour-disclosure and contour-tree emit contour:toggle. Listen to the name the element you use actually emits. Authored content wins over JSON attributes (contour-table, contour-tabs, contour-legend): when authored children exist the JSON path is skipped — this composition rule is a stable contract. contour-tabs re-renders when authored tabs/panels are appended after connection, so declarative markup needs no create-before-connect ordering. contour-range suppresses attribute write-back while dragging (contour:input is live, contour:change is commit). contour-command-palette supports presentation="inline" as well as the modal popover.
 
 Interactive components emit bubbling contour:* CustomEvents on the host, so a parent handles them without coupling to internals. The menu below emits contour:select; the pagination emits contour:page.
 
@@ -1994,7 +1996,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2058,7 +2060,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2101,7 +2103,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2141,7 +2143,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2181,7 +2183,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2213,5 +2215,5 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `17378875a48fddb4` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
 

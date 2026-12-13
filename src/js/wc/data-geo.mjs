@@ -169,8 +169,8 @@ define("contour-timeline", ContourTimeline);
  * `{ series: 1, total, shown }` so a consumer knows the grid was truncated.
  */
 class ContourHeatmap extends ContourBase {
-    static get observed() { return ["cells", "count", "columns", "legend", "brownout", "brownout-level", "empty", "loading", "values", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
-    static get properties() { return { cells: { attribute: "cells" }, count: { attribute: "count" }, columns: { attribute: "columns" }, legend: { attribute: "legend" }, src: { attribute: "src" } }; }
+    static get observed() { return ["cells", "count", "columns", "legend", "brownout", "brownout-level", "empty", "loading", "values", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache", "headers", "row-headers"]; }
+    static get properties() { return { cells: { attribute: "cells" }, count: { attribute: "count" }, columns: { attribute: "columns" }, legend: { attribute: "legend" }, headers: { attribute: "headers" }, "row-headers": { attribute: "row-headers" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-heatmap");
       if (!this.hasAttribute("role")) this.setAttribute("role", "grid");
@@ -229,10 +229,20 @@ class ContourHeatmap extends ContourBase {
            if (dRange <= 0) return 4; // every value equal: one mid band
            return Math.min(7, 1 + Math.floor(((n - dMin) / dRange) * 7));
          };
+         // Header labels (P18): `headers` (JSON/comma column labels) renders a header row; `row-headers` labels each row.
+         const parseLabels = (attr) => { if (!attr) return null; try { const v = JSON.parse(attr); return Array.isArray(v) ? v.map(String) : null; } catch (e) { return attr.split(",").map((x) => x.trim()); } };
+         const colHeaders = parseLabels(this.getAttribute("headers"));
+         const rowHeaders = parseLabels(this.getAttribute("row-headers"));
+         if (colHeaders && colHeaders.length) {
+           const hr = document.createElement("div"); hr.setAttribute("role", "row"); hr.className = "c-heatmap__header-row";
+           if (rowHeaders) { const corner = document.createElement("div"); corner.setAttribute("role", "columnheader"); corner.className = "c-heatmap__header"; hr.appendChild(corner); }
+           colHeaders.slice(0, cols).forEach((h) => { const c = document.createElement("div"); c.setAttribute("role", "columnheader"); c.className = "c-heatmap__header"; c.textContent = h; hr.appendChild(c); });
+           this.appendChild(hr);
+         }
          let row = null;
          let col = 0;
          let rowIndex = 0;
-         const newRow = () => { rowIndex++; row = document.createElement("div"); row.setAttribute("role", "row"); row.setAttribute("aria-label", "Row " + rowIndex); this.appendChild(row); col = 0; };
+         const newRow = () => { rowIndex++; row = document.createElement("div"); row.setAttribute("role", "row"); row.setAttribute("aria-label", (rowHeaders && rowHeaders[rowIndex - 1]) || ("Row " + rowIndex)); this.appendChild(row); col = 0; if (rowHeaders && rowHeaders[rowIndex - 1]) { const rh = document.createElement("div"); rh.setAttribute("role", "rowheader"); rh.className = "c-heatmap__header"; rh.textContent = rowHeaders[rowIndex - 1]; row.appendChild(rh); } };
          newRow();
            for (let i = 0; i < count; i++) {
             const cell = document.createElement("div");
@@ -539,10 +549,12 @@ define("contour-sparkline", ContourSparkline);
  */
 class ContourChartGrid extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["title", "series", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { title: { attribute: "title" }, series: { attribute: "series" }, src: { attribute: "src" } }; }
+    static get observed() { return ["title", "series", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "layout"]; }
+    static get properties() { return { title: { attribute: "title" }, series: { attribute: "series" }, layout: { attribute: "layout" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-chart-grid");
+      // Sparkline-grid layout (P18): layout="sparkline-grid" switches to auto-fill minmax cells (the ls-sparkline-grid shape).
+      this.classList.toggle("c-chart-grid--sparkline-grid", this.getAttribute("layout") === "sparkline-grid");
       this.setAttribute("role", "group");
       // R24-36: avoid clobbering author-provided aria-label; track auto-set value
       const name = "Chart grid";
