@@ -1,4 +1,4 @@
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import "../dist/wc/data.mjs";
 
 /**
@@ -202,14 +202,21 @@ export const SparklineInTableWithSort = {
 
     await new Promise((r) => setTimeout(r, 100));
 
-    // Sparklines should still be present and correct after sort
+    // Sparklines should still be present and correct after sort. The table
+    // re-renders async (microtask + double-rAF enhance), so poll until every
+    // trend cell has its sparkline instead of sleeping a fixed 100ms — WebKit
+    // under load lands the re-render after the sleep.
+    await waitFor(() => {
+      const cells = canvasElement.querySelectorAll("contour-table tbody tr td:nth-child(3)");
+      expect(cells.length).toBe(5);
+      for (const cell of cells) {
+        expect(cell.querySelector("contour-sparkline")).toBeTruthy();
+        expect(cell.querySelector("contour-sparkline svg")).toBeTruthy();
+      }
+    });
     const sortedTrendCells = canvasElement.querySelectorAll("contour-table tbody tr td:nth-child(3)");
-    await expect(sortedTrendCells.length).toBe(5);
     for (const cell of sortedTrendCells) {
       const sparkline = cell.querySelector("contour-sparkline");
-      await expect(sparkline).toBeTruthy();
-      const svg = sparkline?.querySelector("svg");
-      await expect(svg).toBeTruthy();
       const ariaLabel = sparkline?.getAttribute("aria-label");
       await expect(ariaLabel).toBeTruthy();
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.19.0",
-  "sourceRevision": "19e5ce995428086642daafe99122e6b47d365152",
+  "sourceRevision": "947c394b8883da35f263884d905f0db14cadeb9b",
   "sources": {
     "src/css/base.css": {
       "bytes": 15549,
@@ -429,7 +429,7 @@
     },
     "index.html": {
       "bytes": 1906362,
-      "mtimeMs": 1797164047846.191,
+      "mtimeMs": 1797165883842.2073,
       "sha256": "ff80de216bdbb023"
     }
   },
@@ -709,9 +709,9 @@
       "sha256": "a85c3dbceb50ef79"
     },
     "stories/composition-sparkline-table.stories.js": {
-      "bytes": 8986,
-      "mtimeMs": 1796914266211.9204,
-      "sha256": "2cc15c7127580f04"
+      "bytes": 9386,
+      "mtimeMs": 1797166141663.1692,
+      "sha256": "07b0fea816e5d1a4"
     },
     "stories/composition-speed-dial.stories.js": {
       "bytes": 7004,
@@ -1105,7 +1105,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 33472,
-      "mtimeMs": 1797165296954.7993,
+      "mtimeMs": 1797166183761.6113,
       "sha256": "5bdec6d56735a3c4"
     },
     "stories/route-panel.stories.js": {
