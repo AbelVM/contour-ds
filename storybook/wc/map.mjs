@@ -919,7 +919,7 @@ class ContourHexbin extends ContourBase {
               const n = Number(val);
               if (Number.isFinite(n)) {
                 const t = span > 0 ? (n - min) / span : 1;
-                const pct = Math.round(20 + t * 60);
+                const pct = Math.round(20 + t * 35);
                 cell.style.background = "color-mix(in oklab, var(--color-primary) " + pct + "%, var(--color-surface-2))";
               }
               this.appendChild(cell);
@@ -930,7 +930,7 @@ class ContourHexbin extends ContourBase {
               const legend = this.ensure(".c-hexbin__legend", () => { const el = document.createElement("div"); el.className = "c-hexbin__legend"; return el; });
               legend.textContent = "";
               const lo = document.createElement("div"); lo.className = "c-hexbin__legend-swatch"; lo.style.background = "color-mix(in oklab, var(--color-primary) 20%, var(--color-surface-2))"; lo.setAttribute("title", String(min));
-              const hi = document.createElement("div"); hi.className = "c-hexbin__legend-swatch"; hi.style.background = "color-mix(in oklab, var(--color-primary) 80%, var(--color-surface-2))"; hi.setAttribute("title", String(max));
+              const hi = document.createElement("div"); hi.className = "c-hexbin__legend-swatch"; hi.style.background = "color-mix(in oklab, var(--color-primary) 55%, var(--color-surface-2))"; hi.setAttribute("title", String(max));
               const loLab = document.createElement("span"); loLab.className = "c-hexbin__legend-label"; loLab.textContent = String(min);
               const hiLab = document.createElement("span"); hiLab.className = "c-hexbin__legend-label"; hiLab.textContent = String(max);
               legend.appendChild(lo); legend.appendChild(loLab); legend.appendChild(hi); legend.appendChild(hiLab);

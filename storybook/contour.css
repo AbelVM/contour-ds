@@ -11813,6 +11813,9 @@
   }
 
   .c-hexbin__cell {
+    /* Cell text is --color-text-strong on the 20-55% primary ramp: worst-case
+       6.7:1 (light) / 4.9:1 (dark) — AA at every step (round-3 gap 9). */
+    color: var(--color-text-strong);
     aspect-ratio: 1;
     /* A grid item's default min-inline-size is min-content; with a numeric
        label that floors the track and overflows the host on a narrow viewport.

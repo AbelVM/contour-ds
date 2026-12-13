@@ -1,6 +1,6 @@
 {
   "version": "1.19.1",
-  "sourceRevision": "e2d3e6c3d0e09f3cf4019fdf78010acc301b0bf7",
+  "sourceRevision": "26a38f31ac54b15e854fedac0ea78191ed9e2e98",
   "sources": {
     "src/css/base.css": {
       "bytes": 15699,
@@ -33,9 +33,9 @@
       "sha256": "ec11674cb611a0c2"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 62267,
-      "mtimeMs": 1797157997397.7527,
-      "sha256": "58e17b34eb6e0d67"
+      "bytes": 62460,
+      "mtimeMs": 1797191620310.794,
+      "sha256": "06a8fe30e810acc7"
     },
     "src/css/components-data-tables.css": {
       "bytes": 11428,
@@ -334,8 +334,8 @@
     },
     "src/js/wc/map.mjs": {
       "bytes": 172209,
-      "mtimeMs": 1797177726969.4941,
-      "sha256": "59e08beca30a5a5a"
+      "mtimeMs": 1797191582974.8057,
+      "sha256": "e352c6a5ae93fa00"
     },
     "src/js/wc/misc.mjs": {
       "bytes": 19109,
@@ -433,35 +433,7 @@
       "sha256": "5bc937c93cc13892"
     }
   },
-  "outputs": {
-    "contour.css": 558581,
-    "contour.min.css": 360969,
-    "contour.js": 97727,
-    "contour.min.js": 40555,
-    "contour.tokens.json": 68842,
-    "contour.themes.json": 24522,
-    "contour.components.json": 707537,
-    "docs/index.json": 7357,
-    "registry/registry.json": 8952,
-    "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 242874,
-    "surfaces/contour-data.min.css": 334585,
-    "surfaces/contour-docs.min.css": 260594,
-    "surfaces/contour-landing.min.css": 251519,
-    "contour-wc-content.esm.min.js": 66509,
-    "contour-wc-core.esm.min.js": 101809,
-    "contour-wc-dashboard.esm.min.js": 285866,
-    "contour-wc-data.esm.min.js": 262710,
-    "contour-wc-docs.esm.min.js": 35662,
-    "contour-wc-feedback.esm.min.js": 68951,
-    "contour-wc-forms.esm.min.js": 89833,
-    "contour-wc-interaction.esm.min.js": 55515,
-    "contour-wc-layout.esm.min.js": 35459,
-    "contour-wc-map.esm.min.js": 122671,
-    "contour-wc-misc.esm.min.js": 37963,
-    "contour-wc-navigation.esm.min.js": 98843,
-    "contour-wc-ui.esm.min.js": 256505
-  },
+  "outputs": {},
   "storybookSources": {
     "stories/accordion.stories.js": {
       "bytes": 3437,
@@ -1105,7 +1077,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 33472,
-      "mtimeMs": 1797185323649.1072,
+      "mtimeMs": 1797192221178.6467,
       "sha256": "5bdec6d56735a3c4"
     },
     "stories/route-panel.stories.js": {
