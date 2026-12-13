@@ -417,12 +417,13 @@ define("contour-compare", ContourCompare);
  * Attributes: `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourSparkline extends ContourBase {
-    static get observed() { return ["points", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { points: { attribute: "points" }, src: { attribute: "src" } }; }
+    static get observed() { return ["points", "label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { points: { attribute: "points" }, label: { attribute: "label" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-sparkline");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "sparkline", "Sparkline"));
+      // Label door (gap 5): `label` is the aria-label source when no explicit aria-label is authored.
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "sparkline", "Sparkline"));
       wireStates(this);
       loadRemote(this, "points");
       if (renderStates(this, "sparkline")) return;

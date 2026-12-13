@@ -7787,6 +7787,13 @@
               "description": "Attribute for c-context-menu."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-context-menu."
+            },
+            {
               "name": "trigger",
               "type": {
                 "text": "string"
@@ -7802,6 +7809,14 @@
                 "text": "string | null"
               },
               "attribute": "items"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
             },
             {
               "kind": "field",
@@ -7949,6 +7964,13 @@
               "description": "Attribute for c-coordinate."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-coordinate."
+            },
+            {
               "name": "lazy",
               "type": {
                 "text": "string"
@@ -8065,6 +8087,14 @@
                 "text": "string | null"
               },
               "attribute": "format"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
             },
             {
               "kind": "field",
@@ -27783,6 +27813,13 @@
               "description": "Attribute for c-sparkline."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline."
+            },
+            {
               "name": "lazy",
               "type": {
                 "text": "string"
@@ -27870,6 +27907,14 @@
                 "text": "string | null"
               },
               "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
             },
             {
               "kind": "field",
@@ -34086,6 +34131,13 @@
               "description": "Attribute for c-tour."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tour."
+            },
+            {
               "name": "open",
               "type": {
                 "text": "boolean"
@@ -34123,6 +34175,14 @@
                 "text": "string | null"
               },
               "attribute": "id"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
             },
             {
               "kind": "field",

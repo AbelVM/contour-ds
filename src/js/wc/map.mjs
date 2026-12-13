@@ -127,10 +127,12 @@ class ContourMinimap extends ContourBase {
   }
 define("contour-minimap", ContourMinimap);
 class ContourCoordinate extends ContourBase {
-    static get observed() { return ["value", "format", "locale", "precision", "live", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, live: { attribute: "live" }, src: { attribute: "src" } }; }
+    static get observed() { return ["value", "format", "locale", "precision", "live", "label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, live: { attribute: "live" }, label: { attribute: "label" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-coordinate");
+      // Label door (gap 5): `label` names the readout when no explicit aria-label is authored.
+      if (!this.hasAttribute("aria-label") && this.getAttribute("label")) this.setAttribute("aria-label", this.getAttribute("label"));
       wireStates(this);
       loadRemote(this, "value");
       if (renderStates(this, "coordinate")) return;

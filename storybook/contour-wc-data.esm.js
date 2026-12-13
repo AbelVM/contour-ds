@@ -3045,7 +3045,13 @@ svg.setAttribute("role", "group");
 // A caption names the table: a reader who lands on it hears what it holds before the first cell, not "table, 5 rows, 3 columns".
             const title = this.getAttribute("title") || this.getAttribute("aria-label") || labelText(this, "chart-data", "Chart data");
             const cap = document.createElement("caption");
-            cap.textContent = title;
+            // Cap the per-point projection (gap 3): beyond 50 points per series the table samples evenly and the caption says so — a 990-point table is neither usable nor holdable at 1px. Hosts needing every point use data-table="none" + their own table.
+            const DATA_TABLE_CAP = 50;
+            const totalPoints = parsed.reduce((n, s) => n + (Array.isArray(s && s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
+            const tableStride = totalPoints > DATA_TABLE_CAP ? Math.ceil(totalPoints / DATA_TABLE_CAP) : 1;
+            cap.textContent = tableStride > 1
+              ? title + " — " + labelText(this, "showing-sample", "Showing a sample") + ": " + Math.ceil(totalPoints / tableStride) + " of " + totalPoints + " " + labelText(this, "points", "points")
+              : title;
             table.appendChild(cap);
             if (hasBinsTable) {
               const bThead = document.createElement("thead");
@@ -3081,7 +3087,7 @@ svg.setAttribute("role", "group");
               h.textContent = labelText(this, "series", "Series");
               hr.appendChild(h);
               const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s.lower) ? s.lower.length : Array.isArray(s.upper) ? s.upper.length : 0)), 0);
-              for (let i = 0; i < maxLen; i++) {
+              for (let i = 0; i < maxLen; i += tableStride) {
                 const thLower = document.createElement("th");
                 thLower.setAttribute("scope", "col");
                 thLower.textContent = labelText(this, "lower", "Lower") + " " + (i + 1);
@@ -3104,7 +3110,7 @@ svg.setAttribute("role", "group");
                   td0.setAttribute("scope", "row");
                   td0.textContent = s.label || ("Series " + (si + 1));
                   tr.appendChild(td0);
-                  for (let i = 0; i < maxLen; i++) {
+                  for (let i = 0; i < maxLen; i += tableStride) {
                     const tdLower = document.createElement("td");
                     tdLower.textContent = isMissing(lower[i]) ? "" : String(lower[i]);
                     tr.appendChild(tdLower);
@@ -3120,7 +3126,7 @@ svg.setAttribute("role", "group");
                   td0.setAttribute("scope", "row");
                   td0.textContent = s.label || ("Series " + (si + 1));
                   tr.appendChild(td0);
-                  for (let i = 0; i < maxLen; i++) {
+                  for (let i = 0; i < maxLen; i += tableStride) {
                     const td = document.createElement("td");
                     td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
                     tr.appendChild(td);
@@ -3137,7 +3143,7 @@ svg.setAttribute("role", "group");
               h.textContent = labelText(this, "series", "Series");
               hr.appendChild(h);
               const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
-              for (let i = 0; i < maxLen; i++) {
+              for (let i = 0; i < maxLen; i += tableStride) {
                 const th = document.createElement("th");
                 th.setAttribute("scope", "col");
                 th.textContent = labelText(this, "value", "Value") + " " + (i + 1);
@@ -3153,7 +3159,7 @@ svg.setAttribute("role", "group");
                 td0.setAttribute("scope", "row");
                 td0.textContent = s.label || ("Series " + (si + 1));
                 tr.appendChild(td0);
-                for (let i = 0; i < maxLen; i++) {
+                for (let i = 0; i < maxLen; i += tableStride) {
                   const td = document.createElement("td");
                   // R31-50: a missing value is an empty cell, not "0"/"NaN".
                   td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
@@ -7523,12 +7529,13 @@ define("contour-compare", ContourCompare);
  * Attributes: `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourSparkline extends ContourBase {
-    static get observed() { return ["points", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { points: { attribute: "points" }, src: { attribute: "src" } }; }
+    static get observed() { return ["points", "label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { points: { attribute: "points" }, label: { attribute: "label" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-sparkline");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "sparkline", "Sparkline"));
+      // Label door (gap 5): `label` is the aria-label source when no explicit aria-label is authored.
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "sparkline", "Sparkline"));
       wireStates(this);
       loadRemote(this, "points");
       if (renderStates(this, "sparkline")) return;

@@ -2380,6 +2380,10 @@
               "description": "Attribute for c-context-menu."
             },
             {
+              "name": "label",
+              "description": "Attribute for c-context-menu."
+            },
+            {
               "name": "trigger",
               "description": "Attribute for c-context-menu."
             }
@@ -2439,6 +2443,10 @@
             },
             {
               "name": "format",
+              "description": "Attribute for c-coordinate."
+            },
+            {
+              "name": "label",
               "description": "Attribute for c-coordinate."
             },
             {
@@ -10294,6 +10302,10 @@
               "description": "Attribute for c-sparkline."
             },
             {
+              "name": "label",
+              "description": "Attribute for c-sparkline."
+            },
+            {
               "name": "lazy",
               "description": "Attribute for c-sparkline."
             },
@@ -12151,6 +12163,10 @@
             },
             {
               "name": "id",
+              "description": "Attribute for c-tour."
+            },
+            {
+              "name": "label",
               "description": "Attribute for c-tour."
             },
             {

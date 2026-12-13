@@ -248,7 +248,7 @@
     color: var(--color-text-subtle);
   }
   .c-chart__error { color: var(--color-danger-text); }
-  .c-chart__data-table { inline-size: 100%; }
+  .c-chart__data-table { inline-size: 100%; table-layout: fixed; }
   .c-chart-grid__title {
     font-size: var(--type-xs);
     font-weight: var(--weight-medium);

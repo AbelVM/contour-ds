@@ -421,6 +421,8 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+    /* A wide auto-layout table sizes to max-content despite the 1px box; fixed layout holds it (harmless on non-tables). */
+    table-layout: fixed;
   }
 
   .skip-link {

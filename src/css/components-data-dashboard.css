@@ -12,10 +12,6 @@
     gap: min(var(--space-md), 8%);
   }
 
-  .c-chart-grid--sparkline-grid {
-    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
-  }
-  .c-chart-grid--sparkline-grid > * { grid-column: auto; }
   .c-chart-grid > * {
     grid-column: span 12;
     /* R36-048: grid items must shrink below min-content at font-zoom 200% —
@@ -23,6 +19,12 @@
        past the viewport. */
     min-inline-size: 0;
   }
+
+  /* Sparkline-grid layout: after the span-12 child rule so equal specificity wins by order. */
+  .c-chart-grid--sparkline-grid {
+    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  }
+  .c-chart-grid--sparkline-grid > * { grid-column: auto; }
 
   @media (width >= 40rem) {
     .c-chart-grid > [data-span="4"] {

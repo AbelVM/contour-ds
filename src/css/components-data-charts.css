@@ -921,6 +921,7 @@
   }
   .c-stacked-bar__track {
     display: flex;
+    flex: 1;
     min-inline-size: 0;
     block-size: 100%;
   }

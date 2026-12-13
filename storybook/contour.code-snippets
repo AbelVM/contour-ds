@@ -610,7 +610,7 @@
       "c-context-menu"
     ],
     "body": [
-      "<contour-context-menu items=\"${1:items}\">$0</contour-context-menu>"
+      "<contour-context-menu items=\"${1:items}\" label=\"${2:label}\">$0</contour-context-menu>"
     ],
     "description": "Contour c-context-menu (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -632,7 +632,7 @@
       "c-coordinate"
     ],
     "body": [
-      "<contour-coordinate value=\"${1:value}\" src=\"${2:src}\">$0</contour-coordinate>"
+      "<contour-coordinate value=\"${1:value}\" label=\"${2:label}\" src=\"${3:src}\">$0</contour-coordinate>"
     ],
     "description": "Contour c-coordinate (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -4130,7 +4130,7 @@
       "c-sparkline"
     ],
     "body": [
-      "<contour-sparkline src=\"${1:src}\">$0</contour-sparkline>"
+      "<contour-sparkline label=\"${1:label}\" src=\"${2:src}\">$0</contour-sparkline>"
     ],
     "description": "Contour c-sparkline (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -4570,7 +4570,7 @@
       "c-tour"
     ],
     "body": [
-      "<contour-tour>$0</contour-tour>"
+      "<contour-tour label=\"${1:label}\">$0</contour-tour>"
     ],
     "description": "Contour c-tour (complete-widget)",
     "scope": "html,vue,jsx,tsx"

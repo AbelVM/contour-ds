@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.19.0";
+export var CONTOUR_VERSION = "1.19.1";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -652,6 +652,8 @@ export const CONTOUR_MESSAGES = Object.freeze({
   "cell": "Cell",
   "chart": "Chart",
   "chart-data": "Chart data",
+  "showing-sample": "Showing a sample",
+  "points": "points",
   "checkbox": "Checkbox",
   "class-breaks": "Class breaks",
   "class-count": "Class count",
@@ -9561,7 +9563,13 @@ svg.setAttribute("role", "group");
 // A caption names the table: a reader who lands on it hears what it holds before the first cell, not "table, 5 rows, 3 columns".
             const title = this.getAttribute("title") || this.getAttribute("aria-label") || labelText(this, "chart-data", "Chart data");
             const cap = document.createElement("caption");
-            cap.textContent = title;
+            // Cap the per-point projection (gap 3): beyond 50 points per series the table samples evenly and the caption says so — a 990-point table is neither usable nor holdable at 1px. Hosts needing every point use data-table="none" + their own table.
+            const DATA_TABLE_CAP = 50;
+            const totalPoints = parsed.reduce((n, s) => n + (Array.isArray(s && s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
+            const tableStride = totalPoints > DATA_TABLE_CAP ? Math.ceil(totalPoints / DATA_TABLE_CAP) : 1;
+            cap.textContent = tableStride > 1
+              ? title + " — " + labelText(this, "showing-sample", "Showing a sample") + ": " + Math.ceil(totalPoints / tableStride) + " of " + totalPoints + " " + labelText(this, "points", "points")
+              : title;
             table.appendChild(cap);
             if (hasBinsTable) {
               const bThead = document.createElement("thead");
@@ -9597,7 +9605,7 @@ svg.setAttribute("role", "group");
               h.textContent = labelText(this, "series", "Series");
               hr.appendChild(h);
               const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s.lower) ? s.lower.length : Array.isArray(s.upper) ? s.upper.length : 0)), 0);
-              for (let i = 0; i < maxLen; i++) {
+              for (let i = 0; i < maxLen; i += tableStride) {
                 const thLower = document.createElement("th");
                 thLower.setAttribute("scope", "col");
                 thLower.textContent = labelText(this, "lower", "Lower") + " " + (i + 1);
@@ -9620,7 +9628,7 @@ svg.setAttribute("role", "group");
                   td0.setAttribute("scope", "row");
                   td0.textContent = s.label || ("Series " + (si + 1));
                   tr.appendChild(td0);
-                  for (let i = 0; i < maxLen; i++) {
+                  for (let i = 0; i < maxLen; i += tableStride) {
                     const tdLower = document.createElement("td");
                     tdLower.textContent = isMissing(lower[i]) ? "" : String(lower[i]);
                     tr.appendChild(tdLower);
@@ -9636,7 +9644,7 @@ svg.setAttribute("role", "group");
                   td0.setAttribute("scope", "row");
                   td0.textContent = s.label || ("Series " + (si + 1));
                   tr.appendChild(td0);
-                  for (let i = 0; i < maxLen; i++) {
+                  for (let i = 0; i < maxLen; i += tableStride) {
                     const td = document.createElement("td");
                     td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
                     tr.appendChild(td);
@@ -9653,7 +9661,7 @@ svg.setAttribute("role", "group");
               h.textContent = labelText(this, "series", "Series");
               hr.appendChild(h);
               const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
-              for (let i = 0; i < maxLen; i++) {
+              for (let i = 0; i < maxLen; i += tableStride) {
                 const th = document.createElement("th");
                 th.setAttribute("scope", "col");
                 th.textContent = labelText(this, "value", "Value") + " " + (i + 1);
@@ -9669,7 +9677,7 @@ svg.setAttribute("role", "group");
                 td0.setAttribute("scope", "row");
                 td0.textContent = s.label || ("Series " + (si + 1));
                 tr.appendChild(td0);
-                for (let i = 0; i < maxLen; i++) {
+                for (let i = 0; i < maxLen; i += tableStride) {
                   const td = document.createElement("td");
                   // R31-50: a missing value is an empty cell, not "0"/"NaN".
                   td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
@@ -14039,12 +14047,13 @@ define("contour-compare", ContourCompare);
  * Attributes: `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourSparkline extends ContourBase {
-    static get observed() { return ["points", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { points: { attribute: "points" }, src: { attribute: "src" } }; }
+    static get observed() { return ["points", "label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { points: { attribute: "points" }, label: { attribute: "label" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-sparkline");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "sparkline", "Sparkline"));
+      // Label door (gap 5): `label` is the aria-label source when no explicit aria-label is authored.
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "sparkline", "Sparkline"));
       wireStates(this);
       loadRemote(this, "points");
       if (renderStates(this, "sparkline")) return;
@@ -20123,10 +20132,12 @@ class ContourMinimap extends ContourBase {
   }
 define("contour-minimap", ContourMinimap);
 class ContourCoordinate extends ContourBase {
-    static get observed() { return ["value", "format", "locale", "precision", "live", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, live: { attribute: "live" }, src: { attribute: "src" } }; }
+    static get observed() { return ["value", "format", "locale", "precision", "live", "label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, live: { attribute: "live" }, label: { attribute: "label" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-coordinate");
+      // Label door (gap 5): `label` names the readout when no explicit aria-label is authored.
+      if (!this.hasAttribute("aria-label") && this.getAttribute("label")) this.setAttribute("aria-label", this.getAttribute("label"));
       wireStates(this);
       loadRemote(this, "value");
       if (renderStates(this, "coordinate")) return;
@@ -28635,12 +28646,13 @@ class ContourHoverCard extends ContourBase {
  * open time). Without `trigger`, right-click the host element itself to open.
  */
 class ContourContextMenu extends ContourBase {
-    static get observed() { return ["items", "trigger"]; }
-    static get properties() { return { items: { attribute: "items" }, trigger: { attribute: "trigger" } }; }
+    static get observed() { return ["items", "trigger", "label"]; }
+    static get properties() { return { items: { attribute: "items" }, trigger: { attribute: "trigger" }, label: { attribute: "label" } }; }
     render() {
       this.classList.add("c-context-menu");
       if (!this.hasAttribute("role")) this.setAttribute("role", "menu");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "context-menu", "Context menu"));
+      // Label door (gap 5): `label` is the aria-label source when no explicit aria-label is authored.
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "context-menu", "Context menu"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.id) this.id = contourId("context-menu");
       const items = this.getAttribute("items");
@@ -29210,8 +29222,8 @@ class ContourSideSheet extends ContourBase {
  * focusable, otherwise the Next/Done button (UG-12).
  */
 class ContourTour extends ContourBase {
-    static get observed() { return ["steps", "current", "open", "persist", "id"]; }
-    static get properties() { return { steps: { attribute: "steps" }, current: { attribute: "current" }, open: { attribute: "open", type: Boolean }, persist: { attribute: "persist", type: Boolean } }; }
+    static get observed() { return ["steps", "current", "open", "persist", "id", "label"]; }
+    static get properties() { return { steps: { attribute: "steps" }, current: { attribute: "current" }, open: { attribute: "open", type: Boolean }, persist: { attribute: "persist", type: Boolean }, label: { attribute: "label" } }; }
     _steps() {
       let parsed = [];
       try { const s = this.getAttribute("steps"); parsed = s ? JSON.parse(s) : []; } catch (e) { warnBadJson(this, "steps", e); parsed = []; }
@@ -29252,7 +29264,8 @@ class ContourTour extends ContourBase {
       this.classList.add("c-tour");
       this.setAttribute("role", "dialog");
       // No aria-modal: a tour is a coach mark pointing at a page target, so the page behind stays live.
-      this.setAttribute("aria-label", labelText(this, "tour", "Tour"));
+      // Label door (gap 5): `label` names the dialog when authored; explicit aria-label wins.
+      this.setAttribute("aria-label", this.getAttribute("aria-label") || this.getAttribute("label") || labelText(this, "tour", "Tour"));
       const parsed = this._steps();
       // First render normalizes open state: a tour with steps starts open unless persistence says it completed; after that `open` is the source of truth.
       if (!this._tourInitialized) {

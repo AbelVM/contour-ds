@@ -26,7 +26,7 @@ The form family — contour-input, contour-textarea, contour-field, contour-sele
 
 Every contour:* event the layer dispatches, the payload keys an emission site can carry, and the composed flag. Payload keys are the union of keys the emission sites pass; an empty payload is an event that carries no detail object. Composition here is what the flag is for: a component hosted inside another author's shadow root still surfaces its events to the document, and a consumer reads the same frozen list from window.ContourEvents.
 
-Event-name split is intentional: contour-panel emits contour:collapse; contour-disclosure and contour-tree emit contour:toggle. Listen to the name the element you use actually emits. Authored content wins over JSON attributes (contour-table, contour-tabs, contour-legend): when authored children exist the JSON path is skipped — this composition rule is a stable contract. contour-tabs re-renders when authored tabs/panels are appended after connection, so declarative markup needs no create-before-connect ordering. contour-range suppresses attribute write-back while dragging (contour:input is live, contour:change is commit). contour-command-palette supports presentation="inline" as well as the modal popover.
+Event-name split is intentional: contour-panel emits contour:collapse; contour-disclosure and contour-tree emit contour:toggle. Listen to the name the element you use actually emits. Authored content wins over JSON attributes (contour-table, contour-tabs, contour-legend): when authored children exist the JSON path is skipped — this composition rule is a stable contract. contour-tabs re-renders when authored tabs/panels are appended after connection, so declarative markup needs no create-before-connect ordering. contour-range suppresses attribute write-back while dragging (contour:input is live, contour:change is commit). contour-command-palette supports presentation="inline" as well as the modal popover. Parts are a contract, not a namespace: contour-table publishes tbody[part="body"], so hosts must scope part queries by element (div[part="body"] vs tbody[part="body"]) — an unscoped [part="body"] inside a widget matches the table body first. The legend selectable change (aria-pressed → aria-selected with listbox/option semantics) is deliberate (1.19.0). contour-panel[density="label"] is the first-class label-weight title; token overrides on the part remain supported.
 
 Interactive components emit bubbling contour:* CustomEvents on the host, so a parent handles them without coupling to internals. The menu below emits contour:select; the pagination emits contour:page.
 
@@ -141,4 +141,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `c4ec279bf8f6730c` · last committed 2026-12-13T13:43:50+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `26c26d2470fc38b6` · last committed 2026-12-13T14:34:05+01:00 · no URL: the project is private until v1.0.

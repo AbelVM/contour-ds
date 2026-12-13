@@ -727,7 +727,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:zoom</code></td><td><code>data</code>, <code>index</code>, <code>row</code></td><td>true</td></tr>
        </tbody>
      </table>
-     <p class="muted">Event-name split is intentional: <code>contour-panel</code> emits <code>contour:collapse</code>; <code>contour-disclosure</code> and <code>contour-tree</code> emit <code>contour:toggle</code>. Listen to the name the element you use actually emits. Authored content wins over JSON attributes (<code>contour-table</code>, <code>contour-tabs</code>, <code>contour-legend</code>): when authored children exist the JSON path is skipped — this composition rule is a stable contract. <code>contour-tabs</code> re-renders when authored tabs/panels are appended after connection, so declarative markup needs no create-before-connect ordering. <code>contour-range</code> suppresses attribute write-back while dragging (<code>contour:input</code> is live, <code>contour:change</code> is commit). <code>contour-command-palette</code> supports <code>presentation="inline"</code> as well as the modal popover.</p>
+     <p class="muted">Event-name split is intentional: <code>contour-panel</code> emits <code>contour:collapse</code>; <code>contour-disclosure</code> and <code>contour-tree</code> emit <code>contour:toggle</code>. Listen to the name the element you use actually emits. Authored content wins over JSON attributes (<code>contour-table</code>, <code>contour-tabs</code>, <code>contour-legend</code>): when authored children exist the JSON path is skipped — this composition rule is a stable contract. <code>contour-tabs</code> re-renders when authored tabs/panels are appended after connection, so declarative markup needs no create-before-connect ordering. <code>contour-range</code> suppresses attribute write-back while dragging (<code>contour:input</code> is live, <code>contour:change</code> is commit). <code>contour-command-palette</code> supports <code>presentation="inline"</code> as well as the modal popover. Parts are a contract, not a namespace: <code>contour-table</code> publishes <code>tbody[part="body"]</code>, so hosts must scope part queries by element (<code>div[part="body"]</code> vs <code>tbody[part="body"]</code>) — an unscoped <code>[part="body"]</code> inside a widget matches the table body first. The legend selectable change (<code>aria-pressed</code> → <code>aria-selected</code> with listbox/option semantics) is deliberate (1.19.0). <code>contour-panel[density="label"]</code> is the first-class label-weight title; token overrides on the part remain supported.</p>
    </div>
  </div>
             </div>
@@ -6625,7 +6625,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-context-menu</code></td>
-      <td><code>items</code>, <code>trigger</code></td>
+      <td><code>items</code>, <code>trigger</code>, <code>label</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -6641,7 +6641,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-coordinate</code></td>
-      <td><code>value</code>, <code>format</code>, <code>locale</code>, <code>precision</code>, <code>live</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>value</code>, <code>format</code>, <code>locale</code>, <code>precision</code>, <code>live</code>, <code>label</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code></td>
       <td><code>coordinate</code>, <code>value</code></td>
@@ -7761,7 +7761,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-sparkline</code></td>
-      <td><code>points</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>points</code>, <code>label</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>sparkline</code></td>
@@ -8049,7 +8049,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-tour</code></td>
-      <td><code>steps</code>, <code>current</code>, <code>open</code>, <code>persist</code>, <code>id</code></td>
+      <td><code>steps</code>, <code>current</code>, <code>open</code>, <code>persist</code>, <code>id</code>, <code>label</code></td>
       <td><code>open</code>, <code>persist</code></td>
       <td>—</td>
       <td>—</td>

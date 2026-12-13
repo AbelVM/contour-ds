@@ -6109,13 +6109,15 @@
       ],
       "attributes": [
         "items",
-        "trigger"
+        "trigger",
+        "label"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
         "items",
+        "label",
         "trigger"
       ],
       "propertyMetadata": {
@@ -6128,6 +6130,14 @@
           "json": false
         },
         "trigger": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -6279,6 +6289,7 @@
         "locale",
         "precision",
         "live",
+        "label",
         "empty",
         "loading",
         "error",
@@ -6296,6 +6307,7 @@
       "defaultValue": null,
       "controlledProperties": [
         "format",
+        "label",
         "live",
         "locale",
         "precision",
@@ -6336,6 +6348,14 @@
           "json": false
         },
         "live": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -22108,6 +22128,7 @@
       "states": [],
       "attributes": [
         "points",
+        "label",
         "empty",
         "loading",
         "error",
@@ -22124,11 +22145,20 @@
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
+        "label",
         "points",
         "src"
       ],
       "propertyMetadata": {
         "points": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -26739,7 +26769,8 @@
         "current",
         "open",
         "persist",
-        "id"
+        "id",
+        "label"
       ],
       "booleanAttributes": [
         "open",
@@ -26749,6 +26780,7 @@
       "defaultValue": null,
       "controlledProperties": [
         "current",
+        "label",
         "open",
         "persist",
         "steps"
@@ -26780,6 +26812,14 @@
         },
         "persist": {
           "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
+          "type": "string",
           "reflect": true,
           "controlled": false,
           "null": "clear",

@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.19.0";
+export var CONTOUR_VERSION = "1.19.1";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -652,6 +652,8 @@ export const CONTOUR_MESSAGES = Object.freeze({
   "cell": "Cell",
   "chart": "Chart",
   "chart-data": "Chart data",
+  "showing-sample": "Showing a sample",
+  "points": "points",
   "checkbox": "Checkbox",
   "class-breaks": "Class breaks",
   "class-count": "Class count",

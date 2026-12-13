@@ -3,6 +3,27 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.19.1] - 2026-12-13
+
+Patch release: closes the eight round-3 gaps from Libreship's catalog
+audit of 1.19.0 (contour-1.19-gaps.md). No API changes; compatibility
+range `>=1.17.0 <2.0.0` unchanged.
+
+### Fixed
+
+- **Chart grid span (Gap 1):** `.c-chart-grid--sparkline-grid` rules now follow the span-12 child rule in the sheet, so equal specificity resolves by order and sparkline cells take their column span instead of full width.
+- **Stacked bar track (Gap 2):** `.c-stacked-bar__track` is `flex: 1` — it was shrink-wrapping to zero width, collapsing the bar.
+- **Chart data table cap (Gap 3):** the generated data table samples columns evenly past 50 points per series (stride, not truncation) and the caption discloses the sample (`Showing a sample: N of M points`). `data-table="none"` remains the host-table escape hatch.
+- **Visually-hidden tables (Gap 4):** `.visually-hidden` and `.c-chart__data-table` carry `table-layout: fixed` so the 1px box holds against auto-layout max-content sizing.
+
+### Added
+
+- **Label door (Gap 5):** `label` attribute → aria-label fallback on `contour-sparkline`, `contour-coordinate`, `contour-context-menu` and `contour-tour`, matching the panel/chart/fab pattern. Explicit `aria-label` still wins.
+
+### Documentation
+
+- **Parts collision, legend semantics, panel density (Gaps 6-8):** the §22 contract paragraph now states that `::part()` queries must be scoped by element (host parts collide across instances), confirms the legend `aria-selected` change is deliberate, and documents `density="label"` as the first-class label-weight title with token overrides still supported.
+
 ## [1.19.0] - 2026-12-13
 
 Minor release: closes the 21 upstream proposals from Libreship's

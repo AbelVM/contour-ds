@@ -1324,12 +1324,13 @@ class ContourHoverCard extends ContourBase {
  * open time). Without `trigger`, right-click the host element itself to open.
  */
 class ContourContextMenu extends ContourBase {
-    static get observed() { return ["items", "trigger"]; }
-    static get properties() { return { items: { attribute: "items" }, trigger: { attribute: "trigger" } }; }
+    static get observed() { return ["items", "trigger", "label"]; }
+    static get properties() { return { items: { attribute: "items" }, trigger: { attribute: "trigger" }, label: { attribute: "label" } }; }
     render() {
       this.classList.add("c-context-menu");
       if (!this.hasAttribute("role")) this.setAttribute("role", "menu");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "context-menu", "Context menu"));
+      // Label door (gap 5): `label` is the aria-label source when no explicit aria-label is authored.
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "context-menu", "Context menu"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.id) this.id = contourId("context-menu");
       const items = this.getAttribute("items");
@@ -1899,8 +1900,8 @@ class ContourSideSheet extends ContourBase {
  * focusable, otherwise the Next/Done button (UG-12).
  */
 class ContourTour extends ContourBase {
-    static get observed() { return ["steps", "current", "open", "persist", "id"]; }
-    static get properties() { return { steps: { attribute: "steps" }, current: { attribute: "current" }, open: { attribute: "open", type: Boolean }, persist: { attribute: "persist", type: Boolean } }; }
+    static get observed() { return ["steps", "current", "open", "persist", "id", "label"]; }
+    static get properties() { return { steps: { attribute: "steps" }, current: { attribute: "current" }, open: { attribute: "open", type: Boolean }, persist: { attribute: "persist", type: Boolean }, label: { attribute: "label" } }; }
     _steps() {
       let parsed = [];
       try { const s = this.getAttribute("steps"); parsed = s ? JSON.parse(s) : []; } catch (e) { warnBadJson(this, "steps", e); parsed = []; }
@@ -1941,7 +1942,8 @@ class ContourTour extends ContourBase {
       this.classList.add("c-tour");
       this.setAttribute("role", "dialog");
       // No aria-modal: a tour is a coach mark pointing at a page target, so the page behind stays live.
-      this.setAttribute("aria-label", labelText(this, "tour", "Tour"));
+      // Label door (gap 5): `label` names the dialog when authored; explicit aria-label wins.
+      this.setAttribute("aria-label", this.getAttribute("aria-label") || this.getAttribute("label") || labelText(this, "tour", "Tour"));
       const parsed = this._steps();
       // First render normalizes open state: a tour with steps starts open unless persistence says it completed; after that `open` is the source of truth.
       if (!this._tourInitialized) {

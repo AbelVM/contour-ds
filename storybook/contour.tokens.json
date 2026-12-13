@@ -2804,7 +2804,7 @@
   },
   "$extensions": {
     "com.contour.version": {
-      "version": "1.19.0",
+      "version": "1.19.1",
       "deprecation": "A deprecated token keeps its name and gains a `$deprecated` boolean plus a `replacement` pointer in its `$extensions`; removals land in the next major release (see CHANGELOG.md)."
     },
     "com.contour.dtcg": {

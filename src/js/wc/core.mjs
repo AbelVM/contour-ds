@@ -651,6 +651,8 @@ export const CONTOUR_MESSAGES = Object.freeze({
   "cell": "Cell",
   "chart": "Chart",
   "chart-data": "Chart data",
+  "showing-sample": "Showing a sample",
+  "points": "points",
   "checkbox": "Checkbox",
   "class-breaks": "Class breaks",
   "class-count": "Class count",
