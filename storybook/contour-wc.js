@@ -23656,7 +23656,9 @@ class ContourTabs extends ContourBase {
       if (!this._tabsChildObserver && typeof MutationObserver === "function") {
         this._tabsChildObserver = new MutationObserver((muts) => {
           // Only authored appends count: generated tabs live inside .c-tabs__list and generated panels are rebuilt by render itself — reacting to those loops forever.
-          const relevant = muts.some((m) => Array.from(m.addedNodes).some((n) => n.nodeType === 1 && !n.hasAttribute("data-generated") && !n.closest(".c-tabs__list") && ((n.getAttribute && n.getAttribute("role") === "tab") || (n.classList && n.classList.contains("c-tabs__panel")))));
+          // The base class's own reset/restore re-inserts the same authored nodes every render (core.mjs _contourAuthored restore); those re-insertions are not appends. A node already in the authored snapshot is not new — only a node absent from it counts. Without this, each render's restore re-queues a render and the observer microtask loop never reaches timers (round-3 gap 10).
+          const known = new Set((this._contourAuthored && this._contourAuthored.nodes) || []);
+          const relevant = muts.some((m) => Array.from(m.addedNodes).some((n) => n.nodeType === 1 && !known.has(n) && !n.hasAttribute("data-generated") && !n.closest(".c-tabs__list") && ((n.getAttribute && n.getAttribute("role") === "tab") || (n.classList && n.classList.contains("c-tabs__panel")))));
           if (relevant) this.requestRender();
         });
         this._tabsChildObserver.observe(this, { childList: true });
