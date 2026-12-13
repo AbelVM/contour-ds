@@ -673,17 +673,24 @@ class ContourLiveBadge extends ContourBase {
  * SkeletonGroup: a group of N skeleton placeholders. Attributes: `count`, `size`, `shimmer`.
  */
 class ContourSkeletonGroup extends ContourBase {
-    static get observed() { return ["count", "size", "shimmer"]; }
-    static get properties() { return { count: { attribute: "count", type: Number }, size: { attribute: "size" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
+    static get observed() { return ["count", "size", "shimmer", "variant", "variants"]; }
+    static get properties() { return { count: { attribute: "count", type: Number }, size: { attribute: "size" }, variant: { attribute: "variant" }, variants: { attribute: "variants" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
     render() {
       this.classList.add("c-skeleton-group");
       const count = Math.max(0, parseInt(this.getAttribute("count") || "3", 10) || 3);
       const size = this.getAttribute("size");
       const shimmer = this.getAttribute("shimmer");
       Array.from(this.querySelectorAll(".c-skeleton")).forEach((n) => n.remove());
+      // Proportions (P18): `variants` (JSON/comma per-item) or single `variant` picks title/text/text-short/circle/rect per item.
+      let variants = null;
+      const vRaw = this.getAttribute("variants");
+      if (vRaw) { try { const v = JSON.parse(vRaw); if (Array.isArray(v)) variants = v.map(String); } catch (e) { variants = vRaw.split(",").map((x) => x.trim()); } }
+      const singleVariant = this.getAttribute("variant");
       for (let i = 0; i < count; i++) {
         const sk = document.createElement("div");
         sk.className = "c-skeleton";
+        const variant = (variants && variants[i]) || singleVariant;
+        if (variant) sk.classList.add("c-skeleton--" + variant);
         if (size) sk.classList.add("c-skeleton--" + size);
         // Same rule as contour-skeleton: placeholder is decorative, aria-hidden avoids noise.
         sk.setAttribute("aria-hidden", "true");

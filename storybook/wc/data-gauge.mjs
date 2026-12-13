@@ -569,8 +569,8 @@ define("contour-brush", ContourBrush);
  * Attributes: `segments`, `values`, `colors`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `normalize`.
  */
 class ContourStackedBar extends ContourBase {
-    static get observed() { return ["segments", "values", "colors", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "max", "no-cache"]; }
-    static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, max: { attribute: "max" } }; }
+    static get observed() { return ["segments", "values", "colors", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "max", "no-cache", "selected"]; }
+    static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, selected: { attribute: "selected" }, src: { attribute: "src" }, max: { attribute: "max" } }; }
     render() {
       this.classList.add("c-stacked-bar");
       // The segments are selectable marks, not decoration: role=img would make
@@ -620,6 +620,11 @@ class ContourStackedBar extends ContourBase {
         el.setAttribute("role", "button");
         el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-label", (label ? label + ": " : "") + v);
+        // Selected-segment contract (P18): controlled `selected` (index or label) marks the segment; click updates it.
+        const selRaw = this._stackedSelected !== undefined ? this._stackedSelected : this.getAttribute("selected");
+        const isSel = selRaw !== null && (String(i) === selRaw || label === selRaw);
+        el.classList.toggle("is-selected", isSel);
+        if (isSel) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
         return el;
       };
       if (hasNegative) {
@@ -653,6 +658,9 @@ class ContourStackedBar extends ContourBase {
       this._wiredStackedBar = true;
       const marks = () => Array.from(this.querySelectorAll(".c-stacked-bar__segment"));
       const emit = (mark) => {
+        const idx = Number(mark.dataset.index || "0");
+        this._stackedSelected = String(idx);
+        marks().forEach((m) => { const on = m === mark; m.classList.toggle("is-selected", on); if (on) m.setAttribute("aria-current", "true"); else m.removeAttribute("aria-current"); });
         this.dispatchEvent(new CustomEvent("contour:select", {
           bubbles: true,
           composed: true,
@@ -737,7 +745,7 @@ class ContourCategory extends ContourBase {
           const lbl = el.querySelector(".c-category__label");
           const valEl = el.querySelector(".c-category__value");
           const numeric = valEl ? Number(String(valEl.textContent).replace(/[^\d.-]/g, "")) : 0;
-          return { label: (lbl ? lbl.textContent : el.textContent).trim(), value: Number.isFinite(numeric) ? numeric : 0 };
+          return { label: (lbl ? lbl.textContent : el.textContent).trim(), value: Number.isFinite(numeric) ? numeric : 0, color: el.dataset.color || undefined, shape: el.dataset.shape || undefined };
         });
       } else {
         const iAttr = this.getAttribute("items");
@@ -776,6 +784,11 @@ class ContourCategory extends ContourBase {
       const decorate = (el, it, idx, keepAuthorLabel) => {
         const value = entryValue(it);
         const label = entryLabel(it);
+        // Per-item colour/shape slots (P3): item.color tints the bar; item.shape adds a marker class + data-shape.
+        const itemColor = (typeof it === "object" && it) ? (it.color || it.colour) : null;
+        const itemShape = (typeof it === "object" && it) ? (it.shape || it.marker || it.glyph) : null;
+        if (itemColor) { const safe = safeColor(itemColor); if (safe) el.style.setProperty("--category-color", safe); }
+        if (itemShape) { el.dataset.shape = String(itemShape); el.classList.add("c-category__item--shape-" + String(itemShape).replace(/[^a-z0-9-]/gi, "")); }
         el.setAttribute("role", "option");
         const sel = isSelectedEntry(it);
         el.setAttribute("aria-selected", sel ? "true" : "false");

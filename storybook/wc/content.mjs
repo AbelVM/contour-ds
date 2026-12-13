@@ -1,4 +1,4 @@
-import { setHTML, ContourBase, define, sanitizeHtml, headingTag, formatValue, navKey, isRtl, safeHref , warnBadJson, labelText, contourId } from './core.mjs';
+import { setHTML, ContourBase, define, sanitizeHtml, headingTag, formatValue, navKey, isRtl, safeHref , warnBadJson, labelText, contourId, supportsUntilFound } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, renderJsonError, clearJsonError } from './states.mjs';
 import { wireCopy } from './behaviours.mjs';
 
@@ -887,10 +887,11 @@ class ContourProseFull extends ContourBase {
   }
   define("contour-prose", ContourProseFull);
 class ContourPanel extends ContourBase {
-    static get observed() { return ["title", "subtitle", "status", "heading", "collapsible", "collapsed", "flush"]; }
-    static get properties() { return { title: { attribute: "title" }, subtitle: { attribute: "subtitle" }, status: { attribute: "status" }, collapsible: { attribute: "collapsible", type: Boolean }, collapsed: { attribute: "collapsed", type: Boolean }, flush: { attribute: "flush", type: Boolean } }; }
+    static get observed() { return ["title", "subtitle", "status", "heading", "collapsible", "collapsed", "flush", "density"]; }
+    static get properties() { return { title: { attribute: "title" }, subtitle: { attribute: "subtitle" }, status: { attribute: "status" }, collapsible: { attribute: "collapsible", type: Boolean }, collapsed: { attribute: "collapsed", type: Boolean }, flush: { attribute: "flush", type: Boolean }, density: { attribute: "density" } }; }
     render() {
       this.classList.add("c-panel");
+      this.classList.toggle("c-panel--label", this.getAttribute("density") === "label");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "Panel");
       const title = this.getAttribute("title");
@@ -948,6 +949,9 @@ class ContourPanel extends ContourBase {
       }
       // Wrap authored content in a body so it picks up the panel's padding.
       const body = this.ensure(".c-panel__body", () => { const el = document.createElement("div"); el.className = "c-panel__body"; return el; });
+      // Find-in-page (P7): collapsed body is until-found so browser find can reveal it; CSS hides it when collapsed.
+      if (this.hasAttribute("collapsible") && this.hasAttribute("collapsed")) { if (supportsUntilFound()) body.setAttribute("hidden", "until-found"); }
+      else if (body.getAttribute("hidden") === "until-found") body.removeAttribute("hidden");
       body.classList.toggle("c-panel__body--flush", this.hasAttribute("flush"));
       const head = this.querySelector(".c-panel__head");
       // Exclude the collapse toggle from the body wrap so it stays visible when collapsed.

@@ -96,9 +96,9 @@ export const Legend = {
   play: async ({ canvasElement }) => {
     const legend = canvasElement.querySelector("contour-legend");
     const item = legend.querySelector(".c-legend__item");
-    await expect(item).toHaveAttribute("aria-pressed", "true");
+    await expect(item).toHaveAttribute("aria-selected", "true");
     item.click();
-    await expect(item).toHaveAttribute("aria-pressed", "false");
+    await expect(item).toHaveAttribute("aria-selected", "false");
   },
 };
 

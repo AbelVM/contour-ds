@@ -39,9 +39,9 @@ export const Selectable = {
     await expect(legend).toHaveClass(/c-legend/);
     const items = legend.querySelectorAll(".c-legend__item");
     await expect(items.length).toBe(3);
-    await expect(items[0]).toHaveAttribute("aria-pressed", "true");
+    await expect(items[0]).toHaveAttribute("aria-selected", "true");
     items[0].click();
-    await expect(items[0]).toHaveAttribute("aria-pressed", "false");
+    await expect(items[0]).toHaveAttribute("aria-selected", "false");
   },
 };
 

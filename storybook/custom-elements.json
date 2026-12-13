@@ -1629,6 +1629,69 @@
                 "text": "CustomEvent<{ value }>"
               },
               "description": "Dispatched by contour-annotation."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-annotation."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ContourElement",
+          "tagName": "contour-annotation-list",
+          "customElement": true,
+          "description": "Contour component c-annotation-list (complete-widget).",
+          "attributes": [
+            {
+              "name": "items",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-annotation-list."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-annotation-list."
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-annotation-list."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
             }
           ]
         },
@@ -5165,6 +5228,13 @@
               "description": "Attribute for c-chart-grid."
             },
             {
+              "name": "layout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart-grid."
+            },
+            {
               "name": "lazy",
               "type": {
                 "text": "string"
@@ -5259,6 +5329,14 @@
                 "text": "string | null"
               },
               "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "layout"
             },
             {
               "kind": "field",
@@ -14699,6 +14777,13 @@
               "description": "Attribute for c-heatmap."
             },
             {
+              "name": "headers",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
               "name": "lazy",
               "type": {
                 "text": "string"
@@ -14735,6 +14820,13 @@
             },
             {
               "name": "retry",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
+              "name": "row-headers",
               "type": {
                 "text": "string"
               },
@@ -14844,6 +14936,14 @@
             },
             {
               "kind": "field",
+              "name": "headers",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "headers"
+            },
+            {
+              "kind": "field",
               "name": "lazy",
               "type": {
                 "text": "string | null"
@@ -14889,6 +14989,14 @@
                 "text": "string | null"
               },
               "attribute": "retry"
+            },
+            {
+              "kind": "field",
+              "name": "rowHeaders",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "row-headers"
             },
             {
               "kind": "field",
@@ -18150,6 +18258,21 @@
           "cssParts": [
             {
               "name": "legend"
+            },
+            {
+              "name": "items"
+            },
+            {
+              "name": "item"
+            },
+            {
+              "name": "swatch"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "glyph"
             }
           ],
           "events": [
@@ -18895,6 +19018,13 @@
           "description": "Contour component c-map-panel (complete-widget).",
           "attributes": [
             {
+              "name": "data-snap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-panel."
+            },
+            {
               "name": "title",
               "type": {
                 "text": "string"
@@ -18903,6 +19033,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "dataSnap",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "data-snap"
+            },
             {
               "kind": "field",
               "name": "title",
@@ -18921,6 +19059,15 @@
           "cssParts": [
             {
               "name": "map-panel"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:map-snap",
+              "type": {
+                "text": "CustomEvent<{ snap }>"
+              },
+              "description": "Dispatched by contour-map-panel."
             }
           ]
         },
@@ -21145,6 +21292,13 @@
               "description": "Boolean attribute for c-panel."
             },
             {
+              "name": "density",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-panel."
+            },
+            {
               "name": "flush",
               "type": {
                 "text": "boolean"
@@ -21196,6 +21350,14 @@
                 "text": "boolean"
               },
               "attribute": "collapsible"
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "density"
             },
             {
               "kind": "field",
@@ -27348,6 +27510,20 @@
                 "text": "string"
               },
               "description": "Attribute for c-skeleton-group."
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-skeleton-group."
+            },
+            {
+              "name": "variants",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-skeleton-group."
             }
           ],
           "members": [
@@ -27374,6 +27550,22 @@
                 "text": "string | null"
               },
               "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "variant"
+            },
+            {
+              "kind": "field",
+              "name": "variants",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "variants"
             }
           ]
         },
@@ -28356,7 +28548,23 @@
           "name": "ContourElement",
           "tagName": "contour-split-map",
           "customElement": true,
-          "description": "Contour component c-split-map (complete-widget)."
+          "description": "Contour component c-split-map (complete-widget).",
+          "slots": [
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "pane-left"
+            },
+            {
+              "name": "pane-right"
+            }
+          ]
         },
         {
           "kind": "class",
@@ -28434,6 +28642,17 @@
             },
             {
               "name": "right"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "pane-left"
+            },
+            {
+              "name": "pane-right"
+            },
+            {
+              "name": "divider"
             }
           ],
           "events": [
@@ -28543,6 +28762,13 @@
             },
             {
               "name": "segments",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-stacked-bar."
+            },
+            {
+              "name": "selected",
               "type": {
                 "text": "string"
               },
@@ -28665,6 +28891,14 @@
                 "text": "string | null"
               },
               "attribute": "segments"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
             },
             {
               "kind": "field",
@@ -30726,6 +30960,14 @@
                 "text": "string | null"
               },
               "attribute": "visible-columns"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "header"
+            },
+            {
+              "name": "body"
             }
           ],
           "events": [
@@ -34920,6 +35162,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-annotation-list",
+          "declaration": {
+            "name": "ContourElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-app",
           "declaration": {
             "name": "ContourAppElement",
@@ -38756,6 +39006,12 @@
     {
       "name": "contour:map-ready",
       "keys": []
+    },
+    {
+      "name": "contour:map-snap",
+      "keys": [
+        "snap"
+      ]
     },
     {
       "name": "contour:map-detach",

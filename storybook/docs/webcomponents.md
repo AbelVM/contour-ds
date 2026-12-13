@@ -26,6 +26,8 @@ The form family — contour-input, contour-textarea, contour-field, contour-sele
 
 Every contour:* event the layer dispatches, the payload keys an emission site can carry, and the composed flag. Payload keys are the union of keys the emission sites pass; an empty payload is an event that carries no detail object. Composition here is what the flag is for: a component hosted inside another author's shadow root still surfaces its events to the document, and a consumer reads the same frozen list from window.ContourEvents.
 
+Event-name split is intentional: contour-panel emits contour:collapse; contour-disclosure and contour-tree emit contour:toggle. Listen to the name the element you use actually emits. Authored content wins over JSON attributes (contour-table, contour-tabs, contour-legend): when authored children exist the JSON path is skipped — this composition rule is a stable contract. contour-tabs re-renders when authored tabs/panels are appended after connection, so declarative markup needs no create-before-connect ordering. contour-range suppresses attribute write-back while dragging (contour:input is live, contour:change is commit). contour-command-palette supports presentation="inline" as well as the modal popover.
+
 Interactive components emit bubbling contour:* CustomEvents on the host, so a parent handles them without coupling to internals. The menu below emits contour:select; the pagination emits contour:page.
 
 Concise usage notes for the web-component layer. The generated API cards above cover structural inputs (observed attributes, properties, parts); these notes cover intent, composition and gotchas the cards cannot express. Full text: tmp/dx_notes.md.
@@ -139,4 +141,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `87f7b1a38295ae32` · last committed 2026-12-11T17:39:53+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `ff80de216bdbb023` · last committed 2026-12-13T13:12:47+01:00 · no URL: the project is private until v1.0.

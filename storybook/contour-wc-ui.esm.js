@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, brownoutLevelFrom, shouldShed, brownoutDetailFor, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -1296,17 +1296,24 @@ class ContourLiveBadge extends ContourBase {
  * SkeletonGroup: a group of N skeleton placeholders. Attributes: `count`, `size`, `shimmer`.
  */
 class ContourSkeletonGroup extends ContourBase {
-    static get observed() { return ["count", "size", "shimmer"]; }
-    static get properties() { return { count: { attribute: "count", type: Number }, size: { attribute: "size" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
+    static get observed() { return ["count", "size", "shimmer", "variant", "variants"]; }
+    static get properties() { return { count: { attribute: "count", type: Number }, size: { attribute: "size" }, variant: { attribute: "variant" }, variants: { attribute: "variants" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
     render() {
       this.classList.add("c-skeleton-group");
       const count = Math.max(0, parseInt(this.getAttribute("count") || "3", 10) || 3);
       const size = this.getAttribute("size");
       const shimmer = this.getAttribute("shimmer");
       Array.from(this.querySelectorAll(".c-skeleton")).forEach((n) => n.remove());
+      // Proportions (P18): `variants` (JSON/comma per-item) or single `variant` picks title/text/text-short/circle/rect per item.
+      let variants = null;
+      const vRaw = this.getAttribute("variants");
+      if (vRaw) { try { const v = JSON.parse(vRaw); if (Array.isArray(v)) variants = v.map(String); } catch (e) { variants = vRaw.split(",").map((x) => x.trim()); } }
+      const singleVariant = this.getAttribute("variant");
       for (let i = 0; i < count; i++) {
         const sk = document.createElement("div");
         sk.className = "c-skeleton";
+        const variant = (variants && variants[i]) || singleVariant;
+        if (variant) sk.classList.add("c-skeleton--" + variant);
         if (size) sk.classList.add("c-skeleton--" + size);
         // Same rule as contour-skeleton: placeholder is decorative, aria-hidden avoids noise.
         sk.setAttribute("aria-hidden", "true");
@@ -2369,7 +2376,10 @@ class ContourMapPopup extends ContourBase {
           anchorEl.style.setProperty("anchor-name", anchorName);
           this.style.setProperty("position-anchor", anchorName);
         } else {
+          // Standalone mode (no map anchor): place at a visible fixed position instead of collapsing at the static origin.
           this.style.removeProperty("position-anchor");
+          this.style.setProperty("inset-inline-start", "var(--space-md)");
+          this.style.setProperty("inset-block-start", "var(--space-md)");
         }
       }
     }
@@ -2487,6 +2497,9 @@ class ContourMapPopup extends ContourBase {
       this.addEventListener("toggle", (e) => {
         if (e.newState === "open") {
           this._mapPopupLastFocus = document.activeElement; // U-7: remember opener.
+          // Focus-in parity: move focus into the popup (close button or host) so keyboard/AT users land on it; close restores to the opener.
+          const target = this.querySelector(".c-map-popup__close") || this;
+          try { target.focus({ preventScroll: true }); } catch (err) { try { target.focus(); } catch (e2) {} }
           requestAnimationFrame(() => { applyAnchor(); flipIfNeeded(); });
         }
       });
@@ -2792,6 +2805,69 @@ class ContourAnnotation extends ContourBase {
     }
   }
   define("contour-annotation", ContourAnnotation);
+  // Annotation list surface (P18): manages a set of pins (add/remove/select) so hosts need not hand-roll list management. Items JSON: [{label,x,y,kind,locked}]; emits contour:annotation-action {action:add|remove|select,...} and contour:select.
+  class ContourAnnotationList extends ContourBase {
+    static get observed() { return ["items", "label", "selected"]; }
+    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, selected: { attribute: "selected" } }; }
+    render() {
+      this.classList.add("c-annotation-list");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "list");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "annotations", "Annotations"));
+      const authored = Array.from(this.querySelectorAll(":scope > contour-annotation"));
+      let items = [];
+      if (authored.length) {
+        items = authored.map((el) => ({ label: el.getAttribute("label") || "", x: el.getAttribute("x") || "", y: el.getAttribute("y") || "", kind: el.getAttribute("kind") || "pin", locked: el.hasAttribute("locked") }));
+      } else {
+        const raw = this._annotationItemsOverride !== undefined ? JSON.stringify(this._annotationItemsOverride) : this.getAttribute("items");
+        if (raw) { try { const v = JSON.parse(raw); if (Array.isArray(v)) items = v; } catch (e) { warnBadJson(this, "items", e); } }
+        Array.from(this.querySelectorAll(":scope > .c-annotation-list__item")).forEach((n) => n.remove());
+        const sel = this._annotationSelected !== undefined ? this._annotationSelected : this.getAttribute("selected");
+        items.forEach((it, i) => {
+          const row = document.createElement("div");
+          row.className = "c-annotation-list__item";
+          row.setAttribute("role", "listitem");
+          row.dataset.index = String(i);
+          row.dataset.label = String(it.label || "");
+          if (sel !== null && String(it.label || i) === sel) row.classList.add("is-selected");
+          const lbl = document.createElement("span"); lbl.className = "c-annotation-list__label"; lbl.textContent = String(it.label || "");
+          const selBtn = document.createElement("button"); selBtn.type = "button"; selBtn.className = "c-btn c-btn--sm c-btn--ghost"; selBtn.textContent = labelText(this, "select", "Select"); selBtn.dataset.action = "select";
+          const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "c-btn c-btn--sm c-btn--ghost"; delBtn.textContent = labelText(this, "delete", "Delete"); delBtn.dataset.action = "remove";
+          row.appendChild(lbl); row.appendChild(selBtn); row.appendChild(delBtn);
+          this.appendChild(row);
+        });
+      }
+      this._annotationItems = items;
+    }
+    add(item) {
+      const items = [...(this._annotationItems || []), item];
+      this._annotationItemsOverride = items; this.requestRender();
+      this.dispatchEvent(new CustomEvent("contour:annotation-action", { bubbles: true, composed: true, detail: { action: "add", label: String(item.label || ""), kind: String(item.kind || "pin") } }));
+    }
+    removeAt(index) {
+      const items = [...(this._annotationItems || [])];
+      const gone = items.splice(index, 1)[0];
+      this._annotationItemsOverride = items; this.requestRender();
+      this.dispatchEvent(new CustomEvent("contour:annotation-action", { bubbles: true, composed: true, detail: { action: "remove", label: String(gone && gone.label || ""), kind: String(gone && gone.kind || "pin") } }));
+    }
+    enhance() {
+      if (this._wiredAnnotationList) return;
+      this._wiredAnnotationList = true;
+      this.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest("button[data-action]") : null;
+        if (!btn || !this.contains(btn)) return;
+        const row = btn.closest(".c-annotation-list__item");
+        const index = row ? Number(row.dataset.index) : -1;
+        const label = row ? (row.dataset.label || "") : "";
+        if (btn.dataset.action === "remove") { this.removeAt(index); return; }
+        if (btn.dataset.action === "select") {
+          this._annotationSelected = label || String(index); this.requestRender();
+          this.dispatchEvent(new CustomEvent("contour:annotation-action", { bubbles: true, composed: true, detail: { action: "select", label, kind: "pin" } }));
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label, key: label } }));
+        }
+      });
+    }
+  }
+  define("contour-annotation-list", ContourAnnotationList);
 
 /**
  * Style Switcher: a toggle-button group over map/styles. Attributes: `items`
@@ -2900,7 +2976,7 @@ class ContourStylePanel extends ContourBase {
          // classification method selector (policy)
          const clsLabel = document.createElement("label"); clsLabel.textContent = labelText(this, "classification", "Classification"); clsLabel.setAttribute("for", policyId); body.appendChild(clsLabel);
          const clsSel = document.createElement("select"); clsSel.id = policyId; clsSel.className = "c-style-panel__classification c-input"; clsSel.setAttribute("aria-label", labelText(this, "classification-method", "Classification method"));
-         ["equal","quantile","jenks","manual"].forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; clsSel.appendChild(o); });
+         ["equal","quantile","jenks","ckmeans","head-tail","logarithmic","bins","standard-deviation","symmetrical","categorical","manual"].forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; clsSel.appendChild(o); });
          const cls = this.getAttribute("classification"); if (cls) clsSel.value = cls;
          clsSel.title = (clsSel.options[clsSel.selectedIndex] && clsSel.options[clsSel.selectedIndex].textContent) || "";
          body.appendChild(clsSel);
@@ -2908,7 +2984,12 @@ class ContourStylePanel extends ContourBase {
          const palLabel = document.createElement("label"); palLabel.textContent = labelText(this, "palette", "Palette"); palLabel.setAttribute("for", paletteId); body.appendChild(palLabel);
          const pal = document.createElement("input"); pal.type = "text"; pal.id = paletteId; pal.className = "c-style-panel__palette c-input"; pal.placeholder = labelText(this, "palette", "Palette"); pal.setAttribute("aria-label", labelText(this, "palette", "Palette"));
          const palv = this.getAttribute("palette"); if (palv) pal.value = palv;
-         body.appendChild(pal);
+         // Palette picker: datalist of known ids (matplotlib/colorbrewer/crameri/carto/nicopal families); free text still allowed for host-registered ids, validated on Apply.
+         const palListId = paletteId + "-list";
+         pal.setAttribute("list", palListId);
+         const palList = document.createElement("datalist"); palList.id = palListId;
+         ["matplotlib.viridis","matplotlib.plasma","matplotlib.inferno","matplotlib.magma","matplotlib.cividis","matplotlib.turbo","colorbrewer.YlGn","colorbrewer.YlGnBu","colorbrewer.GnBu","colorbrewer.BuGn","colorbrewer.PuBuGn","colorbrewer.PuBu","colorbrewer.BuPu","colorbrewer.RdPu","colorbrewer.PuRd","colorbrewer.OrRd","colorbrewer.YlOrRd","colorbrewer.YlOrBr","colorbrewer.Purples","colorbrewer.Blues","colorbrewer.Greens","colorbrewer.Oranges","colorbrewer.Reds","colorbrewer.Greys","colorbrewer.PuOr","colorbrewer.BrBG","colorbrewer.PRGn","colorbrewer.PiYG","colorbrewer.RdBu","colorbrewer.RdGy","colorbrewer.RdYlBu","colorbrewer.Spectral","colorbrewer.RdYlGn","crameri.batlow","crameri.batlowK","crameri.batlowW","crameri.berlin","crameri.bilbao","crameri.acton","crameri.bam","crameri.bamako","carto.Burg","carto.BurgYl","carto.RedOr","carto.OrYel","carto.Peach","carto.PinkYl","carto.Mint","carto.BluGrn","carto.Teal","carto.Sunset","nicopal.Lithium","nicopal.Sodium","nicopal.Oxygen","nicopal.Carbon","nicopal.Iron","nicopal.Sulfur"].forEach((id) => { const o = document.createElement("option"); o.value = id; palList.appendChild(o); });
+         body.appendChild(pal); body.appendChild(palList);
          // n (class count)
          const nLabel = document.createElement("label"); nLabel.textContent = labelText(this, "classes", "Classes"); nLabel.setAttribute("for", nId); body.appendChild(nLabel);
          const nIn = document.createElement("input"); nIn.type = "number"; nIn.id = nId; nIn.className = "c-style-panel__n c-input"; nIn.min = "2"; nIn.max = "12"; nIn.setAttribute("aria-label", labelText(this, "class-count", "Class count"));
@@ -3012,7 +3093,7 @@ class ContourStylePanel extends ContourBase {
             const clsSel = document.createElement("select");
             clsSel.className = "c-style-panel__classification";
             clsSel.setAttribute("aria-label", labelText(this, "classification-method", "Classification method"));
-            ["equal","quantile","jenks","manual"].forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; clsSel.appendChild(o); });
+            ["equal","quantile","jenks","ckmeans","head-tail","logarithmic","bins","standard-deviation","symmetrical","categorical","manual"].forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; clsSel.appendChild(o); });
             if (typeof l === "object" && l.classification) clsSel.value = l.classification;
             row.appendChild(clsSel);
             // palette picker
@@ -3087,12 +3168,16 @@ class ContourStylePanel extends ContourBase {
             const cls = body.querySelector(".c-style-panel__classification");
             const pal = body.querySelector(".c-style-panel__palette");
             const n = body.querySelector(".c-style-panel__n");
-            const colors = Array.from(body.querySelectorAll(".c-style-panel__color")).map((c) => c.value);
+            const colorEls = Array.from(body.querySelectorAll(".c-style-panel__color"));
+            const colors = colorEls.map((c) => c.value);
+            const colorsEdited = colorEls.some((c) => c.hasAttribute("data-edited"));
             if (prop) payload.property = prop.value;
             if (cls) payload.classification = cls.value;
             if (pal) payload.palette = pal.value;
             if (n) payload.n = Number(n.value);
-            if (colors.length) payload.colors = colors;
+            // Untouched ramp is omitted (palette authority owns it); `edited` names which fields changed.
+            payload.edited = { colors: colorsEdited };
+            if (colors.length && colorsEdited) payload.colors = colors;
           }
           this.dispatchEvent(new CustomEvent("contour:style-resolved", { detail: payload, bubbles: true, composed: true }));
         } else if (t.dataset.action === "revert") {
@@ -3902,6 +3987,7 @@ class ContourSideSheet extends ContourBase {
       this.classList.add("c-side-sheet--" + side);
       const size = this.getAttribute("size");
       if (size === "sm" || size === "md" || size === "lg") this.classList.add("c-side-sheet--" + size);
+      if (this.getAttribute("mode") === "docked") this.classList.add("c-side-sheet--docked");
       if (this.hasAttribute("open")) { this.classList.add("is-open"); this.removeAttribute("inert"); }
       else { this.classList.remove("is-open"); // R24-119: inert when closed so content is not focusable offscreen.
         this.setAttribute("inert", ""); }

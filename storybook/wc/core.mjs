@@ -281,6 +281,7 @@ export function copyFeedback(trigger, ok) {
     "contour:map-style": { payload: ["style", "name"], composed: true },
     "contour:map-attach": { payload: ["capabilities"], composed: true },
     "contour:map-ready": { payload: [], composed: true },
+    "contour:map-snap": { payload: ["snap"], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
     "contour:map-viewport": { payload: ["crossesAntimeridian", "west", "south", "east", "north", "zoom", "center"], composed: true },
@@ -1945,6 +1946,17 @@ export const CONTOUR_MESSAGES = Object.freeze({
         }
       }
     };
+  }
+  // Lit-compatible brownout contract (P20): framework-neutral helpers a Lit (or any) base can adopt without inheriting ContourBase — read level from attributes, shed by threshold, publish detail. The withBrownout mixin above remains the vanilla ContourBase path.
+  export function brownoutLevelFrom(host) {
+    if (!host || typeof host.getAttribute !== "function") return 0;
+    return parseInt(host.getAttribute("brownout-level") || host.getAttribute("brownout") || host.getAttribute("level") || "0", 10) || 0;
+  }
+  export function shouldShed(host, threshold) { return brownoutLevelFrom(host) >= (threshold || 1); }
+  export function brownoutDetailFor(host) {
+    const level = brownoutLevelFrom(host);
+    const get = (n) => (host && typeof host.getAttribute === "function" ? host.getAttribute(n) || "" : "");
+    return { level, reason: get("brownout-reason"), shed: level > 0, recovery: get("brownout-recovery") };
   }
   /** Pure helper: compute brownout level from an attribute bag (framework-neutral). */
   export function levelFromAttributes(attrs = {}) {

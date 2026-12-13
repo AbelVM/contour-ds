@@ -614,11 +614,11 @@ class ContourSplitView extends ContourBase {
       if (this.getAttribute("left-label")) this.setAttribute("aria-label", this.getAttribute("left-label"));
       if (!this.querySelector(".c-split-view__pane")) {
         const p1 = document.createElement("div");
-        p1.className = "c-split-view__pane c-split-view__pane--left";
+        p1.className = "c-split-view__pane c-split-view__pane--left"; p1.setAttribute("part", "pane-left");
         p1.setAttribute("role", "region");
         if (this.getAttribute("left-label")) p1.setAttribute("aria-label", this.getAttribute("left-label"));
         const divider = document.createElement("div");
-        divider.className = "c-split-view__divider";
+        divider.className = "c-split-view__divider"; divider.setAttribute("part", "divider");
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
@@ -627,7 +627,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
         divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         const p2 = document.createElement("div");
-        p2.className = "c-split-view__pane c-split-view__pane--right";
+        p2.className = "c-split-view__pane c-split-view__pane--right"; p2.setAttribute("part", "pane-right");
         p2.setAttribute("role", "region");
         if (this.getAttribute("right-label")) p2.setAttribute("aria-label", this.getAttribute("right-label"));
         this.appendChild(p1);
@@ -642,7 +642,7 @@ class ContourSplitView extends ContourBase {
 // Divider created independently of pane guard; author panes still need it.
       if (!this.querySelector(".c-split-view__divider")) {
         const divider = document.createElement("div");
-        divider.className = "c-split-view__divider";
+        divider.className = "c-split-view__divider"; divider.setAttribute("part", "divider");
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");

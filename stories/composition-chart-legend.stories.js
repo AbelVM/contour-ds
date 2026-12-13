@@ -61,6 +61,6 @@ export const LegendToggleEmitsIntent = {
     await expect(item).toBeTruthy();
     item.click();
     await expect(status.textContent).toBe("a:false");
-    await expect(item).toHaveAttribute("aria-pressed", "false");
+    await expect(item).toHaveAttribute("aria-selected", "false");
   },
 };

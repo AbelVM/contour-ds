@@ -234,6 +234,7 @@ class ContourTabs extends ContourBase {
             if (!panel) {
               panel = document.createElement("div");
               panel.className = "c-tabs__panel";
+              panel.dataset.generated = "true";
               panel.id = panelId;
               panel.setAttribute("role", "tabpanel");
               this.appendChild(panel);
@@ -321,6 +322,7 @@ class ContourTabs extends ContourBase {
                }
               const panel = document.createElement("div");
               panel.className = "c-tabs__panel";
+              panel.dataset.generated = "true";
               panel.id = panelId;
               panel.setAttribute("role", "tabpanel");
               if (typeof t === "object" && t !== null && t.content !== undefined) {
@@ -342,7 +344,8 @@ class ContourTabs extends ContourBase {
       // Late-appended authored children re-render (P12): declarative markup appended after connect no longer needs createElement-before-connect.
       if (!this._tabsChildObserver && typeof MutationObserver === "function") {
         this._tabsChildObserver = new MutationObserver((muts) => {
-          const relevant = muts.some((m) => Array.from(m.addedNodes).some((n) => n.nodeType === 1 && ((n.getAttribute && n.getAttribute("role") === "tab") || (n.classList && n.classList.contains("c-tabs__panel")))));
+          // Only authored appends count: generated tabs live inside .c-tabs__list and generated panels are rebuilt by render itself — reacting to those loops forever.
+          const relevant = muts.some((m) => Array.from(m.addedNodes).some((n) => n.nodeType === 1 && !n.hasAttribute("data-generated") && !n.closest(".c-tabs__list") && ((n.getAttribute && n.getAttribute("role") === "tab") || (n.classList && n.classList.contains("c-tabs__panel")))));
           if (relevant) this.requestRender();
         });
         this._tabsChildObserver.observe(this, { childList: true });

@@ -15,7 +15,11 @@ class ContourLegend extends ContourBase {
       const graduated = this.hasAttribute("graduated");
       if (graduated) this.classList.add("c-legend--graduated");
       const continuous = this.hasAttribute("continuous");
-      if (continuous || this.hasAttribute("selectable")) {
+      if (this.hasAttribute("selectable")) {
+        // Host stays a named group; the inner .c-legend__items is the listbox (options must be its direct children for axe aria-required-children).
+        this.setAttribute("role", "group");
+        if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || labelText(this, "legend-items", "Legend items"));
+      } else if (continuous) {
         this.setAttribute("role", "group");
       } else {
         this.setAttribute("role", "list");
@@ -53,8 +57,9 @@ class ContourLegend extends ContourBase {
         try {
           const parsed = JSON.parse(items);
           const list = this.ensure(".c-legend__items", () => { const el = document.createElement("div"); el.className = "c-legend__items"; return el; });
+          list.setAttribute("part", "items");
           if (this.hasAttribute("selectable")) {
-            list.setAttribute("role", "group");
+            list.setAttribute("role", "listbox");
             list.setAttribute("aria-label", this.getAttribute("aria-label") || title || labelText(this, "legend-items", "Legend items"));
           } else {
             // Host already has role="list"; the inner container must stay generic.
@@ -80,17 +85,19 @@ class ContourLegend extends ContourBase {
             item.className = "c-legend__item";
             item.setAttribute("tabindex", "-1");
             if (selectedSet.has(String(key))) { item.classList.add("is-selected"); item.setAttribute("aria-current", "true"); }
+            item.setAttribute("part", "item");
             if (selectable) {
-              item.setAttribute("role", "button");
+              item.setAttribute("role", "option");
 // Restore pressed state from host's set so re-render doesn't reset items to pressed=true; set tracks UNPRESSED keys.
               const unpressed = this._legendUnpressed && this._legendUnpressed.has(key);
-              item.setAttribute("aria-pressed", unpressed ? "false" : "true");
+              item.setAttribute("aria-selected", unpressed ? "false" : "true");
               item.dataset.key = key;
             } else {
               item.setAttribute("role", "listitem");
               // aria-selected is not valid on role="listitem"; omit for non-selectable legends
             }
             const sw = document.createElement("span");
+            sw.setAttribute("part", "swatch");
             // U-23: the swatch is decorative; the item's label is its name.
             sw.setAttribute("aria-hidden", "true");
             if (graduated) {
@@ -114,9 +121,13 @@ class ContourLegend extends ContourBase {
             // geometry glyph
              const glyphShape = (it && (it.shape || it.marker || it.glyph)) || this.getAttribute("glyphs");
              if (glyphShape) {
+               // Glyph write-back (P11): contour applies the shape to the swatch itself (class + data-shape), no host rewrite needed.
+               const shapeName = String(glyphShape).replace(/[^a-z0-9-]/gi, "");
+               if (shapeName) { sw.classList.add("c-legend__swatch--" + shapeName); sw.dataset.shape = shapeName; }
                const g = document.createElement("span");
                g.className = "c-legend__glyph";
                g.setAttribute("part", "glyph");
+               g.setAttribute("aria-hidden", "true");
                g.textContent = glyphShape === "circle" ? "●" : glyphShape === "square" ? "■" : glyphShape === "triangle" ? "▲" : glyphShape === "diamond" ? "◆" : glyphShape === "star" ? "★" : String(glyphShape);
                if (it && it.size != null) g.style.fontSize = (typeof it.size === "number" ? it.size + "px" : String(it.size));
                item.appendChild(g);
@@ -131,6 +142,7 @@ class ContourLegend extends ContourBase {
              const lbl = document.createElement("span");
 // Bare item label addressable two ways: class for parser, data-label for toggle handler (glyph/break/caption never pollute identity).
              lbl.className = "c-legend__label";
+             lbl.setAttribute("part", "label");
              lbl.textContent = label;
              lbl.title = label;
              item.dataset.label = label;
@@ -390,8 +402,8 @@ class ContourLegend extends ContourBase {
         if (!this.hasAttribute("selectable")) return;
         const btn = e.target && e.target.closest ? e.target.closest(".c-legend__item") : null;
         if (!btn || !this.contains(btn)) return;
-        const pressed = btn.getAttribute("aria-pressed") !== "true";
-        btn.setAttribute("aria-pressed", String(pressed));
+        const pressed = btn.getAttribute("aria-selected") !== "true";
+        btn.setAttribute("aria-selected", String(pressed));
 // Persist pressed state on host so re-render restores it; set tracks UNPRESSED keys (empty = all pressed).
         this._legendUnpressed = this._legendUnpressed || new Set();
         const toggleKey = btn.dataset.key || btn.textContent.trim();
@@ -435,7 +447,7 @@ class ContourLegend extends ContourBase {
         const idx = items.indexOf(active);
         if (e.key === "Escape") {
           // clear selection
-          items.forEach((o) => o.setAttribute("aria-pressed", "false"));
+          items.forEach((o) => o.setAttribute("aria-selected", "false"));
           this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true }));
           return;
         }
@@ -476,8 +488,8 @@ class ContourLegend extends ContourBase {
         const items = Array.from(this.querySelectorAll(".c-legend__item"));
         let changed = false;
         items.forEach((o) => {
-          if (o.getAttribute("role") === "button" && o.getAttribute("aria-pressed") === "true") {
-            o.setAttribute("aria-pressed", "false");
+          if (o.getAttribute("role") === "option" && o.getAttribute("aria-selected") === "true") {
+            o.setAttribute("aria-selected", "false");
             changed = true;
           }
         });

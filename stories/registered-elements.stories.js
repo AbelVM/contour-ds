@@ -78,6 +78,7 @@ export const AnalysisStack = { ...makeStory("contour-analysis-stack"), parameter
 export const Anchor = { ...makeStory("contour-anchor"), parameters: { contour: { maturity: "complete-widget" } } };
 export const AnimationControls = { ...makeStory("contour-animation-controls"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Annotation = { ...makeStory("contour-annotation"), parameters: { contour: { maturity: "complete-widget" } } };
+export const AnnotationList = { ...makeStory("contour-annotation-list"), parameters: { contour: { maturity: "complete-widget" } } };
 export const App = { ...makeStory("contour-app"), parameters: { contour: { maturity: "composition" } } };
 export const AppBody = { ...makeStory("contour-app-body"), parameters: { contour: { maturity: "composition" } } };
 export const Avatar = { ...makeStory("contour-avatar"), parameters: { contour: { maturity: "complete-widget" } } };

@@ -194,6 +194,27 @@ class ContourTimeSeries extends ContourBase {
       series.forEach((s, si) => {
         const values = Array.isArray(s.values) ? s.values : [];
         const style = s.style || "bar";
+        // Band series (P18): {style:"band", upper:[], lower:[]} (or band:{upper,lower}) renders an area between bounds instead of two line series.
+        if (style === "band" || s.band) {
+          const band = s.band && typeof s.band === "object" ? s.band : s;
+          const upper = Array.isArray(band.upper) ? band.upper : values;
+          const lower = Array.isArray(band.lower) ? band.lower : [];
+          const color = s.color || `var(--chart-${((si % 8) + 1)})`;
+          const label = s.label || `Series ${si + 1}`;
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("viewBox", "0 0 300 120"); svg.setAttribute("preserveAspectRatio", "none");
+          svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+          const range = (max - min) || 1; const n = Math.max(upper.length, lower.length, 1);
+          const X = (i) => (i / Math.max(1, n - 1)) * 300; const Y = (v) => 120 - ((v - min) / range) * 120;
+          const up = upper.map((v, i) => (i === 0 ? "M" : "L") + " " + X(i).toFixed(2) + "," + Y(Number(v) || 0).toFixed(2)).join(" ");
+          const dn = lower.map((v, i) => "L" + X(lower.length - 1 - i).toFixed(2) + "," + Y(Number(v) || 0).toFixed(2)).join(" ");
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("class", "c-time-series__band"); path.setAttribute("data-series", String(si + 1));
+          path.setAttribute("d", up + " " + dn + " Z");
+          path.style.fill = color; path.style.opacity = "0.25"; path.style.stroke = "none";
+          path.setAttribute("role", "img"); path.setAttribute("aria-label", label + " band");
+          svg.appendChild(path); plot.appendChild(svg); return;
+        }
         const color = s.color || `var(--chart-${((si % 8) + 1)})`;
         const label = s.label || `Series ${si + 1}`;
         if (style === "line") {

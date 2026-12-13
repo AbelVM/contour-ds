@@ -452,10 +452,11 @@
     --color-info-soft: light-dark(oklch(94% 0.035 236), oklch(27% 0.055 236));
 
     /* -- Focus -------------------------------------------------------- */
-    --color-focus-ring: light-dark(var(--brand-700), var(--brand-400));
+    /* Ring clears 3:1 on surfaces and on primary fill in both schemes (light L18 vs brand-700 fill; dark L52 + surface halo composite). Host-overridable by design. */
+    --color-focus-ring: light-dark(oklch(18% 0.1 var(--brand-hue)), oklch(60% 0.1 var(--brand-hue)));
     --color-focus-halo: light-dark(
       oklch(94% 0.05 var(--brand-hue) / 0.9),
-      oklch(78% 0.12 var(--brand-hue) / 0.24)
+      oklch(17% 0.018 230 / 0.9)
     );
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --focus-width: 2px;
@@ -664,10 +665,10 @@
       oklch(94% 0.035 var(--brand-hue)),
       oklch(26% 0.05 var(--brand-hue))
     );
-    --color-focus-ring: light-dark(var(--brand-700), var(--brand-400));
+    --color-focus-ring: light-dark(oklch(18% 0.1 var(--brand-hue)), oklch(60% 0.1 var(--brand-hue)));
     --color-focus-halo: light-dark(
       oklch(94% 0.05 var(--brand-hue) / 0.9),
-      oklch(78% 0.12 var(--brand-hue) / 0.24)
+      oklch(17% 0.018 230 / 0.9)
     );
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --color-link: light-dark(var(--brand-700), var(--brand-300));
@@ -5894,8 +5895,8 @@
     display: none;
     z-index: var(--z-modal);
     flex-direction: column;
-    inline-size: min(calc(24rem * var(--density, 1)), 100%);
-    block-size: 100%;
+    inline-size: min(var(--sheet-inline-size, calc(24rem * var(--density, 1))), 100%);
+    block-size: var(--sheet-block-size, 100%);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
     background: var(--color-surface-1);
@@ -6985,6 +6986,10 @@
     font-weight: var(--weight-medium);
     color: var(--color-text);
   }
+  .c-annotation-list { display: grid; gap: var(--space-2xs); }
+  .c-annotation-list__item { display: flex; align-items: center; gap: var(--space-2xs); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-sm); }
+  .c-annotation-list__item.is-selected { background: var(--color-surface-2); }
+  .c-annotation-list__label { flex: 1; min-inline-size: 0; }
   .c-map-popup {
     padding: var(--space-sm) var(--space-md);
     border-radius: var(--radius-md);
@@ -7243,6 +7248,9 @@
   .c-side-sheet--sm { inline-size: min(18rem, 90vw); }
   .c-side-sheet--md { inline-size: min(24rem, 90vw); }
   .c-side-sheet--lg { inline-size: min(32rem, 90vw); }
+  /* Docked side-sheet (P4): in-flow at wide viewports, fixed overlay below. */
+  .c-side-sheet--docked { position: relative; inset: auto; transform: none; block-size: auto; }
+  @media (max-width: 64rem) { .c-side-sheet--docked { position: fixed; inset-block: 0; } .c-side-sheet--docked.c-side-sheet--end { inset-inline-end: 0; } .c-side-sheet--docked.c-side-sheet--start { inset-inline-start: 0; } }
   .c-side-sheet__title { font-size: var(--type-h4); font-weight: var(--weight-semibold); margin-block-end: var(--space-sm); }
   .c-side-sheet__panel {
     display: flex;
@@ -9066,6 +9074,10 @@
     gap: min(var(--space-md), 8%);
   }
 
+  .c-chart-grid--sparkline-grid {
+    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  }
+  .c-chart-grid--sparkline-grid > * { grid-column: auto; }
   .c-chart-grid > * {
     grid-column: span 12;
     /* R36-048: grid items must shrink below min-content at font-zoom 200% —
@@ -9415,6 +9427,14 @@
     letter-spacing: -0.012em;
     color: var(--color-text-strong);
   }
+  /* Label density (P6): instrument widgets need label-weight titles, not heading-weight. */
+  .c-panel--label .c-panel__title {
+    font-family: var(--font-sans);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: normal;
+    color: var(--color-text);
+  }
   /* A title generated from the `title` attribute is a direct child of the
      panel (not inside .c-panel__head), so it carries the head's padding. */
   .c-panel > .c-panel__title {
@@ -9450,6 +9470,7 @@
   .c-panel--collapsed .c-panel__body {
     display: none;
   }
+  /* until-found bodies are skipped by the UA until found; no content-visibility override (C-60). */
 
   .c-panel__body--flush {
     padding: 0;
@@ -10263,11 +10284,11 @@
     background: var(--color-surface-2);
   }
 
-  .c-legend__item[aria-pressed="false"] {
+  .c-legend__item[aria-pressed="false"], .c-legend__item[aria-selected="false"] {
     color: var(--color-text-muted);
   }
 
-  .c-legend__item[aria-pressed="false"] .c-legend__swatch {
+  .c-legend__item[aria-pressed="false"] .c-legend__swatch, .c-legend__item[aria-selected="false"] .c-legend__swatch {
     opacity: 0.4;
   }
 
@@ -10537,6 +10558,10 @@
     box-sizing: border-box;
   }
   .c-stacked-bar__segment--zero { min-inline-size: 0; }
+  .c-stacked-bar__segment.is-selected { outline: var(--focus-width) solid var(--color-focus-ring); outline-offset: -2px; }
+  .c-heatmap__header { font-size: var(--type-xs); font-weight: var(--weight-semibold); color: var(--color-text-muted); padding: var(--space-3xs); text-align: center; }
+  .c-heatmap__header-row { display: contents; }
+  .c-time-series__band { fill-opacity: 0.25; }
 
   /* CATEGORY — listbox with bar tracks */
   .c-category {
@@ -10556,8 +10581,20 @@
   .c-category__bar {
     block-size: 6px;
     border-radius: var(--radius-pill);
-    background: var(--color-primary);
+    background: var(--category-color, var(--color-primary));
   }
+  .c-category__item[data-shape] .c-category__label::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-inline-end: var(--space-2xs);
+    background: var(--category-color, var(--color-primary));
+    vertical-align: middle;
+  }
+  .c-category__item[data-shape="circle"] .c-category__label::before { border-radius: 50%; }
+  .c-category__item[data-shape="square"] .c-category__label::before { border-radius: 0; }
+  .c-category__item[data-shape="diamond"] .c-category__label::before { transform: rotate(45deg); }
   .c-category__label { font-size: var(--type-sm); }
   .c-category__value { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-text-muted); }
 
@@ -13078,7 +13115,7 @@
   .c-split-map {
     display: flex;
     inline-size: 100%;
-    block-size: calc(30rem * var(--density, 1));
+    block-size: var(--split-view-block-size, calc(30rem * var(--density, 1)));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -13105,7 +13142,7 @@
   .c-split-view {
     display: flex;
     inline-size: 100%;
-    block-size: calc(30rem * var(--density, 1));
+    block-size: var(--split-view-block-size, calc(30rem * var(--density, 1)));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -13187,7 +13224,7 @@
   }
   .c-split-view--vertical {
     flex-direction: column;
-    block-size: calc(20rem * var(--density, 1));
+    block-size: var(--split-view-block-size, calc(20rem * var(--density, 1)));
   }
   .c-split-view--vertical .c-split-view__divider {
     inline-size: auto;
@@ -13335,10 +13372,9 @@
     /* R34-85: size to the *visible* viewport so mobile toolbars and the
        on-screen keyboard do not clip the drawer. svh is the fallback (toolbars
        shown); dvh adapts as they collapse and the keyboard opens. */
-    block-size: 100svh;
-    block-size: 100dvh;
+    block-size: var(--drawer-block-size, 100dvh);
     inset-inline-end: 0;
-    inline-size: min(calc(26rem * var(--density, 1)), 100vw);
+    inline-size: min(var(--drawer-inline-size, calc(26rem * var(--density, 1))), 100vw);
     display: none;
     flex-direction: column;
     border-inline-start: 1px solid var(--color-border);
@@ -13469,6 +13505,11 @@
   }
   /* The inline drawer is display:flex, so the hidden attribute must yield. */
   .c-drawer--inline[hidden] { display: none; }
+  /* Docked mode (P4): in-flow beside content at wide viewports, overlay below. Host keeps authored children in place; only positioning changes. */
+  .c-drawer--docked { position: relative; inset: auto; block-size: auto; min-block-size: 100%; box-shadow: none; }
+  @media (max-width: 64rem) {
+    .c-drawer--docked { position: fixed; inset-block: 0; inset-inline-end: 0; block-size: var(--drawer-block-size, 100dvh); box-shadow: var(--shadow-xl); }
+  }
 
   /* 10. SURVEY LINE — provenance of a number */
   .c-survey {
@@ -17027,7 +17068,7 @@
       --color-info: var(--lumen-600);
       --color-info-text: var(--lumen-700);
       --color-info-soft: oklch(94% 0.035 236);
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-tooltip-bg: oklch(26% 0.02 230);
@@ -17099,7 +17140,7 @@
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
       --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);
@@ -17198,8 +17239,8 @@
         --color-info: var(--lumen-400);
         --color-info-text: var(--lumen-300);
         --color-info-soft: oklch(27% 0.055 236);
-        --color-focus-ring: var(--brand-400);
-        --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+        --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+        --color-focus-halo: oklch(17% 0.018 230 / 0.9);
         --color-selection: oklch(28% 0.05 var(--brand-hue));
         --color-tooltip-bg: oklch(88% 0.014 230);
         --color-tooltip-fg: oklch(20% 0.018 230);
@@ -17270,8 +17311,8 @@
         --color-primary-solid: var(--brand-400);
         --color-on-primary-solid: var(--basalt-1000);
         --color-primary-soft: oklch(26% 0.05 var(--brand-hue));
-        --color-focus-ring: var(--brand-400);
-        --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+        --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+        --color-focus-halo: oklch(17% 0.018 230 / 0.9);
         --color-selection: oklch(28% 0.05 var(--brand-hue));
         --color-link: var(--brand-300);
         --color-link-hover: var(--brand-200);
@@ -17373,8 +17414,8 @@
       --color-info: var(--lumen-400);
       --color-info-text: var(--lumen-300);
       --color-info-soft: oklch(27% 0.055 236);
-      --color-focus-ring: var(--brand-400);
-      --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+      --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+      --color-focus-halo: oklch(17% 0.018 230 / 0.9);
       --color-selection: oklch(28% 0.05 var(--brand-hue));
       --color-tooltip-bg: oklch(88% 0.014 230);
       --color-tooltip-fg: oklch(20% 0.018 230);
@@ -17445,8 +17486,8 @@
       --color-primary-solid: var(--brand-400);
       --color-on-primary-solid: var(--basalt-1000);
       --color-primary-soft: oklch(26% 0.05 var(--brand-hue));
-      --color-focus-ring: var(--brand-400);
-      --color-focus-halo: oklch(78% 0.12 var(--brand-hue) / 0.24);
+      --color-focus-ring: oklch(60% 0.1 var(--brand-hue));
+      --color-focus-halo: oklch(17% 0.018 230 / 0.9);
       --color-selection: oklch(28% 0.05 var(--brand-hue));
       --color-link: var(--brand-300);
       --color-link-hover: var(--brand-200);
@@ -17542,7 +17583,7 @@
       --color-info: var(--lumen-600);
       --color-info-text: var(--lumen-700);
       --color-info-soft: oklch(94% 0.035 236);
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-tooltip-bg: oklch(26% 0.02 230);
@@ -17614,7 +17655,7 @@
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
       --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
-      --color-focus-ring: var(--brand-700);
+      --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
       --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);

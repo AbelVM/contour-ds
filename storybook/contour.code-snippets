@@ -120,6 +120,17 @@
     "description": "Contour c-annotation (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-annotation-list": {
+    "prefix": [
+      "contour-annotation-list",
+      "c-annotation-list"
+    ],
+    "body": [
+      "<contour-annotation-list items=\"${1:items}\" label=\"${2:label}\">$0</contour-annotation-list>"
+    ],
+    "description": "Contour c-annotation-list (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-app": {
     "prefix": [
       "contour-app",

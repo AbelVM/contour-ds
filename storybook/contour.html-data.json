@@ -507,6 +507,33 @@
       ]
     },
     {
+      "name": "contour-annotation-list",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-annotation-list` (complete-widget). Elements: c-annotation-list__item, c-annotation-list__label."
+      },
+      "attributes": [
+        {
+          "name": "items",
+          "description": "Attribute for c-annotation-list."
+        },
+        {
+          "name": "label",
+          "description": "Attribute for c-annotation-list."
+        },
+        {
+          "name": "selected",
+          "description": "Attribute for c-annotation-list."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
       "name": "contour-app",
       "description": {
         "kind": "markdown",
@@ -1626,7 +1653,7 @@
       "name": "contour-chart-grid",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-chart-grid` (complete-widget). Elements: c-chart-grid__empty, c-chart-grid__title. Parts: chart-grid. Slots: (default)."
+        "value": "Contour component `c-chart-grid` (complete-widget). Variants: c-chart-grid--sparkline-grid. Elements: c-chart-grid__empty, c-chart-grid__title. Parts: chart-grid. Slots: (default)."
       },
       "attributes": [
         {
@@ -1639,6 +1666,10 @@
         },
         {
           "name": "error",
+          "description": "Attribute for c-chart-grid."
+        },
+        {
+          "name": "layout",
           "description": "Attribute for c-chart-grid."
         },
         {
@@ -3608,7 +3639,7 @@
       "name": "contour-drawer",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-drawer` (complete-widget). Variants: c-drawer--inline. Elements: c-drawer__body, c-drawer__close, c-drawer__foot, c-drawer__head, c-drawer__title. Parts: drawer. Slots: (default)."
+        "value": "Contour component `c-drawer` (complete-widget). Variants: c-drawer--docked, c-drawer--inline. Elements: c-drawer__body, c-drawer__close, c-drawer__foot, c-drawer__head, c-drawer__title. Parts: drawer. Slots: (default)."
       },
       "attributes": [
         {
@@ -4718,7 +4749,7 @@
       "name": "contour-heatmap",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-heatmap` (complete-widget). Elements: c-heatmap__cell, c-heatmap__empty, c-heatmap__error, c-heatmap__legend, c-heatmap__legend-bar, c-heatmap__loading, c-heatmap__tooltip. Parts: heatmap. Slots: (default)."
+        "value": "Contour component `c-heatmap` (complete-widget). Elements: c-heatmap__cell, c-heatmap__empty, c-heatmap__error, c-heatmap__header, c-heatmap__header-row, c-heatmap__legend, c-heatmap__legend-bar, c-heatmap__loading, c-heatmap__tooltip. Parts: heatmap. Slots: (default)."
       },
       "attributes": [
         {
@@ -4758,6 +4789,10 @@
           "description": "Attribute for c-heatmap."
         },
         {
+          "name": "headers",
+          "description": "Attribute for c-heatmap."
+        },
+        {
           "name": "lazy",
           "description": "Attribute for c-heatmap."
         },
@@ -4779,6 +4814,10 @@
         },
         {
           "name": "retry",
+          "description": "Attribute for c-heatmap."
+        },
+        {
+          "name": "row-headers",
           "description": "Attribute for c-heatmap."
         },
         {
@@ -5629,7 +5668,7 @@
       "name": "contour-legend",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-legend` (complete-widget). Variants: c-legend--graduated, c-legend--inline, c-legend--interactive. Elements: c-legend__audit, c-legend__break-input, c-legend__break-label, c-legend__caption, c-legend__classification, c-legend__empty, c-legend__error, c-legend__glyph, c-legend__item, c-legend__items, c-legend__loading, c-legend__method, c-legend__no-data, c-legend__norm, c-legend__ramp, c-legend__ramp-break, c-legend__ramp-label, c-legend__ramp-label--end, c-legend__ramp-label--start, c-legend__ramp-segment, c-legend__scale, c-legend__size, c-legend__swatch, c-legend__swatch--graduated, c-legend__swatch--line, c-legend__table, c-legend__table-wrap, c-legend__title. Parts: legend. Slots: (default)."
+        "value": "Contour component `c-legend` (complete-widget). Variants: c-legend--graduated, c-legend--inline, c-legend--interactive. Elements: c-legend__audit, c-legend__break-input, c-legend__break-label, c-legend__caption, c-legend__classification, c-legend__empty, c-legend__error, c-legend__glyph, c-legend__item, c-legend__items, c-legend__loading, c-legend__method, c-legend__no-data, c-legend__norm, c-legend__ramp, c-legend__ramp-break, c-legend__ramp-label, c-legend__ramp-label--end, c-legend__ramp-label--start, c-legend__ramp-segment, c-legend__scale, c-legend__size, c-legend__swatch, c-legend__swatch--graduated, c-legend__swatch--line, c-legend__table, c-legend__table-wrap, c-legend__title. Parts: legend, items, item, swatch, label, glyph. Slots: (default)."
       },
       "attributes": [
         {
@@ -6031,6 +6070,10 @@
         "value": "Contour component `c-map-panel` (complete-widget). Variants: c-map-panel--bottom, c-map-panel--left, c-map-panel--right, c-map-panel--top. Elements: c-map-panel__handle. Parts: map-panel. Slots: (default)."
       },
       "attributes": [
+        {
+          "name": "data-snap",
+          "description": "Attribute for c-map-panel."
+        },
         {
           "name": "title",
           "description": "Attribute for c-map-panel."
@@ -6745,7 +6788,7 @@
       "name": "contour-panel",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-panel` (complete-widget). Variants: c-panel--collapsed. Elements: c-panel__actions, c-panel__body, c-panel__body--flush, c-panel__collapse, c-panel__foot, c-panel__head, c-panel__status, c-panel__status--error, c-panel__status--live, c-panel__subtitle, c-panel__title. Parts: panel. Slots: (default)."
+        "value": "Contour component `c-panel` (complete-widget). Variants: c-panel--collapsed, c-panel--label. Elements: c-panel__actions, c-panel__body, c-panel__body--flush, c-panel__collapse, c-panel__foot, c-panel__head, c-panel__status, c-panel__status--error, c-panel__status--live, c-panel__subtitle, c-panel__title. Parts: panel. Slots: (default)."
       },
       "attributes": [
         {
@@ -6755,6 +6798,10 @@
         {
           "name": "collapsible",
           "description": "Boolean attribute for c-panel."
+        },
+        {
+          "name": "density",
+          "description": "Attribute for c-panel."
         },
         {
           "name": "flush",
@@ -9596,7 +9643,7 @@
       "name": "contour-side-sheet",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-side-sheet` (composition). Variants: c-side-sheet--end, c-side-sheet--lg, c-side-sheet--md, c-side-sheet--sm, c-side-sheet--start. Elements: c-side-sheet__panel, c-side-sheet__title."
+        "value": "Contour component `c-side-sheet` (composition). Variants: c-side-sheet--docked, c-side-sheet--end, c-side-sheet--lg, c-side-sheet--md, c-side-sheet--sm, c-side-sheet--start. Elements: c-side-sheet__panel, c-side-sheet__title."
       },
       "attributes": [
         {
@@ -9702,6 +9749,14 @@
         },
         {
           "name": "size",
+          "description": "Attribute for c-skeleton-group."
+        },
+        {
+          "name": "variant",
+          "description": "Attribute for c-skeleton-group."
+        },
+        {
+          "name": "variants",
           "description": "Attribute for c-skeleton-group."
         }
       ],
@@ -10040,7 +10095,7 @@
       "name": "contour-split-map",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-split-map` (complete-widget). Elements: c-split-map__pane, c-split-map__pane--left, c-split-map__pane--right."
+        "value": "Contour component `c-split-map` (complete-widget). Elements: c-split-map__pane, c-split-map__pane--left, c-split-map__pane--right. Parts: pane-left, pane-right. Slots: left, right."
       },
       "references": [
         {
@@ -10053,7 +10108,7 @@
       "name": "contour-split-view",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-split-view` (complete-widget). Variants: c-split-view--horizontal, c-split-view--vertical. Elements: c-split-view__divider, c-split-view__divider--dragging, c-split-view__pane, c-split-view__pane--left, c-split-view__pane--right. Slots: left, right."
+        "value": "Contour component `c-split-view` (complete-widget). Variants: c-split-view--horizontal, c-split-view--vertical. Elements: c-split-view__divider, c-split-view__divider--dragging, c-split-view__pane, c-split-view__pane--left, c-split-view__pane--right. Parts: pane-left, pane-right, divider. Slots: left, right."
       },
       "attributes": [
         {
@@ -10142,6 +10197,10 @@
         },
         {
           "name": "segments",
+          "description": "Attribute for c-stacked-bar."
+        },
+        {
+          "name": "selected",
           "description": "Attribute for c-stacked-bar."
         },
         {
@@ -10701,7 +10760,7 @@
       "name": "contour-table",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__empty, c-table__error, c-table__filter-input, c-table__loading, c-table__number, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort."
+        "value": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__empty, c-table__error, c-table__filter-input, c-table__loading, c-table__number, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort. Parts: header, body."
       },
       "attributes": [
         {
@@ -11295,7 +11354,7 @@
       "name": "contour-time-series",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__axis, c-time-series__bar, c-time-series__empty, c-time-series__error, c-time-series__line, c-time-series__loading, c-time-series__note, c-time-series__plot, c-time-series__point, c-time-series__tooltip."
+        "value": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__axis, c-time-series__band, c-time-series__bar, c-time-series__empty, c-time-series__error, c-time-series__line, c-time-series__loading, c-time-series__note, c-time-series__plot, c-time-series__point, c-time-series__tooltip."
       },
       "attributes": [
         {

@@ -14,6 +14,7 @@ declare global {
       "contour-anchor": Partial<ContourAnchorElement> & Record<string, any>;
       "contour-animation-controls": Partial<ContourAnimationControlsElement> & Record<string, any>;
       "contour-annotation": Partial<ContourAnnotationElement> & Record<string, any>;
+      "contour-annotation-list": Partial<ContourElement> & Record<string, any>;
       "contour-app": Partial<ContourAppElement> & Record<string, any>;
       "contour-app-body": Partial<ContourElement> & Record<string, any>;
       "contour-avatar": Partial<ContourAvatarElement> & Record<string, any>;

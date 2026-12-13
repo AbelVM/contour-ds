@@ -181,7 +181,7 @@ export const ExplorerWithLegendCrossFilter = {
     await expect(canvasElement.querySelector("contour-chart .c-chart__empty")).toBeNull();
     await expect(legend).toHaveAttribute("selectable");
 
-    const open = [...legend.querySelectorAll("[role='button'],button,li")].find((n) =>
+    const open = [...legend.querySelectorAll("[role='option'],[role='button'],button,li")].find((n) =>
       /open/i.test(n.textContent || ""),
     );
     await expect(open).toBeTruthy();

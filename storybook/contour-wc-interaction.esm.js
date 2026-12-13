@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, brownoutLevelFrom, shouldShed, brownoutDetailFor, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -1238,11 +1238,11 @@ class ContourSplitView extends ContourBase {
       if (this.getAttribute("left-label")) this.setAttribute("aria-label", this.getAttribute("left-label"));
       if (!this.querySelector(".c-split-view__pane")) {
         const p1 = document.createElement("div");
-        p1.className = "c-split-view__pane c-split-view__pane--left";
+        p1.className = "c-split-view__pane c-split-view__pane--left"; p1.setAttribute("part", "pane-left");
         p1.setAttribute("role", "region");
         if (this.getAttribute("left-label")) p1.setAttribute("aria-label", this.getAttribute("left-label"));
         const divider = document.createElement("div");
-        divider.className = "c-split-view__divider";
+        divider.className = "c-split-view__divider"; divider.setAttribute("part", "divider");
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
@@ -1251,7 +1251,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
         divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         const p2 = document.createElement("div");
-        p2.className = "c-split-view__pane c-split-view__pane--right";
+        p2.className = "c-split-view__pane c-split-view__pane--right"; p2.setAttribute("part", "pane-right");
         p2.setAttribute("role", "region");
         if (this.getAttribute("right-label")) p2.setAttribute("aria-label", this.getAttribute("right-label"));
         this.appendChild(p1);
@@ -1266,7 +1266,7 @@ class ContourSplitView extends ContourBase {
 // Divider created independently of pane guard; author panes still need it.
       if (!this.querySelector(".c-split-view__divider")) {
         const divider = document.createElement("div");
-        divider.className = "c-split-view__divider";
+        divider.className = "c-split-view__divider"; divider.setAttribute("part", "divider");
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");

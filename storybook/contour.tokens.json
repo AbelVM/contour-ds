@@ -1060,7 +1060,23 @@
       "$description": "A soft info tint for neutral notes."
     },
     "focus-ring": {
-      "$value": "{brand.700}",
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.18,
+          0.1,
+          182.5
+        ]
+      },
+      "$extensions": {
+        "com.contour.css": {
+          "knob-resolved": [
+            "--brand-hue"
+          ],
+          "declared": "light-dark(oklch(18% 0.1 var(--brand-hue)), oklch(60% 0.1 var(--brand-hue)))"
+        }
+      },
       "$description": "The focus indicator ring; must clear 3:1 against adjacent colors (WCAG 2.4.13)."
     },
     "focus-halo": {
@@ -1079,7 +1095,7 @@
           "knob-resolved": [
             "--brand-hue"
           ],
-          "declared": "light-dark( oklch(94% 0.05 var(--brand-hue) / 0.9), oklch(78% 0.12 var(--brand-hue) / 0.24) )"
+          "declared": "light-dark( oklch(94% 0.05 var(--brand-hue) / 0.9), oklch(17% 0.018 230 / 0.9) )"
         }
       },
       "$description": "A soft halo around the focus ring for contrast on busy surfaces."
@@ -2788,7 +2804,7 @@
   },
   "$extensions": {
     "com.contour.version": {
-      "version": "1.18.1",
+      "version": "1.19.0",
       "deprecation": "A deprecated token keeps its name and gains a `$deprecated` boolean plus a `replacement` pointer in its `$extensions`; removals land in the next major release (see CHANGELOG.md)."
     },
     "com.contour.dtcg": {

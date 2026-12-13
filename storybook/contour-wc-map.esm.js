@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, brownoutLevelFrom, shouldShed, brownoutDetailFor, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -2685,10 +2685,15 @@ class ContourMapArea extends ContourBase {
     }
   define("contour-map-area", ContourMapArea);
 class ContourMapPanel extends ContourBase {
-    static get observed() { return ["title"]; }
+    static get observed() { return ["title", "data-snap"]; }
     static get properties() { return { title: { attribute: "title" } }; }
      render() {
       this.classList.add("c-map-panel");
+      // Snap handle (narrow-viewport bottom-sheet): rendered only when data-snap is present or viewport is narrow via CSS; JS owns cycling peek<->full.
+      if (this.hasAttribute("data-snap")) {
+        const handle = this.ensure(".c-map-panel__handle", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-map-panel__handle"; b.setAttribute("aria-label", "Toggle panel size"); return b; });
+        if (handle.parentNode !== this) this.prepend(handle);
+      }
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       const title = this.getAttribute("title");
       // The accessible name follows the title only while it is the one we
@@ -2702,6 +2707,36 @@ class ContourMapPanel extends ContourBase {
         this.removeAttribute("aria-label");
         this._mapPanelTitle = null;
       }
+    }
+    _cycleSnap() {
+      const cur = this.getAttribute("data-snap");
+      const next = cur === "full" ? "peek" : "full";
+      this.setAttribute("data-snap", next);
+      this.dispatchEvent(new CustomEvent("contour:map-snap", { bubbles: true, composed: true, detail: { snap: next } }));
+    }
+    enhance() {
+      if (this._wiredMapPanel) return;
+      this._wiredMapPanel = true;
+      this.addEventListener("click", (e) => {
+        const h = e.target && e.target.closest ? e.target.closest(".c-map-panel__handle") : null;
+        if (h && this.contains(h)) this._cycleSnap();
+      });
+      this.addEventListener("keydown", (e) => {
+        const h = e.target && e.target.closest ? e.target.closest(".c-map-panel__handle") : null;
+        if (!h || !this.contains(h)) return;
+        if (e.key === "Enter" || e.key === " " || e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); this._cycleSnap(); }
+      });
+      let dragY = null;
+      this.addEventListener("pointerdown", (e) => {
+        const h = e.target && e.target.closest ? e.target.closest(".c-map-panel__handle") : null;
+        if (!h || !this.contains(h)) return;
+        dragY = e.clientY;
+      });
+      this.addEventListener("pointerup", (e) => {
+        if (dragY === null) return;
+        const dy = e.clientY - dragY; dragY = null;
+        if (Math.abs(dy) > 24) this._cycleSnap();
+      });
     }
   }
   define("contour-map-panel", ContourMapPanel);
@@ -2828,13 +2863,18 @@ class ContourSplitMap extends ContourBase {
       const left = this.ensure(".c-split-map__pane--left", () => {
         const e = document.createElement("div");
         e.className = "c-split-map__pane c-split-map__pane--left";
+        e.setAttribute("part", "pane-left");
         return e;
       });
       const right = this.ensure(".c-split-map__pane--right", () => {
         const e = document.createElement("div");
         e.className = "c-split-map__pane c-split-map__pane--right";
+        e.setAttribute("part", "pane-right");
         return e;
       });
+      // Authored slot="left"/"right" children project into panes (real element, not placeholder).
+      Array.from(this.querySelectorAll(':scope > [slot="left"]')).forEach((n) => { if (n.parentNode !== left) left.appendChild(n); });
+      Array.from(this.querySelectorAll(':scope > [slot="right"]')).forEach((n) => { if (n.parentNode !== right) right.appendChild(n); });
       if (left.parentNode !== this) this.appendChild(left);
       if (right.parentNode !== this) this.appendChild(right);
     }

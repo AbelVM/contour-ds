@@ -16,7 +16,9 @@ class ContourLegend extends ContourBase {
       if (graduated) this.classList.add("c-legend--graduated");
       const continuous = this.hasAttribute("continuous");
       if (this.hasAttribute("selectable")) {
-        this.setAttribute("role", "listbox");
+        // Host stays a named group; the inner .c-legend__items is the listbox (options must be its direct children for axe aria-required-children).
+        this.setAttribute("role", "group");
+        if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || labelText(this, "legend-items", "Legend items"));
       } else if (continuous) {
         this.setAttribute("role", "group");
       } else {

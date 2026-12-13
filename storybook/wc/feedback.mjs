@@ -459,6 +459,8 @@ class ContourDisclosure extends ContourBase {
     enhance() {
       if (this._wiredDisclosure) return;
       this._wiredDisclosure = true;
+      // Find-in-page (P7): beforematch opens the disclosure so the match is revealed.
+      this.addEventListener("beforematch", () => { const d = this.querySelector("details"); if (d) d.open = true; });
       this.addEventListener("toggle", (e) => {
         const t = e.target;
         if (t && t.tagName === "DETAILS") {
@@ -766,6 +768,7 @@ class ContourDrawer extends ContourBase {
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-drawer--")) this.classList.remove(c); });
       const size = this.getAttribute("size");
       if (size) this.classList.add("c-drawer--" + size);
+      if (this.getAttribute("mode") === "docked") this.classList.add("c-drawer--docked");
       if (!this.hasAttribute("role")) this.setAttribute("role", "dialog");
       const title = this.getAttribute("title");
       let head = this.querySelector(".c-drawer__head");
@@ -926,6 +929,7 @@ class ContourSheet extends ContourBase {
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-sheet--")) this.classList.remove(c); });
       const size = this.getAttribute("size");
       if (size) this.classList.add("c-sheet--" + size);
+      if (this.getAttribute("mode") === "docked") this.classList.add("c-sheet--docked");
       if (!this.hasAttribute("role")) this.setAttribute("role", "dialog");
       const title = this.getAttribute("title");
       let head = this.querySelector(".c-sheet__head");

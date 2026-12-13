@@ -306,18 +306,14 @@
                 }
               },
               "focus-ring": {
-                "$value": "{brand.400}"
-              },
-              "focus-halo": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "oklch",
                   "components": [
-                    0.78,
-                    0.12,
+                    0.6,
+                    0.1,
                     182.5
-                  ],
-                  "alpha": 0.24
+                  ]
                 },
                 "$extensions": {
                   "com.contour.css": {
@@ -325,6 +321,18 @@
                       "--brand-hue"
                     ]
                   }
+                }
+              },
+              "focus-halo": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "oklch",
+                  "components": [
+                    0.17,
+                    0.018,
+                    230
+                  ],
+                  "alpha": 0.9
                 }
               },
               "selection": {

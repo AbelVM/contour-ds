@@ -2713,7 +2713,9 @@ class ContourSmallMultiples extends ContourBase {
       try { parsed = JSON.parse(raw); } catch (e) { return; } // malformed JSON leaves the frame layout-only
       if (!Array.isArray(parsed)) return;
       this._smEntries = parsed;
-      parsed.forEach((entry, i) => this._renderCell(entry, i));
+      // Authored cells win (P18): host-authored contour-sparkline cells are kept; generated cells only fill when none authored.
+      const authoredCells = Array.from(this.querySelectorAll(":scope > .c-small-multiples__cell, :scope > contour-sparkline"));
+      if (!authoredCells.length) parsed.forEach((entry, i) => this._renderCell(entry, i));
     }
     _renderCell(entry, index) {
       const item = entry && typeof entry === "object" ? entry : {};

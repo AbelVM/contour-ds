@@ -5,6 +5,7 @@ import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.m
 
 /**
  * Table: web component wrapper.
+ * Composition contract (P16, stable): authored content wins over the `rows`/`columns` JSON attributes — when authored children exist the JSON path is skipped entirely. Generated regions carry part="header"/part="body".
  * Attributes: `columns`, `rows`, `page`, `page-size`, `sort`, `sort-dir`, `virtual`, `title`, `selected`, `empty`, `loading`, `error`, `retry`, `skeleton`, `persist`.
  *
  * Controlled selection (R25-04, the write-half of the crossfilter contract;
@@ -254,6 +255,7 @@ class ContourTable extends ContourBase {
                 captionEl.textContent = this.getAttribute("title") || this.getAttribute("aria-label") || "Table";
                 t.appendChild(captionEl);
                 const thead = document.createElement("thead");
+                thead.setAttribute("part", "header");
                 const tr = document.createElement("tr");
                 cols.forEach((c, i) => {
                   const colLabel = typeof c === "string" ? c : (c.label || c.title || c);
@@ -310,7 +312,9 @@ if (isFilter) {
                 });
                 thead.appendChild(tr);
                 t.appendChild(thead);
-                t.appendChild(document.createElement("tbody"));
+                const tbodyEl = document.createElement("tbody");
+                tbodyEl.setAttribute("part", "body");
+                t.appendChild(tbodyEl);
                 return t;
               })();
           this._tableCols = colsKey;

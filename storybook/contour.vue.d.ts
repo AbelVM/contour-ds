@@ -13,6 +13,7 @@ declare module 'vue' {
     "contour-anchor": ContourAnchorElement;
     "contour-animation-controls": ContourAnimationControlsElement;
     "contour-annotation": ContourAnnotationElement;
+    "contour-annotation-list": ContourElement;
     "contour-app": ContourAppElement;
     "contour-app-body": ContourElement;
     "contour-avatar": ContourAvatarElement;
