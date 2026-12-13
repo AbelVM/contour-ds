@@ -181,8 +181,20 @@ class ContourTimeSeries extends ContourBase {
           series = [{ label: "Series 1", values, style: seriesStyle, color: "var(--chart-1)" }];
         }
       }
-      const max = series.reduce((m, s) => { const v = Array.isArray(s.values) ? Math.max(...s.values, 0) : 0; return Math.max(m, v); }, 1);
-      const min = series.reduce((m, s) => { const v = Array.isArray(s.values) ? Math.min(...s.values, 0) : 0; return Math.min(m, v); }, 0);
+      // Scale over numeric values AND band bounds, unwrapping {x, y} points to
+      // their y (round-3 gap 11): Math.max over objects is NaN, which collapsed
+      // the range and made every band/line Y() NaN. Non-finite entries are
+      // skipped; the 1/0 seeds keep an all-empty series finite.
+      const num = (v) => { const n = Number(v && typeof v === "object" ? v.y : v); return Number.isFinite(n) ? n : null; };
+      let max = 1, min = 0;
+      for (const s of series) {
+        const band = s.band && typeof s.band === "object" ? s.band : (s.style === "band" ? s : null);
+        const pools = [s.values, band && band.upper, band && band.lower];
+        for (const pool of pools) {
+          if (!Array.isArray(pool)) continue;
+          for (const v of pool) { const n = num(v); if (n === null) continue; if (n > max) max = n; if (n < min) min = n; }
+        }
+      }
       const plot = document.createElement("div");
       plot.className = "c-time-series__plot";
       plot.setAttribute("part", "plot");
@@ -226,7 +238,7 @@ class ContourTimeSeries extends ContourBase {
           const n = values.length || 1;
           const pts = values.map((v, i) => {
             const x = (i / Math.max(1, n - 1)) * 300;
-            const y = 120 - ((v - min) / range) * 120;
+            const y = 120 - (((Number(v && typeof v === "object" ? v.y : v) || 0) - min) / range) * 120;
             return x.toFixed(2) + "," + y.toFixed(2);
           }).join(" ");
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -241,7 +253,7 @@ class ContourTimeSeries extends ContourBase {
           // point markers
           values.forEach((v, i) => {
             const x = (i / Math.max(1, n - 1)) * 300;
-            const y = 120 - ((v - min) / range) * 120;
+            const y = 120 - (((Number(v && typeof v === "object" ? v.y : v) || 0) - min) / range) * 120;
             const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
             c.setAttribute("class", "c-time-series__point");
             c.setAttribute("data-series", String(si + 1));
@@ -262,7 +274,7 @@ class ContourTimeSeries extends ContourBase {
             bar.className = "c-time-series__bar";
             bar.setAttribute("data-series", String(si + 1));
             bar.setAttribute("data-index", String(i));
-            bar.style.blockSize = ((v / max) * 100) + "%";
+            bar.style.blockSize = (((Number(v && typeof v === "object" ? v.y : v) || 0) / max) * 100) + "%";
             bar.style.background = safeColor(color);
             bar.setAttribute("data-title", String(v));
 // Clickable focusable mark is a button (not image); point marks carry same role.
