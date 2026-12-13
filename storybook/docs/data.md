@@ -73,12 +73,13 @@ The list form answers "what failed": each row is a pass/warn/fail status word pl
 
 ## Blocks documented here
 
-45 block(s). Their facts live in `../contour.components.json`;
+46 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-activity`
 - `.c-annotation`
+- `.c-annotation-list`
 - `.c-axis`
 - `.c-badge`
 - `.c-bivariate-legend`
@@ -125,4 +126,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `ff80de216bdbb023` · last committed 2026-12-13T13:43:50+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c4ec279bf8f6730c` · last committed 2026-12-13T13:43:50+01:00 · no URL: the project is private until v1.0.
