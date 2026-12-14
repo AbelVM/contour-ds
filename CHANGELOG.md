@@ -3,6 +3,19 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.19.2] - 2026-12-14
+
+Patch release: four fixes from the round-3/4 catalog audit follow-ups
+(contour-1.19-gaps.md items 8-11). No API changes; compatibility range
+`>=1.17.0 <2.0.0` unchanged.
+
+### Fixed
+
+- **KPI count-up widened the page:** the count-up overlay layer (`.c-kpi__count`) now clips its text (`overflow: hidden`). Mid-animation it held an unformatted float (`20.672116000202376`) whose unbreakable string overflowed the layer box and widened `scrollWidth` by 56-67px at narrow widths for the ~900ms count — intermittent horizontal page scroll, caught by `sticky-stress`.
+- **Hexbin cell text failed AA (gap 8/9):** the value ramp narrows from 20-80% to 20-55% primary and cell text is `--color-text-strong`. Worst case over the ramp is now 6.7:1 (light) / 4.9:1 (dark), up from 3.15:1 on the primary tint. The legend swatch follows the new top step.
+- **Tabs observer microtask loop (gap 10):** `contour-tabs`' child observer now ignores nodes already in the base class's authored snapshot. The reset/restore path re-inserts the same authored tab/panel nodes every render; each re-insertion read as a fresh authored append and re-queued a render — a self-sustaining `notifyMutationObservers` loop that starved timers (jsdom hang). Genuine late appends still re-render.
+- **Time-series band scale NaN (gap 11):** the plot scale is computed over numeric values and band bounds, unwrapping `{x, y}` points to their `y`. Previously `Math.max(...values)` over objects was `NaN`, collapsing the range so the band path drew nothing (`M 0.00,NaN`). Line, point and bar geometry unwrap `{x, y}` identically.
+
 ## [1.19.1] - 2026-12-13
 
 Patch release: closes the eight round-3 gaps from Libreship's catalog
