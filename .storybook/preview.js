@@ -70,6 +70,19 @@ const globalTypes = {
       ],
     },
   },
+  dir: {
+    name: "Direction",
+    description: "Text direction (dir attribute on the root)",
+    defaultValue: "ltr",
+    toolbar: {
+      title: "Direction",
+      icon: "arrowleft",
+      items: [
+        { value: "ltr", title: "LTR" },
+        { value: "rtl", title: "RTL" },
+      ],
+    },
+  },
 };
 
 const decorators = [
@@ -110,6 +123,8 @@ const decorators = [
     forcedColorsStyle.textContent = forced === "on"
       ? ".forced-colors, .forced-colors * { forced-color-adjust: none !important; } .forced-colors body { background: Canvas !important; color: CanvasText !important; } .forced-colors button, .forced-colors input, .forced-colors select, .forced-colors textarea { background: ButtonFace !important; color: ButtonText !important; border-color: ButtonText !important; }"
       : "";
+    const dir = context.globals.dir || "ltr";
+    document.documentElement.setAttribute("dir", dir);
     return story();
   },
 ];
@@ -118,7 +133,36 @@ const preview = {
   parameters: {
     options: {
       storySort: {
-        order: ["Contour", ["Foundations", "Elements", "Catalog", "*"]],
+        order: [
+          "Contour",
+          [
+            "Foundations",
+            "Forms",
+            "Navigation",
+            "Overlays",
+            "Interaction",
+            "Feedback",
+            "Content",
+            "Data",
+            "Map",
+            "Layout",
+            "Page",
+            "Docs",
+            "Dashboard",
+            "Workflows",
+            "UI",
+            "Compositions",
+            "Promoted",
+            "Elements",
+            "Catalog",
+            "*",
+          ],
+        ],
+      },
+    },
+    docs: {
+      description: {
+        component: "Contour web component. Attributes, states, variants, events and a11y notes are derived from `dist/contour.components.json`, `dist/contour.a11y.json` and `dist/contour.event-schemas.json` — see the Contour panel.",
       },
     },
     controls: {

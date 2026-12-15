@@ -4,16 +4,63 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Contour design system
 
-Contour is a token-driven design system for spatial interfaces.
+Contour is a token-driven design system for spatial interfaces — routing
+engines, pedestrian simulators and geospatial dashboards. This workshop is
+the **web-component layer** only: it is not a consumer deliverable and does
+not replace the style guide (`index.html`), which is the documentation and
+the test suite for the CSS system.
 
-## Themes
+## How to use this workshop
 
-Light and dark themes via `data-theme` attribute.
+- **Toolbar globals** drive every story at once: theme (light/dark),
+  density (default/compact/roomy), motion (normal/reduced), forced colors
+  and text direction (LTR/RTL). Set them once and compare a component
+  across axes without editing the story.
+- **Controls** are derived from the shipped contract
+  (`dist/contour.components.json`): booleans get switches, numbers get
+  number inputs, JSON attributes stay text. Every control carries a
+  description.
+- **Plays** assert behaviour, not existence: a focused story clicks,
+  types, scrubs or presses keys and checks the `contour:*` event and the
+  visible state. Catalogue stubs (Contour/Elements, Contour/Catalog,
+  Contour/Promoted) only prove upgrade + styling.
+- **StateMatrix** stories gather a component's states (default, selected,
+  disabled, error, RTL, compact, roomy) into one frame so a reviewer
+  judges them together.
+- **A11y** runs as an error gate on every focused story. The three
+  catalogue files are ledgered `todo` (SB-31 / SB-04a) because a generated
+  fixture spans an incomplete context; `test: "off"` is never allowed.
+
+## Themes and density
+
+Light and dark themes are `light-dark()` token pairs switched by
+`data-theme` (plus `color-scheme`). The Format document
+(`dist/contour.tokens.json`) publishes the light branch; the Resolver
+document (`dist/contour.themes.json`) carries the dark branch for the
+108 tokens that change. Density multiplies spacing/control tokens via
+`data-density` — it is a token switch, not a zoom.
 
 ## Tokens
 
-337 design tokens defined in `src/css/tokens.css`.
+283 published tokens in the DTCG documents (337 design tokens defined in `src/css/tokens.css`, including aliases and theme branches). Groups:
+colour ramps (basalt, tidal, lumen, plasma, sol, clay), semantic colour,
+type, space, radius, shadow, motion (`dur`/`ease`), chart palette,
+brand, density and focus. See **Contour/Foundations/Tokens** for the
+live tables.
 
 ## Components
 
-278 components. See the Elements catalogue.
+278 blocks, 303 defined custom elements, 128 `contour:*` events and
+38 blocks with dedicated a11y notes (`dist/contour.a11y.json`). Maturity
+is per block: `complete-widget`, `composition`, `primitive`, `scaffold`.
+278 components. See the Elements catalogue — every element has at
+least a catalogue story, and interactive widgets have focused stories
+with plays.
+
+## Icons
+
+One set: 60 Lucide glyphs (ISC) plus the contour brand mark, vendored
+into `src/svg/icons.svg` and generated from `tools/icons/manifest.json`.
+See **Contour/Foundations/Icon gallery**. CTA tiers: icon-only only when
+the glyph is unambiguous (with an `aria-label` and a 44px target);
+icon+text for primary/destructive actions; text for low-emphasis values.

@@ -9,6 +9,16 @@
           "id": "contour-map-timelayers--default",
           "name": "Default",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-timelayers--scrub-moves-layers": {
+          "id": "contour-map-timelayers--scrub-moves-layers",
+          "name": "Scrub Moves Layers",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-timelayers--play-advances-time": {
+          "id": "contour-map-timelayers--play-advances-time",
+          "name": "Play Advances Time",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }

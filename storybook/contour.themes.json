@@ -463,18 +463,23 @@
                 "$value": "{sol.300}"
               },
               "heat-1": {
+                "$type": "color",
                 "$value": "{lumen.600}"
               },
               "heat-2": {
+                "$type": "color",
                 "$value": "{lumen.500}"
               },
               "heat-3": {
+                "$type": "color",
                 "$value": "{tidal.500}"
               },
               "heat-4": {
+                "$type": "color",
                 "$value": "{tidal.400}"
               },
               "heat-5": {
+                "$type": "color",
                 "$value": "{sol.500}"
               },
               "heat-6": {

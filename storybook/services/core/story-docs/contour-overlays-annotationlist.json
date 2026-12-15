@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-overlays-annotationlist": {
+      "id": "contour-overlays-annotationlist",
+      "name": "AnnotationList",
+      "path": "./stories/annotation-list.stories.js",
+      "stories": {
+        "contour-overlays-annotationlist--default": {
+          "id": "contour-overlays-annotationlist--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-annotationlist--selected": {
+          "id": "contour-overlays-annotationlist--selected",
+          "name": "Selected",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-annotationlist--select-event": {
+          "id": "contour-overlays-annotationlist--select-event",
+          "name": "Select Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-annotationlist--remove-event": {
+          "id": "contour-overlays-annotationlist--remove-event",
+          "name": "Remove Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-annotationlist--state-matrix": {
+          "id": "contour-overlays-annotationlist--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

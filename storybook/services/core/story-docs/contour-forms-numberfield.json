@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-numberfield": {
+      "id": "contour-forms-numberfield",
+      "name": "NumberField",
+      "path": "./stories/number-field.stories.js",
+      "stories": {
+        "contour-forms-numberfield--default": {
+          "id": "contour-forms-numberfield--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-numberfield--typing": {
+          "id": "contour-forms-numberfield--typing",
+          "name": "Typing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-numberfield--disabled": {
+          "id": "contour-forms-numberfield--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-numberfield--error-state": {
+          "id": "contour-forms-numberfield--error-state",
+          "name": "Error State",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-numberfield--state-matrix": {
+          "id": "contour-forms-numberfield--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

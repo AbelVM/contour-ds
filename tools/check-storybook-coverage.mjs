@@ -44,7 +44,7 @@ if (files.length === 0) errors.push("no story files discovered under stories/");
 // state-bearing blocks is large and partly manual, so this is a floor, not a
 // full-coverage demand: it fails only if coverage *drops* below the recorded
 // floor. Raise STATE_MATRIX_FLOOR as the rollout proceeds (never lower it).
-const STATE_MATRIX_FLOOR = 10;
+const STATE_MATRIX_FLOOR = 18;
 const stateMatrixDetector = (src) => /export\s+const\s+StateMatrix\b/.test(src);
 // Self-test the detector: it must find a planted matrix and reject a non-matrix
 // source, or the floor is measured against a matcher that matches nothing.
@@ -190,6 +190,11 @@ for (const f of files) {
     a11yStatus[a11y] = (a11yStatus[a11y] || 0) + 1;
   }
   if (a11y === "off") errors.push(`${relative(ROOT, f)} disables a11y (test: "off") — not allowed`);
+  // Unset-a11y ratchet: a focused file must declare its a11y gate explicitly.
+  // (time-layers shipped unset — no play, no gate — until the 2026-12 audit.)
+  if (a11y === "unset" && !CATALOGUE_FILES.has(f)) {
+    errors.push(`${relative(ROOT, f)} leaves a11y unset — declare a11y: { test: "error" } (or a ledgered todo)`);
+  }
   if (a11y === "todo") {
     const ids = [...new Set(src.match(/SB-[A-Z0-9-]+/g) || [])];
     if (!ids.length && !/issue/i.test(src)) errors.push(`${relative(ROOT, f)} marks a11y as todo without a task/issue id`);
@@ -367,11 +372,6 @@ console.log(`  a11y todos: ${a11yTodos.map(({ file, ids, owner, review }) => `${
 if (storyCount === 0) errors.push("zero stories discovered");
 if (playCount < 5) errors.push(`only ${playCount} stories with play functions (pilot target: >=5)`);
 
-if (errors.length) {
-  console.error("\nFAIL:");
-  for (const e of errors) console.error("  - " + e);
-  process.exit(1);
-}
 console.log("  high-risk families covered: " + (HIGH_RISK.length - missingHighRisk.length) + "/" + HIGH_RISK.length);
 if (missingHighRisk.length) console.log("  missing high-risk: " + missingHighRisk.join(", "));
 console.log(`  per-state Story matrix (R34-65): ${stateMatrixFiles.length} file(s) (floor ${STATE_MATRIX_FLOOR}): ${stateMatrixFiles.join(", ") || "(none)"}`);
@@ -415,6 +415,22 @@ for (const [tag, storyTitles] of Object.entries(elementStoryIds)) {
 }
 const elementTotal = Object.keys(elementVisualStatus).length;
 console.log(`  elements with a visual baseline: ${elementsWithBaseline}/${elementTotal}; full coverage (both themes + both viewports): ${elementsFullCoverage}/${elementTotal}; baseline PNGs: ${baselineFiles.length}`);
+// Full-visual ratchet: an element with a focused story must be covered in
+// both themes at both viewports. Catalogue-only elements are exempt (their
+// baselines are not per-element evidence). contour-annotation-list was the
+// sole gap until its focused story landed (2026-12 audit).
+const visualGaps = Object.entries(elementVisualStatus)
+  .filter(([, s]) => s.focusedStories > 0 && !s.fullCoverage)
+  .map(([tag]) => tag);
+if (visualGaps.length) {
+  errors.push(`elements with focused stories but incomplete visual coverage (need both themes × both viewports): ${visualGaps.join(", ")}`);
+}
+
+if (errors.length) {
+  console.error("\nFAIL:");
+  for (const e of errors) console.error("  - " + e);
+  process.exit(1);
+}
 
 const artifact = {
   version: PKG_VERSION,

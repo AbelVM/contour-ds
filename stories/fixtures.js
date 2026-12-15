@@ -4,6 +4,14 @@ const sampleRows = [
 ];
 
 export const fixtures = {
+  "contour-avatar": { name: "Abel Vila", status: "online" },
+  "contour-dot": { variant: "success", live: "true" },
+  "contour-icon": { name: "check" },
+  "contour-kbd": { key: "⌘K" },
+  "contour-pager": { prev: "Overview|#overview", next: "Activity|#activity" },
+  "contour-skeleton": { variant: "text", lines: "3" },
+  "contour-spinner": { size: "lg" },
+  "contour-annotation-list": { items: JSON.stringify([{ label: "Gate A" }, { label: "Gate B" }]), label: "Annotations" },
   "contour-alert": { title: "Route updated", body: "North loop is ready." },
   "contour-accordion": { items: JSON.stringify([{ title: "North loop", body: "842 pedestrians" }]) },
   "contour-activity": { items: JSON.stringify([{ text: "Route opened", time: "09:42" }]) },

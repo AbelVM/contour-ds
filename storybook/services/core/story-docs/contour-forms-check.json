@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-check": {
+      "id": "contour-forms-check",
+      "name": "Check",
+      "path": "./stories/check.stories.js",
+      "stories": {
+        "contour-forms-check--default": {
+          "id": "contour-forms-check--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-check--change-event": {
+          "id": "contour-forms-check--change-event",
+          "name": "Change Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-check--disabled": {
+          "id": "contour-forms-check--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-check--error-state": {
+          "id": "contour-forms-check--error-state",
+          "name": "Error State",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-check--state-matrix": {
+          "id": "contour-forms-check--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

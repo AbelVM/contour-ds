@@ -87,10 +87,17 @@ API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 Figures below are that day's `node tools/check-storybook-coverage.mjs` run; re-run the
 gate for current values rather than trusting this block.
 
-- Story files: 150; stories: 773; stories with play functions: 772.
-- A11y status (focused files): error 124, todo 1, off 0, unset 1; catalogue stubs 279 stories across 3 files ledgered todo (R36-019 option c).
-- Maturity counts: complete-widget 534, composition 96, primitive 20, unspecified 3, scaffold 8.
-- Defined custom elements: 302; inventory blocks: 276.
+- Story files: 158; stories: 808; stories with play functions: 808.
+- A11y status (focused files): error 154, todo 1, off 0, unset 0; catalogue stubs 273 stories across 3 files ledgered todo (R36-019 option c).
+- Maturity counts: complete-widget 674, composition 98, primitive 20, unspecified 0, scaffold 16.
+- Defined custom elements: 303; inventory blocks: 278. Visual baselines: 256/256 elements fully covered (both themes × both viewports), 1272 PNGs.
+- 2026-12 audit pass: focused files for check/radio/range/rating/color-picker/
+  time-picker/number-field/annotation-list (StateMatrix floor 10→18), bespoke
+  event plays for the promoted menu/display widgets, rebuilt time-layers seam,
+  RTL toolbar global, number+description controls, Foundations/Tokens page,
+  full 60-icon gallery, and gate ratchets (unset-a11y, full-visual). Visual
+  baselines refreshed for token drift in the working tree (light canvas shift);
+  dark captures unchanged.
 - Composition titles covered: `Contour/Compositions/ChartLegend`, `Contour/Compositions/ChartTable`, `Contour/Compositions/ComboboxField`, `Contour/Compositions/RealWorldDemos`, `Contour/Compositions/DialogForm`, `Contour/Compositions/DocsBehaviors`, `Contour/Compositions/LayerPanelMap`, `Contour/Compositions/SplitPaneOverlays`, `Contour/Compositions/TableFilters`, `Contour/Compositions/WorkspaceShell`.
 - Additional interaction/composition coverage added in existing families: toast-host async action (`Contour/Feedback/Toast`), sidebar + responsive shell (`Contour/Layout/Primitives`), dialog+form validation flow, and table+pagination state interaction.
 - New composition stories in this pass: `stories/composition-workspace-shell.stories.js` (header + sidebar nav + central stage + resize handle + docked collapsible inspector) and `stories/composition-docs-behaviors.stories.js` (docs-nav selection event, TOC current-heading marker, code copy control presence, docs-nav route matching via `current`, and `contour-code` `numbered` gutter) with `play` assertions.

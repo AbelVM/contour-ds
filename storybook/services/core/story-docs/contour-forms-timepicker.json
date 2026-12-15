@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-timepicker": {
+      "id": "contour-forms-timepicker",
+      "name": "TimePicker",
+      "path": "./stories/time-picker.stories.js",
+      "stories": {
+        "contour-forms-timepicker--default": {
+          "id": "contour-forms-timepicker--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-timepicker--change-event": {
+          "id": "contour-forms-timepicker--change-event",
+          "name": "Change Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-timepicker--error-state": {
+          "id": "contour-forms-timepicker--error-state",
+          "name": "Error State",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-timepicker--disabled": {
+          "id": "contour-forms-timepicker--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-timepicker--state-matrix": {
+          "id": "contour-forms-timepicker--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

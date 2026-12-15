@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-rating": {
+      "id": "contour-forms-rating",
+      "name": "Rating",
+      "path": "./stories/rating.stories.js",
+      "stories": {
+        "contour-forms-rating--default": {
+          "id": "contour-forms-rating--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-rating--select-event": {
+          "id": "contour-forms-rating--select-event",
+          "name": "Select Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-rating--readonly": {
+          "id": "contour-forms-rating--readonly",
+          "name": "Readonly",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-rating--disabled": {
+          "id": "contour-forms-rating--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-rating--state-matrix": {
+          "id": "contour-forms-rating--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

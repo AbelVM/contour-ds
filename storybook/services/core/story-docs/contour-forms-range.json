@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-range": {
+      "id": "contour-forms-range",
+      "name": "Range",
+      "path": "./stories/range.stories.js",
+      "stories": {
+        "contour-forms-range--default": {
+          "id": "contour-forms-range--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-range--input-event": {
+          "id": "contour-forms-range--input-event",
+          "name": "Input Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-range--dual-range": {
+          "id": "contour-forms-range--dual-range",
+          "name": "Dual Range",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-range--disabled": {
+          "id": "contour-forms-range--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-range--state-matrix": {
+          "id": "contour-forms-range--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

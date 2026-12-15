@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-radio": {
+      "id": "contour-forms-radio",
+      "name": "Radio",
+      "path": "./stories/radio-control.stories.js",
+      "stories": {
+        "contour-forms-radio--default": {
+          "id": "contour-forms-radio--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-radio--change-event": {
+          "id": "contour-forms-radio--change-event",
+          "name": "Change Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-radio--group": {
+          "id": "contour-forms-radio--group",
+          "name": "Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-radio--disabled": {
+          "id": "contour-forms-radio--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-radio--state-matrix": {
+          "id": "contour-forms-radio--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

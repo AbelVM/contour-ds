@@ -98,9 +98,9 @@
     --tidal-300: oklch(85% 0.09 182.5);
     --tidal-400: oklch(78% 0.11 182.5);
     --tidal-500: oklch(70.4% 0.123 182.5);
-    --tidal-600: oklch(61% 0.115 183);
-    --tidal-700: oklch(51% 0.1 183);
-    --tidal-800: oklch(41% 0.082 183);
+    --tidal-600: oklch(56% 0.135 183);
+    --tidal-700: oklch(49% 0.125 183);
+    --tidal-800: oklch(40% 0.105 183);
     --tidal-900: oklch(31% 0.06 184);
 
 /* 3. PRIMITIVES — Lumen (azure · data · info) */
@@ -109,9 +109,9 @@
     --lumen-300: oklch(85% 0.08 236);
     --lumen-400: oklch(78% 0.11 236);
     --lumen-500: oklch(71% 0.13 236);
-    --lumen-600: oklch(62% 0.125 238);
-    --lumen-700: oklch(52% 0.105 240);
-    --lumen-800: oklch(42% 0.08 242);
+    --lumen-600: oklch(56% 0.14 238);
+    --lumen-700: oklch(50% 0.13 240);
+    --lumen-800: oklch(41% 0.1 242);
 
 /* 4. PRIMITIVES — Plasma (magenta · accent · live data). Anchored on brand magenta #f20084 at 500. */
     --plasma-100: oklch(96% 0.024 358.92);
@@ -119,9 +119,9 @@
     --plasma-300: oklch(85% 0.12 358.92);
     --plasma-400: oklch(74% 0.2 358.92);
     --plasma-500: oklch(62.36% 0.2534 358.92);
-    --plasma-600: oklch(52% 0.235 358.92);
-    --plasma-700: oklch(42% 0.185 358.92);
-    --plasma-800: oklch(32% 0.13 358.92);
+    --plasma-600: oklch(50% 0.25 358.92);
+    --plasma-700: oklch(41% 0.21 358.92);
+    --plasma-800: oklch(31% 0.155 358.92);
 
 /* 5. PRIMITIVES — Sol (amber · caution · mid isoline bands) */
     --sol-100: oklch(97% 0.025 85);
@@ -129,9 +129,9 @@
     --sol-300: oklch(88% 0.105 80);
     --sol-400: oklch(83% 0.135 78);
     --sol-500: oklch(77% 0.145 75);
-    --sol-600: oklch(66% 0.135 70);
-    --sol-700: oklch(54% 0.11 65);
-    --sol-800: oklch(42% 0.085 60);
+    --sol-600: oklch(58% 0.15 70);
+    --sol-700: oklch(52% 0.135 65);
+    --sol-800: oklch(41% 0.1 60);
 
 /* 6. PRIMITIVES — Clay (red-orange · alarm · destructive) */
     --clay-100: oklch(96% 0.02 32);
@@ -139,9 +139,9 @@
     --clay-300: oklch(86% 0.08 30);
     --clay-400: oklch(78% 0.13 29);
     --clay-500: oklch(68% 0.175 27);
-    --clay-600: oklch(58% 0.18 26);
-    --clay-700: oklch(47% 0.15 26);
-    --clay-800: oklch(36% 0.1 28);
+    --clay-600: oklch(54% 0.2 26);
+    --clay-700: oklch(46% 0.175 26);
+    --clay-800: oklch(35% 0.125 28);
 
 /* 6b. COLOR ALIASES — brand primitives as color tokens for Tailwind v4 bridge and Style Dictionary */
     --color-tidal-500: var(--tidal-500);
@@ -344,9 +344,9 @@
     --brand-300: oklch(85% 0.09 var(--brand-hue));
     --brand-400: oklch(78% 0.11 var(--brand-hue));
     --brand-500: oklch(70.4% 0.123 var(--brand-hue));
-    --brand-600: oklch(50% 0.115 var(--brand-hue));
-    --brand-700: oklch(51% 0.1 var(--brand-hue));
-    --brand-800: oklch(41% 0.082 var(--brand-hue));
+    --brand-600: oklch(52% 0.14 var(--brand-hue));
+    --brand-700: oklch(49% 0.125 var(--brand-hue));
+    --brand-800: oklch(40% 0.105 var(--brand-hue));
 
     /* -- Surfaces --------------------------------------------------- */
     /* R36-103: flat nesting is the intended language — canvas, panel, card
@@ -354,19 +354,19 @@
        elevation is carried by border, not by a lightness step. Consumers
        must not invent their own step for a card-in-panel; use
        --color-surface-raised only for genuinely floating layers. */
-    --color-canvas: light-dark(oklch(98.2% 0.004 230), var(--basalt-1000));
-    --color-canvas-sunken: light-dark(oklch(95% 0.007 230), oklch(9% 0.014 230));
+    --color-canvas: light-dark(oklch(97.5% 0.006 230), var(--basalt-1000));
+    --color-canvas-sunken: light-dark(oklch(94% 0.009 230), oklch(9% 0.014 230));
     --color-surface-1: light-dark(oklch(100% 0 0), var(--basalt-950));
-    --color-surface-2: light-dark(oklch(96.6% 0.005 230), var(--basalt-900));
+    --color-surface-2: light-dark(oklch(95.5% 0.007 230), var(--basalt-900));
     --color-surface-3: light-dark(oklch(93.5% 0.008 230), var(--basalt-800));
     --color-surface-raised: light-dark(oklch(100% 0 0), var(--basalt-900));
     --color-scrim: light-dark(oklch(30% 0.02 230 / 0.42), oklch(6% 0.014 230 / 0.7));
 
     /* -- Text ------------------------------------------------------- */
-    --color-text-strong: light-dark(oklch(23% 0.02 230), var(--basalt-50));
-    --color-text: light-dark(oklch(33% 0.02 230), oklch(92% 0.008 230));
-    --color-text-muted: light-dark(oklch(47% 0.018 230), oklch(72% 0.014 230));
-    --color-text-subtle: light-dark(oklch(44% 0.018 230), oklch(70% 0.016 230));
+    --color-text-strong: light-dark(oklch(22% 0.022 230), var(--basalt-50));
+    --color-text: light-dark(oklch(32% 0.022 230), oklch(92% 0.008 230));
+    --color-text-muted: light-dark(oklch(46% 0.02 230), oklch(72% 0.014 230));
+    --color-text-subtle: light-dark(oklch(43% 0.02 230), oklch(70% 0.016 230));
 
     /* -- Borders ---------------------------------------------------- */
     --color-border-subtle: light-dark(oklch(88% 0.008 230), oklch(27% 0.018 230));
@@ -412,7 +412,7 @@
       var(--basalt-1000)
     );
     --color-primary-soft: light-dark(
-      oklch(94% 0.035 var(--brand-hue)),
+      oklch(93% 0.05 var(--brand-hue)),
       oklch(26% 0.05 var(--brand-hue))
     );
 
@@ -421,44 +421,44 @@
     --color-accent-hover: light-dark(var(--plasma-700), var(--plasma-400));
     --color-accent-text: light-dark(var(--plasma-700), var(--plasma-400));
     --color-on-accent: light-dark(oklch(99% 0.01 359), var(--basalt-1000));
-    --color-accent-soft: light-dark(oklch(94% 0.035 358.92), oklch(28% 0.065 358.92));
+    --color-accent-soft: light-dark(oklch(92% 0.055 358.92), oklch(28% 0.065 358.92));
 
     /* -- Data (Lumen) ------------------------------------------------ */
     --color-data: light-dark(var(--lumen-600), var(--lumen-400));
     --color-data-text: light-dark(var(--lumen-700), var(--lumen-300));
-    --color-data-soft: light-dark(oklch(94% 0.035 236), oklch(27% 0.055 236));
+    --color-data-soft: light-dark(oklch(92% 0.055 236), oklch(27% 0.055 236));
 
     /* -- Semantic states ---------------------------------------------- */
     --color-success: light-dark(var(--tidal-700), var(--tidal-400));
     --color-success-text: light-dark(var(--tidal-700), var(--tidal-300));
-    --color-success-soft: light-dark(oklch(94% 0.035 182.5), oklch(26% 0.05 182.5));
+    --color-success-soft: light-dark(oklch(93% 0.05 182.5), oklch(26% 0.05 182.5));
 
     --color-warning: light-dark(var(--sol-600), var(--sol-400));
     --color-warning-text: light-dark(var(--sol-800), var(--sol-300));
-    --color-warning-soft: light-dark(oklch(95% 0.045 85), oklch(28% 0.055 70));
+    --color-warning-soft: light-dark(oklch(93% 0.065 85), oklch(28% 0.055 70));
 
     --color-danger: light-dark(var(--clay-600), var(--clay-400));
     --color-danger-hover: light-dark(var(--clay-700), var(--clay-300));
-    /* R37: 42% not clay-700 (47%) — axe's oklch→sRGB conversion reads the
-       47% step at 4.46:1 on surface-1 (storybook a11y gate), under the 4.5
-       floor; 42% clears it under both conversions. */
-    --color-danger-text: light-dark(oklch(42% 0.15 26), var(--clay-300));
+    /* R37: 41% not clay-700 (46%) — axe's oklch→sRGB conversion reads the
+       46% step at 4.46:1 on surface-1 (storybook a11y gate), under the 4.5
+       floor; 41% clears it under both conversions. */
+    --color-danger-text: light-dark(oklch(41% 0.17 26), var(--clay-300));
     --color-danger-border: light-dark(var(--clay-600), var(--clay-400));
     --color-on-danger: light-dark(oklch(99% 0.01 27), var(--basalt-1000));
-    --color-danger-soft: light-dark(oklch(94% 0.04 30), oklch(27% 0.06 27));
+    --color-danger-soft: light-dark(oklch(92% 0.06 30), oklch(27% 0.06 27));
 
     --color-info: light-dark(var(--lumen-600), var(--lumen-400));
     --color-info-text: light-dark(var(--lumen-700), var(--lumen-300));
-    --color-info-soft: light-dark(oklch(94% 0.035 236), oklch(27% 0.055 236));
+    --color-info-soft: light-dark(oklch(92% 0.055 236), oklch(27% 0.055 236));
 
     /* -- Focus -------------------------------------------------------- */
     /* Ring clears 3:1 on surfaces and on primary fill in both schemes (light L18 vs brand-700 fill; dark L52 + surface halo composite). Host-overridable by design. */
     --color-focus-ring: light-dark(oklch(18% 0.1 var(--brand-hue)), oklch(60% 0.1 var(--brand-hue)));
     --color-focus-halo: light-dark(
-      oklch(94% 0.05 var(--brand-hue) / 0.9),
+      oklch(91% 0.07 var(--brand-hue) / 0.9),
       oklch(17% 0.018 230 / 0.9)
     );
-    --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
+    --color-selection: light-dark(oklch(90% 0.06 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --focus-width: 2px;
 
     /* -- Tooltip ------------------------------------------------------ */
@@ -473,10 +473,10 @@
     --color-link-visited: light-dark(var(--brand-500), var(--brand-400));
 
     /* -- Composite surfaces ------------------------------------------ */
-    --color-code-bg: light-dark(oklch(96% 0.008 230), oklch(14% 0.018 230));
-    --color-code-header-bg: light-dark(oklch(93% 0.01 230), oklch(18% 0.018 230));
-    --color-track: light-dark(oklch(90% 0.01 230), oklch(26% 0.018 230));
-    --color-skeleton: light-dark(oklch(92% 0.008 230), oklch(24% 0.018 230));
+    --color-code-bg: light-dark(oklch(95% 0.01 230), oklch(14% 0.018 230));
+    --color-code-header-bg: light-dark(oklch(92% 0.012 230), oklch(18% 0.018 230));
+    --color-track: light-dark(oklch(89% 0.012 230), oklch(26% 0.018 230));
+    --color-skeleton: light-dark(oklch(91% 0.01 230), oklch(24% 0.018 230));
 
     /* -- Syntax ------------------------------------------------------- */
     --color-syntax-keyword: light-dark(var(--tidal-700), var(--tidal-400));
@@ -487,50 +487,50 @@
     --color-syntax-number: light-dark(var(--sol-700), var(--sol-300));
 
     /* Heat scale (multi-hue, for density and continuous surfaces) */
-    --color-heat-1: light-dark(var(--lumen-500), var(--lumen-600));
-    --color-heat-2: light-dark(var(--lumen-400), var(--lumen-500));
-    --color-heat-3: light-dark(var(--tidal-400), var(--tidal-500));
-    --color-heat-4: light-dark(var(--tidal-500), var(--tidal-400));
-    --color-heat-5: light-dark(var(--sol-500), var(--sol-500));
+    --color-heat-1: light-dark(oklch(68% 0.145 236), var(--lumen-600));
+    --color-heat-2: light-dark(oklch(74% 0.13 236), var(--lumen-500));
+    --color-heat-3: light-dark(oklch(74% 0.13 182.5), var(--tidal-500));
+    --color-heat-4: light-dark(oklch(66% 0.14 182.5), var(--tidal-400));
+    --color-heat-5: light-dark(oklch(72% 0.16 75), var(--sol-500));
     --color-heat-6: light-dark(var(--plasma-500), var(--plasma-500));
 
 /* CHART TOKEN LAYER — chart token maps value to data role; semantic token maps value to product meaning. Two must stay separate: same magenta is live-data accent in UI and "series 4" in chart. */
 
 /* Categorical — eight series, ordered so neighbouring hues stay apart. Cap at eight: past that, adjacent colours stop being reliably distinguishable. Closest pairs by luminance (C-20): light 2↔8 (ΔL .0053), dark 1↔5 (ΔL .0001, ratio 1.00). Series 1 is default (brand hue); separation reported, not gated; dash pattern discharges WCAG 1.4.1. */
-    --chart-1: light-dark(oklch(55% 0.12 182), oklch(72% 0.13 182));
-    --chart-2: light-dark(oklch(52% 0.14 243), oklch(70% 0.14 243));
-    --chart-3: light-dark(oklch(50% 0.19 300), oklch(70% 0.18 300));
-    --chart-4: light-dark(oklch(52% 0.19 350), oklch(72% 0.18 350));
-    --chart-5: light-dark(oklch(56% 0.15 45), oklch(75% 0.15 45));
-    --chart-6: light-dark(oklch(62% 0.13 90), oklch(80% 0.13 90));
-    --chart-7: light-dark(oklch(54% 0.13 148), oklch(74% 0.13 148));
-    --chart-8: light-dark(oklch(52% 0.05 250), oklch(62% 0.05 250));
+    --chart-1: light-dark(oklch(53% 0.145 182), oklch(72% 0.13 182));
+    --chart-2: light-dark(oklch(51% 0.165 243), oklch(70% 0.14 243));
+    --chart-3: light-dark(oklch(49% 0.21 300), oklch(70% 0.18 300));
+    --chart-4: light-dark(oklch(51% 0.21 350), oklch(72% 0.18 350));
+    --chart-5: light-dark(oklch(54% 0.17 45), oklch(75% 0.15 45));
+    --chart-6: light-dark(oklch(56% 0.15 90), oklch(80% 0.13 90));
+    --chart-7: light-dark(oklch(53% 0.155 148), oklch(74% 0.13 148));
+    --chart-8: light-dark(oklch(51% 0.07 250), oklch(62% 0.05 250));
     /* R31-163: series 9–12 extend the categorical ramp. Hue is the secondary
        cue; the dash pattern (below) is the primary one, so the set stays
        readable under colour-vision deficiency. */
-    --chart-9: light-dark(oklch(58% 0.15 20), oklch(76% 0.15 20));
-    --chart-10: light-dark(oklch(60% 0.13 200), oklch(78% 0.13 200));
-    --chart-11: light-dark(oklch(50% 0.14 120), oklch(72% 0.14 120));
-    --chart-12: light-dark(oklch(55% 0.16 320), oklch(74% 0.16 320));
+    --chart-9: light-dark(oklch(56% 0.17 20), oklch(76% 0.15 20));
+    --chart-10: light-dark(oklch(54% 0.15 200), oklch(78% 0.13 200));
+    --chart-11: light-dark(oklch(49% 0.16 120), oklch(72% 0.14 120));
+    --chart-12: light-dark(oklch(54% 0.185 320), oklch(74% 0.16 320));
 
     /* Sequential — one hue, rising lightness. */
-    --chart-seq-1: light-dark(oklch(92% 0.04 182), oklch(30% 0.06 182));
-    --chart-seq-2: light-dark(oklch(84% 0.08 182), oklch(40% 0.08 182));
-    --chart-seq-3: light-dark(oklch(75% 0.11 182), oklch(50% 0.1 182));
-    --chart-seq-4: light-dark(oklch(65% 0.13 182), oklch(60% 0.12 182));
-    --chart-seq-5: light-dark(oklch(55% 0.13 182), oklch(70% 0.13 182));
-    --chart-seq-6: light-dark(oklch(45% 0.11 182), oklch(80% 0.11 182));
-    --chart-seq-7: light-dark(oklch(35% 0.08 182), oklch(90% 0.07 182));
+    --chart-seq-1: light-dark(oklch(90% 0.055 182), oklch(30% 0.06 182));
+    --chart-seq-2: light-dark(oklch(82% 0.095 182), oklch(40% 0.08 182));
+    --chart-seq-3: light-dark(oklch(73% 0.125 182), oklch(50% 0.1 182));
+    --chart-seq-4: light-dark(oklch(63% 0.145 182), oklch(60% 0.12 182));
+    --chart-seq-5: light-dark(oklch(53% 0.145 182), oklch(70% 0.13 182));
+    --chart-seq-6: light-dark(oklch(43% 0.12 182), oklch(80% 0.11 182));
+    --chart-seq-7: light-dark(oklch(33% 0.09 182), oklch(90% 0.07 182));
 
 /* Cyclic — equal lightness, hue carries encoding, wraps seamlessly. For bearing/aspect/phase/time-of-day where 0 and 360 are same value. Seam is neutral (low chroma) so wrap reads continuous. */
-    --chart-cyc-1: light-dark(oklch(62% 0.02 182), oklch(72% 0.02 182));
-    --chart-cyc-2: light-dark(oklch(62% 0.12 227), oklch(72% 0.12 227));
-    --chart-cyc-3: light-dark(oklch(62% 0.12 272), oklch(72% 0.12 272));
-    --chart-cyc-4: light-dark(oklch(62% 0.12 317), oklch(72% 0.12 317));
-    --chart-cyc-5: light-dark(oklch(62% 0.12 2), oklch(72% 0.12 2));
-    --chart-cyc-6: light-dark(oklch(62% 0.12 47), oklch(72% 0.12 47));
-    --chart-cyc-7: light-dark(oklch(62% 0.12 92), oklch(72% 0.12 92));
-    --chart-cyc-8: light-dark(oklch(62% 0.02 137), oklch(72% 0.02 137));
+    --chart-cyc-1: light-dark(oklch(58% 0.02 182), oklch(72% 0.02 182));
+    --chart-cyc-2: light-dark(oklch(58% 0.14 227), oklch(72% 0.12 227));
+    --chart-cyc-3: light-dark(oklch(58% 0.14 272), oklch(72% 0.12 272));
+    --chart-cyc-4: light-dark(oklch(58% 0.14 317), oklch(72% 0.12 317));
+    --chart-cyc-5: light-dark(oklch(58% 0.14 2), oklch(72% 0.12 2));
+    --chart-cyc-6: light-dark(oklch(58% 0.14 47), oklch(72% 0.12 47));
+    --chart-cyc-7: light-dark(oklch(58% 0.14 92), oklch(72% 0.12 92));
+    --chart-cyc-8: light-dark(oklch(58% 0.02 137), oklch(72% 0.02 137));
 
     /* Diverging — reserved for real midpoint (above/below target). */
     --chart-div-neg: light-dark(var(--clay-500), var(--clay-400));
@@ -577,13 +577,13 @@
     --fill-dot: radial-gradient(circle, var(--color-text-subtle) 1px, transparent 1px);
 
     /* Chart chrome and states. */
-    --chart-grid: light-dark(oklch(91% 0.006 230), oklch(24% 0.016 230));
-    --chart-axis: light-dark(oklch(78% 0.01 230), oklch(40% 0.018 230));
+    --chart-grid: light-dark(oklch(90% 0.008 230), oklch(24% 0.016 230));
+    --chart-axis: light-dark(oklch(76% 0.012 230), oklch(40% 0.018 230));
     /* Axis labels are text, not furniture: --type-micro is below the large-text */
-    --chart-label: light-dark(oklch(48% 0.018 230), oklch(70% 0.016 230));
-    --chart-missing: light-dark(oklch(50% 0.02 230), oklch(65% 0.02 230));
+    --chart-label: light-dark(oklch(46% 0.02 230), oklch(70% 0.016 230));
+    --chart-missing: light-dark(oklch(48% 0.022 230), oklch(65% 0.02 230));
     --chart-selection: light-dark(
-      oklch(92% 0.04 var(--brand-hue)),
+      oklch(90% 0.06 var(--brand-hue)),
       oklch(30% 0.05 var(--brand-hue))
     );
     --chart-tooltip-bg: light-dark(oklch(26% 0.02 230), oklch(88% 0.014 230));
@@ -640,9 +640,9 @@
     --brand-300: oklch(85% 0.09 var(--brand-hue));
     --brand-400: oklch(78% 0.11 var(--brand-hue));
     --brand-500: oklch(70.4% 0.123 var(--brand-hue));
-    --brand-600: oklch(61% 0.115 var(--brand-hue));
-    --brand-700: oklch(51% 0.1 var(--brand-hue));
-    --brand-800: oklch(41% 0.082 var(--brand-hue));
+    --brand-600: oklch(52% 0.14 var(--brand-hue));
+    --brand-700: oklch(49% 0.125 var(--brand-hue));
+    --brand-800: oklch(40% 0.105 var(--brand-hue));
 
     --radius-xs: calc(6px * var(--radius-scale));
     --radius-sm: calc(10px * var(--radius-scale));
@@ -662,15 +662,15 @@
       var(--basalt-1000)
     );
     --color-primary-soft: light-dark(
-      oklch(94% 0.035 var(--brand-hue)),
+      oklch(93% 0.05 var(--brand-hue)),
       oklch(26% 0.05 var(--brand-hue))
     );
     --color-focus-ring: light-dark(oklch(18% 0.1 var(--brand-hue)), oklch(60% 0.1 var(--brand-hue)));
     --color-focus-halo: light-dark(
-      oklch(94% 0.05 var(--brand-hue) / 0.9),
+      oklch(91% 0.07 var(--brand-hue) / 0.9),
       oklch(17% 0.018 230 / 0.9)
     );
-    --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
+    --color-selection: light-dark(oklch(90% 0.06 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
     --color-link-visited: light-dark(var(--brand-500), var(--brand-400));
@@ -681,17 +681,17 @@
        them here (identical expressions) so a `.c-theme-scope` that sets
        `color-scheme: dark` re-resolves its own surfaces, text and borders to the
        dark branch instead of inheriting the light ones. */
-    --color-canvas: light-dark(oklch(98.2% 0.004 230), var(--basalt-1000));
-    --color-canvas-sunken: light-dark(oklch(95% 0.007 230), oklch(9% 0.014 230));
+    --color-canvas: light-dark(oklch(97.5% 0.006 230), var(--basalt-1000));
+    --color-canvas-sunken: light-dark(oklch(94% 0.009 230), oklch(9% 0.014 230));
     --color-surface-1: light-dark(oklch(100% 0 0), var(--basalt-950));
-    --color-surface-2: light-dark(oklch(96.6% 0.005 230), var(--basalt-900));
+    --color-surface-2: light-dark(oklch(95.5% 0.007 230), var(--basalt-900));
     --color-surface-3: light-dark(oklch(93.5% 0.008 230), var(--basalt-800));
     --color-surface-raised: light-dark(oklch(100% 0 0), var(--basalt-900));
     --color-scrim: light-dark(oklch(30% 0.02 230 / 0.42), oklch(6% 0.014 230 / 0.7));
-    --color-text-strong: light-dark(oklch(23% 0.02 230), var(--basalt-50));
-    --color-text: light-dark(oklch(33% 0.02 230), oklch(92% 0.008 230));
-    --color-text-muted: light-dark(oklch(47% 0.018 230), oklch(72% 0.014 230));
-    --color-text-subtle: light-dark(oklch(44% 0.018 230), oklch(70% 0.016 230));
+    --color-text-strong: light-dark(oklch(22% 0.022 230), var(--basalt-50));
+    --color-text: light-dark(oklch(32% 0.022 230), oklch(92% 0.008 230));
+    --color-text-muted: light-dark(oklch(46% 0.02 230), oklch(72% 0.014 230));
+    --color-text-subtle: light-dark(oklch(43% 0.02 230), oklch(70% 0.016 230));
     --color-border-subtle: light-dark(oklch(88% 0.008 230), oklch(27% 0.018 230));
     --color-border: light-dark(oklch(85% 0.01 230), oklch(33% 0.02 230));
     --color-border-strong: light-dark(oklch(72% 0.014 230), oklch(46% 0.022 230));
@@ -799,38 +799,38 @@
   }
 
   /* Chart ramps, registered (R25-01) */
-  @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.12 182); }
-  @property --chart-2 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.14 243); }
-  @property --chart-3 { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.19 300); }
-  @property --chart-4 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.19 350); }
-  @property --chart-5 { syntax: "<color>"; inherits: true; initial-value: oklch(56% 0.15 45); }
-  @property --chart-6 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.13 90); }
-  @property --chart-7 { syntax: "<color>"; inherits: true; initial-value: oklch(54% 0.13 148); }
-  @property --chart-8 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.05 250); }
-  @property --chart-9 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.15 20); }
-  @property --chart-10 { syntax: "<color>"; inherits: true; initial-value: oklch(60% 0.13 200); }
-  @property --chart-11 { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.14 120); }
-  @property --chart-12 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.16 320); }
-  @property --chart-seq-1 { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.04 182); }
-  @property --chart-seq-2 { syntax: "<color>"; inherits: true; initial-value: oklch(84% 0.08 182); }
-  @property --chart-seq-3 { syntax: "<color>"; inherits: true; initial-value: oklch(75% 0.11 182); }
-  @property --chart-seq-4 { syntax: "<color>"; inherits: true; initial-value: oklch(65% 0.13 182); }
-  @property --chart-seq-5 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.13 182); }
-  @property --chart-seq-6 { syntax: "<color>"; inherits: true; initial-value: oklch(45% 0.11 182); }
-  @property --chart-seq-7 { syntax: "<color>"; inherits: true; initial-value: oklch(35% 0.08 182); }
-  @property --chart-cyc-1 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.02 182); }
-  @property --chart-cyc-2 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 227); }
-  @property --chart-cyc-3 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 272); }
-  @property --chart-cyc-4 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 317); }
-  @property --chart-cyc-5 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 2); }
-  @property --chart-cyc-6 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 47); }
-  @property --chart-cyc-7 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 92); }
-  @property --chart-cyc-8 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.02 137); }
+  @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(53% 0.145 182); }
+  @property --chart-2 { syntax: "<color>"; inherits: true; initial-value: oklch(51% 0.165 243); }
+  @property --chart-3 { syntax: "<color>"; inherits: true; initial-value: oklch(49% 0.21 300); }
+  @property --chart-4 { syntax: "<color>"; inherits: true; initial-value: oklch(51% 0.21 350); }
+  @property --chart-5 { syntax: "<color>"; inherits: true; initial-value: oklch(54% 0.17 45); }
+  @property --chart-6 { syntax: "<color>"; inherits: true; initial-value: oklch(56% 0.15 90); }
+  @property --chart-7 { syntax: "<color>"; inherits: true; initial-value: oklch(53% 0.155 148); }
+  @property --chart-8 { syntax: "<color>"; inherits: true; initial-value: oklch(51% 0.07 250); }
+  @property --chart-9 { syntax: "<color>"; inherits: true; initial-value: oklch(56% 0.17 20); }
+  @property --chart-10 { syntax: "<color>"; inherits: true; initial-value: oklch(54% 0.15 200); }
+  @property --chart-11 { syntax: "<color>"; inherits: true; initial-value: oklch(49% 0.16 120); }
+  @property --chart-12 { syntax: "<color>"; inherits: true; initial-value: oklch(54% 0.185 320); }
+  @property --chart-seq-1 { syntax: "<color>"; inherits: true; initial-value: oklch(90% 0.055 182); }
+  @property --chart-seq-2 { syntax: "<color>"; inherits: true; initial-value: oklch(82% 0.095 182); }
+  @property --chart-seq-3 { syntax: "<color>"; inherits: true; initial-value: oklch(73% 0.125 182); }
+  @property --chart-seq-4 { syntax: "<color>"; inherits: true; initial-value: oklch(63% 0.145 182); }
+  @property --chart-seq-5 { syntax: "<color>"; inherits: true; initial-value: oklch(53% 0.145 182); }
+  @property --chart-seq-6 { syntax: "<color>"; inherits: true; initial-value: oklch(43% 0.12 182); }
+  @property --chart-seq-7 { syntax: "<color>"; inherits: true; initial-value: oklch(33% 0.09 182); }
+  @property --chart-cyc-1 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.02 182); }
+  @property --chart-cyc-2 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.14 227); }
+  @property --chart-cyc-3 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.14 272); }
+  @property --chart-cyc-4 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.14 317); }
+  @property --chart-cyc-5 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.14 2); }
+  @property --chart-cyc-6 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.14 47); }
+  @property --chart-cyc-7 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.14 92); }
+  @property --chart-cyc-8 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.02 137); }
   /* Light branches of var(--clay-500) / var(--tidal-600), spelled out:
      var() is not a computationally independent initial-value. */
   @property --chart-div-neg { syntax: "<color>"; inherits: true; initial-value: oklch(68% 0.175 27); }
   @property --chart-div-mid { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.01 230); }
-  @property --chart-div-pos { syntax: "<color>"; inherits: true; initial-value: oklch(61% 0.115 183); }
+  @property --chart-div-pos { syntax: "<color>"; inherits: true; initial-value: oklch(56% 0.135 183); }
 
   /* R33-49: simplify mode — a scope that lowers cognitive load by increasing
      whitespace (roomy density) for readers who benefit from a calmer layout. */
@@ -17088,17 +17088,17 @@
       --shadow-md: 0 8px 24px oklch(10% 0.02 230 / 0.3);
       --shadow-lg: 0 20px 50px oklch(10% 0.02 230 / 0.36);
       --shadow-xl: 0 36px 90px oklch(10% 0.02 230 / 0.42);
-      --color-canvas: oklch(98.2% 0.004 230);
-      --color-canvas-sunken: oklch(95% 0.007 230);
+      --color-canvas: oklch(97.5% 0.006 230);
+      --color-canvas-sunken: oklch(94% 0.009 230);
       --color-surface-1: oklch(100% 0 0);
-      --color-surface-2: oklch(96.6% 0.005 230);
+      --color-surface-2: oklch(95.5% 0.007 230);
       --color-surface-3: oklch(93.5% 0.008 230);
       --color-surface-raised: oklch(100% 0 0);
       --color-scrim: oklch(30% 0.02 230 / 0.42);
-      --color-text-strong: oklch(23% 0.02 230);
-      --color-text: oklch(33% 0.02 230);
-      --color-text-muted: oklch(47% 0.018 230);
-      --color-text-subtle: oklch(44% 0.018 230);
+      --color-text-strong: oklch(22% 0.022 230);
+      --color-text: oklch(32% 0.022 230);
+      --color-text-muted: oklch(46% 0.02 230);
+      --color-text-subtle: oklch(43% 0.02 230);
       --color-border-subtle: oklch(88% 0.008 230);
       --color-border: oklch(85% 0.01 230);
       --color-border-strong: oklch(72% 0.014 230);
@@ -17111,89 +17111,89 @@
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
-      --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
+      --color-primary-soft: oklch(93% 0.05 var(--brand-hue));
       --color-accent: var(--plasma-600);
       --color-accent-hover: var(--plasma-700);
       --color-accent-text: var(--plasma-700);
       --color-on-accent: oklch(99% 0.01 359);
-      --color-accent-soft: oklch(94% 0.035 358.92);
+      --color-accent-soft: oklch(92% 0.055 358.92);
       --color-data: var(--lumen-600);
       --color-data-text: var(--lumen-700);
-      --color-data-soft: oklch(94% 0.035 236);
+      --color-data-soft: oklch(92% 0.055 236);
       --color-success: var(--tidal-700);
       --color-success-text: var(--tidal-700);
-      --color-success-soft: oklch(94% 0.035 182.5);
+      --color-success-soft: oklch(93% 0.05 182.5);
       --color-warning: var(--sol-600);
       --color-warning-text: var(--sol-800);
-      --color-warning-soft: oklch(95% 0.045 85);
+      --color-warning-soft: oklch(93% 0.065 85);
       --color-danger: var(--clay-600);
       --color-danger-hover: var(--clay-700);
-      --color-danger-text: oklch(42% 0.15 26);
+      --color-danger-text: oklch(41% 0.17 26);
       --color-danger-border: var(--clay-600);
       --color-on-danger: oklch(99% 0.01 27);
-      --color-danger-soft: oklch(94% 0.04 30);
+      --color-danger-soft: oklch(92% 0.06 30);
       --color-info: var(--lumen-600);
       --color-info-text: var(--lumen-700);
-      --color-info-soft: oklch(94% 0.035 236);
+      --color-info-soft: oklch(92% 0.055 236);
       --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
-      --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
-      --color-selection: oklch(92% 0.04 var(--brand-hue));
+      --color-focus-halo: oklch(91% 0.07 var(--brand-hue) / 0.9);
+      --color-selection: oklch(90% 0.06 var(--brand-hue));
       --color-tooltip-bg: oklch(26% 0.02 230);
       --color-tooltip-fg: oklch(97% 0.004 230);
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
       --color-link-visited: var(--brand-500);
-      --color-code-bg: oklch(96% 0.008 230);
-      --color-code-header-bg: oklch(93% 0.01 230);
-      --color-track: oklch(90% 0.01 230);
-      --color-skeleton: oklch(92% 0.008 230);
+      --color-code-bg: oklch(95% 0.01 230);
+      --color-code-header-bg: oklch(92% 0.012 230);
+      --color-track: oklch(89% 0.012 230);
+      --color-skeleton: oklch(91% 0.01 230);
       --color-syntax-keyword: var(--tidal-700);
       --color-syntax-string: var(--plasma-600);
       --color-syntax-function: var(--lumen-700);
       --color-syntax-punctuation: oklch(55% 0.016 230);
       --color-syntax-comment: oklch(55% 0.016 230);
       --color-syntax-number: var(--sol-700);
-      --color-heat-1: var(--lumen-500);
-      --color-heat-2: var(--lumen-400);
-      --color-heat-3: var(--tidal-400);
-      --color-heat-4: var(--tidal-500);
-      --color-heat-5: var(--sol-500);
+      --color-heat-1: oklch(68% 0.145 236);
+      --color-heat-2: oklch(74% 0.13 236);
+      --color-heat-3: oklch(74% 0.13 182.5);
+      --color-heat-4: oklch(66% 0.14 182.5);
+      --color-heat-5: oklch(72% 0.16 75);
       --color-heat-6: var(--plasma-500);
-      --chart-1: oklch(55% 0.12 182);
-      --chart-2: oklch(52% 0.14 243);
-      --chart-3: oklch(50% 0.19 300);
-      --chart-4: oklch(52% 0.19 350);
-      --chart-5: oklch(56% 0.15 45);
-      --chart-6: oklch(62% 0.13 90);
-      --chart-7: oklch(54% 0.13 148);
-      --chart-8: oklch(52% 0.05 250);
-      --chart-9: oklch(58% 0.15 20);
-      --chart-10: oklch(60% 0.13 200);
-      --chart-11: oklch(50% 0.14 120);
-      --chart-12: oklch(55% 0.16 320);
-      --chart-seq-1: oklch(92% 0.04 182);
-      --chart-seq-2: oklch(84% 0.08 182);
-      --chart-seq-3: oklch(75% 0.11 182);
-      --chart-seq-4: oklch(65% 0.13 182);
-      --chart-seq-5: oklch(55% 0.13 182);
-      --chart-seq-6: oklch(45% 0.11 182);
-      --chart-seq-7: oklch(35% 0.08 182);
-      --chart-cyc-1: oklch(62% 0.02 182);
-      --chart-cyc-2: oklch(62% 0.12 227);
-      --chart-cyc-3: oklch(62% 0.12 272);
-      --chart-cyc-4: oklch(62% 0.12 317);
-      --chart-cyc-5: oklch(62% 0.12 2);
-      --chart-cyc-6: oklch(62% 0.12 47);
-      --chart-cyc-7: oklch(62% 0.12 92);
-      --chart-cyc-8: oklch(62% 0.02 137);
+      --chart-1: oklch(53% 0.145 182);
+      --chart-2: oklch(51% 0.165 243);
+      --chart-3: oklch(49% 0.21 300);
+      --chart-4: oklch(51% 0.21 350);
+      --chart-5: oklch(54% 0.17 45);
+      --chart-6: oklch(56% 0.15 90);
+      --chart-7: oklch(53% 0.155 148);
+      --chart-8: oklch(51% 0.07 250);
+      --chart-9: oklch(56% 0.17 20);
+      --chart-10: oklch(54% 0.15 200);
+      --chart-11: oklch(49% 0.16 120);
+      --chart-12: oklch(54% 0.185 320);
+      --chart-seq-1: oklch(90% 0.055 182);
+      --chart-seq-2: oklch(82% 0.095 182);
+      --chart-seq-3: oklch(73% 0.125 182);
+      --chart-seq-4: oklch(63% 0.145 182);
+      --chart-seq-5: oklch(53% 0.145 182);
+      --chart-seq-6: oklch(43% 0.12 182);
+      --chart-seq-7: oklch(33% 0.09 182);
+      --chart-cyc-1: oklch(58% 0.02 182);
+      --chart-cyc-2: oklch(58% 0.14 227);
+      --chart-cyc-3: oklch(58% 0.14 272);
+      --chart-cyc-4: oklch(58% 0.14 317);
+      --chart-cyc-5: oklch(58% 0.14 2);
+      --chart-cyc-6: oklch(58% 0.14 47);
+      --chart-cyc-7: oklch(58% 0.14 92);
+      --chart-cyc-8: oklch(58% 0.02 137);
       --chart-div-neg: var(--clay-500);
       --chart-div-mid: oklch(92% 0.01 230);
       --chart-div-pos: var(--tidal-600);
-      --chart-grid: oklch(91% 0.006 230);
-      --chart-axis: oklch(78% 0.01 230);
-      --chart-label: oklch(48% 0.018 230);
-      --chart-missing: oklch(50% 0.02 230);
-      --chart-selection: oklch(92% 0.04 var(--brand-hue));
+      --chart-grid: oklch(90% 0.008 230);
+      --chart-axis: oklch(76% 0.012 230);
+      --chart-label: oklch(46% 0.02 230);
+      --chart-missing: oklch(48% 0.022 230);
+      --chart-selection: oklch(90% 0.06 var(--brand-hue));
       --chart-tooltip-bg: oklch(26% 0.02 230);
       --chart-tooltip-fg: oklch(97% 0.004 230);
     }
@@ -17206,24 +17206,24 @@
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
-      --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
+      --color-primary-soft: oklch(93% 0.05 var(--brand-hue));
       --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
-      --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
-      --color-selection: oklch(92% 0.04 var(--brand-hue));
+      --color-focus-halo: oklch(91% 0.07 var(--brand-hue) / 0.9);
+      --color-selection: oklch(90% 0.06 var(--brand-hue));
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
       --color-link-visited: var(--brand-500);
-      --color-canvas: oklch(98.2% 0.004 230);
-      --color-canvas-sunken: oklch(95% 0.007 230);
+      --color-canvas: oklch(97.5% 0.006 230);
+      --color-canvas-sunken: oklch(94% 0.009 230);
       --color-surface-1: oklch(100% 0 0);
-      --color-surface-2: oklch(96.6% 0.005 230);
+      --color-surface-2: oklch(95.5% 0.007 230);
       --color-surface-3: oklch(93.5% 0.008 230);
       --color-surface-raised: oklch(100% 0 0);
       --color-scrim: oklch(30% 0.02 230 / 0.42);
-      --color-text-strong: oklch(23% 0.02 230);
-      --color-text: oklch(33% 0.02 230);
-      --color-text-muted: oklch(47% 0.018 230);
-      --color-text-subtle: oklch(44% 0.018 230);
+      --color-text-strong: oklch(22% 0.022 230);
+      --color-text: oklch(32% 0.022 230);
+      --color-text-muted: oklch(46% 0.02 230);
+      --color-text-subtle: oklch(43% 0.02 230);
       --color-border-subtle: oklch(88% 0.008 230);
       --color-border: oklch(85% 0.01 230);
       --color-border-strong: oklch(72% 0.014 230);
@@ -17603,17 +17603,17 @@
       --shadow-md: 0 8px 24px oklch(10% 0.02 230 / 0.3);
       --shadow-lg: 0 20px 50px oklch(10% 0.02 230 / 0.36);
       --shadow-xl: 0 36px 90px oklch(10% 0.02 230 / 0.42);
-      --color-canvas: oklch(98.2% 0.004 230);
-      --color-canvas-sunken: oklch(95% 0.007 230);
+      --color-canvas: oklch(97.5% 0.006 230);
+      --color-canvas-sunken: oklch(94% 0.009 230);
       --color-surface-1: oklch(100% 0 0);
-      --color-surface-2: oklch(96.6% 0.005 230);
+      --color-surface-2: oklch(95.5% 0.007 230);
       --color-surface-3: oklch(93.5% 0.008 230);
       --color-surface-raised: oklch(100% 0 0);
       --color-scrim: oklch(30% 0.02 230 / 0.42);
-      --color-text-strong: oklch(23% 0.02 230);
-      --color-text: oklch(33% 0.02 230);
-      --color-text-muted: oklch(47% 0.018 230);
-      --color-text-subtle: oklch(44% 0.018 230);
+      --color-text-strong: oklch(22% 0.022 230);
+      --color-text: oklch(32% 0.022 230);
+      --color-text-muted: oklch(46% 0.02 230);
+      --color-text-subtle: oklch(43% 0.02 230);
       --color-border-subtle: oklch(88% 0.008 230);
       --color-border: oklch(85% 0.01 230);
       --color-border-strong: oklch(72% 0.014 230);
@@ -17626,89 +17626,89 @@
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
-      --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
+      --color-primary-soft: oklch(93% 0.05 var(--brand-hue));
       --color-accent: var(--plasma-600);
       --color-accent-hover: var(--plasma-700);
       --color-accent-text: var(--plasma-700);
       --color-on-accent: oklch(99% 0.01 359);
-      --color-accent-soft: oklch(94% 0.035 358.92);
+      --color-accent-soft: oklch(92% 0.055 358.92);
       --color-data: var(--lumen-600);
       --color-data-text: var(--lumen-700);
-      --color-data-soft: oklch(94% 0.035 236);
+      --color-data-soft: oklch(92% 0.055 236);
       --color-success: var(--tidal-700);
       --color-success-text: var(--tidal-700);
-      --color-success-soft: oklch(94% 0.035 182.5);
+      --color-success-soft: oklch(93% 0.05 182.5);
       --color-warning: var(--sol-600);
       --color-warning-text: var(--sol-800);
-      --color-warning-soft: oklch(95% 0.045 85);
+      --color-warning-soft: oklch(93% 0.065 85);
       --color-danger: var(--clay-600);
       --color-danger-hover: var(--clay-700);
-      --color-danger-text: oklch(42% 0.15 26);
+      --color-danger-text: oklch(41% 0.17 26);
       --color-danger-border: var(--clay-600);
       --color-on-danger: oklch(99% 0.01 27);
-      --color-danger-soft: oklch(94% 0.04 30);
+      --color-danger-soft: oklch(92% 0.06 30);
       --color-info: var(--lumen-600);
       --color-info-text: var(--lumen-700);
-      --color-info-soft: oklch(94% 0.035 236);
+      --color-info-soft: oklch(92% 0.055 236);
       --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
-      --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
-      --color-selection: oklch(92% 0.04 var(--brand-hue));
+      --color-focus-halo: oklch(91% 0.07 var(--brand-hue) / 0.9);
+      --color-selection: oklch(90% 0.06 var(--brand-hue));
       --color-tooltip-bg: oklch(26% 0.02 230);
       --color-tooltip-fg: oklch(97% 0.004 230);
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
       --color-link-visited: var(--brand-500);
-      --color-code-bg: oklch(96% 0.008 230);
-      --color-code-header-bg: oklch(93% 0.01 230);
-      --color-track: oklch(90% 0.01 230);
-      --color-skeleton: oklch(92% 0.008 230);
+      --color-code-bg: oklch(95% 0.01 230);
+      --color-code-header-bg: oklch(92% 0.012 230);
+      --color-track: oklch(89% 0.012 230);
+      --color-skeleton: oklch(91% 0.01 230);
       --color-syntax-keyword: var(--tidal-700);
       --color-syntax-string: var(--plasma-600);
       --color-syntax-function: var(--lumen-700);
       --color-syntax-punctuation: oklch(55% 0.016 230);
       --color-syntax-comment: oklch(55% 0.016 230);
       --color-syntax-number: var(--sol-700);
-      --color-heat-1: var(--lumen-500);
-      --color-heat-2: var(--lumen-400);
-      --color-heat-3: var(--tidal-400);
-      --color-heat-4: var(--tidal-500);
-      --color-heat-5: var(--sol-500);
+      --color-heat-1: oklch(68% 0.145 236);
+      --color-heat-2: oklch(74% 0.13 236);
+      --color-heat-3: oklch(74% 0.13 182.5);
+      --color-heat-4: oklch(66% 0.14 182.5);
+      --color-heat-5: oklch(72% 0.16 75);
       --color-heat-6: var(--plasma-500);
-      --chart-1: oklch(55% 0.12 182);
-      --chart-2: oklch(52% 0.14 243);
-      --chart-3: oklch(50% 0.19 300);
-      --chart-4: oklch(52% 0.19 350);
-      --chart-5: oklch(56% 0.15 45);
-      --chart-6: oklch(62% 0.13 90);
-      --chart-7: oklch(54% 0.13 148);
-      --chart-8: oklch(52% 0.05 250);
-      --chart-9: oklch(58% 0.15 20);
-      --chart-10: oklch(60% 0.13 200);
-      --chart-11: oklch(50% 0.14 120);
-      --chart-12: oklch(55% 0.16 320);
-      --chart-seq-1: oklch(92% 0.04 182);
-      --chart-seq-2: oklch(84% 0.08 182);
-      --chart-seq-3: oklch(75% 0.11 182);
-      --chart-seq-4: oklch(65% 0.13 182);
-      --chart-seq-5: oklch(55% 0.13 182);
-      --chart-seq-6: oklch(45% 0.11 182);
-      --chart-seq-7: oklch(35% 0.08 182);
-      --chart-cyc-1: oklch(62% 0.02 182);
-      --chart-cyc-2: oklch(62% 0.12 227);
-      --chart-cyc-3: oklch(62% 0.12 272);
-      --chart-cyc-4: oklch(62% 0.12 317);
-      --chart-cyc-5: oklch(62% 0.12 2);
-      --chart-cyc-6: oklch(62% 0.12 47);
-      --chart-cyc-7: oklch(62% 0.12 92);
-      --chart-cyc-8: oklch(62% 0.02 137);
+      --chart-1: oklch(53% 0.145 182);
+      --chart-2: oklch(51% 0.165 243);
+      --chart-3: oklch(49% 0.21 300);
+      --chart-4: oklch(51% 0.21 350);
+      --chart-5: oklch(54% 0.17 45);
+      --chart-6: oklch(56% 0.15 90);
+      --chart-7: oklch(53% 0.155 148);
+      --chart-8: oklch(51% 0.07 250);
+      --chart-9: oklch(56% 0.17 20);
+      --chart-10: oklch(54% 0.15 200);
+      --chart-11: oklch(49% 0.16 120);
+      --chart-12: oklch(54% 0.185 320);
+      --chart-seq-1: oklch(90% 0.055 182);
+      --chart-seq-2: oklch(82% 0.095 182);
+      --chart-seq-3: oklch(73% 0.125 182);
+      --chart-seq-4: oklch(63% 0.145 182);
+      --chart-seq-5: oklch(53% 0.145 182);
+      --chart-seq-6: oklch(43% 0.12 182);
+      --chart-seq-7: oklch(33% 0.09 182);
+      --chart-cyc-1: oklch(58% 0.02 182);
+      --chart-cyc-2: oklch(58% 0.14 227);
+      --chart-cyc-3: oklch(58% 0.14 272);
+      --chart-cyc-4: oklch(58% 0.14 317);
+      --chart-cyc-5: oklch(58% 0.14 2);
+      --chart-cyc-6: oklch(58% 0.14 47);
+      --chart-cyc-7: oklch(58% 0.14 92);
+      --chart-cyc-8: oklch(58% 0.02 137);
       --chart-div-neg: var(--clay-500);
       --chart-div-mid: oklch(92% 0.01 230);
       --chart-div-pos: var(--tidal-600);
-      --chart-grid: oklch(91% 0.006 230);
-      --chart-axis: oklch(78% 0.01 230);
-      --chart-label: oklch(48% 0.018 230);
-      --chart-missing: oklch(50% 0.02 230);
-      --chart-selection: oklch(92% 0.04 var(--brand-hue));
+      --chart-grid: oklch(90% 0.008 230);
+      --chart-axis: oklch(76% 0.012 230);
+      --chart-label: oklch(46% 0.02 230);
+      --chart-missing: oklch(48% 0.022 230);
+      --chart-selection: oklch(90% 0.06 var(--brand-hue));
       --chart-tooltip-bg: oklch(26% 0.02 230);
       --chart-tooltip-fg: oklch(97% 0.004 230);
     }
@@ -17721,24 +17721,24 @@
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));
       --color-primary-solid: var(--brand-700);
       --color-on-primary-solid: oklch(99% 0.01 var(--brand-hue));
-      --color-primary-soft: oklch(94% 0.035 var(--brand-hue));
+      --color-primary-soft: oklch(93% 0.05 var(--brand-hue));
       --color-focus-ring: oklch(18% 0.1 var(--brand-hue));
-      --color-focus-halo: oklch(94% 0.05 var(--brand-hue) / 0.9);
-      --color-selection: oklch(92% 0.04 var(--brand-hue));
+      --color-focus-halo: oklch(91% 0.07 var(--brand-hue) / 0.9);
+      --color-selection: oklch(90% 0.06 var(--brand-hue));
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
       --color-link-visited: var(--brand-500);
-      --color-canvas: oklch(98.2% 0.004 230);
-      --color-canvas-sunken: oklch(95% 0.007 230);
+      --color-canvas: oklch(97.5% 0.006 230);
+      --color-canvas-sunken: oklch(94% 0.009 230);
       --color-surface-1: oklch(100% 0 0);
-      --color-surface-2: oklch(96.6% 0.005 230);
+      --color-surface-2: oklch(95.5% 0.007 230);
       --color-surface-3: oklch(93.5% 0.008 230);
       --color-surface-raised: oklch(100% 0 0);
       --color-scrim: oklch(30% 0.02 230 / 0.42);
-      --color-text-strong: oklch(23% 0.02 230);
-      --color-text: oklch(33% 0.02 230);
-      --color-text-muted: oklch(47% 0.018 230);
-      --color-text-subtle: oklch(44% 0.018 230);
+      --color-text-strong: oklch(22% 0.022 230);
+      --color-text: oklch(32% 0.022 230);
+      --color-text-muted: oklch(46% 0.02 230);
+      --color-text-subtle: oklch(43% 0.02 230);
       --color-border-subtle: oklch(88% 0.008 230);
       --color-border: oklch(85% 0.01 230);
       --color-border-strong: oklch(72% 0.014 230);

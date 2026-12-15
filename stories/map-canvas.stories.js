@@ -96,9 +96,10 @@ const mountLive = (root) => {
 };
 
 export default {
-  title: "Contour/Compositions/Map canvas",
+  title: "Contour/Compositions/MapCanvas",
   tags: ["autodocs"],
   parameters: {
+    contour: { maturity: "composition" },
     a11y: { test: "todo" },
     issue: "SB-MAP-LIVE",
     a11yTodo: {

@@ -34,6 +34,16 @@ const render = (args = {}) => {
   if (args.trigger) t.setAttribute("trigger", args.trigger);
   wrap.appendChild(btn);
   wrap.appendChild(t);
+  // Deterministic open state for the visual baseline: hover-open depends on
+  // the capture pointer resting on the trigger, which varies by runner.
+  // Open on the next frame (after render sets `popover`) so screenshots
+  // always show the tooltip; plays below still drive real hover/click.
+  if (!args.trigger || args.trigger === "hover") {
+    setTimeout(() => {
+      btn.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
+      try { t.showPopover(); } catch (e) {}
+    }, 0);
+  }
   return wrap;
 };
 

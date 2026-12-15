@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-var CONTOUR_VERSION = "1.20.0";
+var CONTOUR_VERSION = "1.21.1";
   /** Frozen event vocabulary with the public detail keys for each event. */
 const CONTOUR_EVENTS = {
     "contour:activate": { payload: ["files", "label", "row", "value"], composed: true },

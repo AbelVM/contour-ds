@@ -3,6 +3,43 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.21.1] - 2026-12-15
+
+Patch release: light-theme colour punch retune plus Storybook workshop
+improvements. No component, token-name, event or attribute changes;
+compatibility range `>=1.17.0 <2.0.0` unchanged. Census unchanged:
+278 components, 337 tokens, 422 custom elements. Dark-theme values and
+the `#14b8a6` / `#f20084` 500 anchors are untouched.
+
+### Changed
+
+- **Light theme colours deepened and saturated:** the light branches of
+  the 600/700/800 primitive steps (Tidal, Lumen, Plasma, Sol, Clay), the
+  brand ramp (`--brand-600/700/800`, in both `:root` and
+  `.c-theme-scope` — the scope had drifted to a paler 61% step), chart
+  series 1–12, the sequential and cyclic ramps, and the heat scale's
+  light steps now sit deeper with more chroma, so they read as vivid
+  signals on near-white surfaces instead of toned-down tints. Worst
+  light pairs move from below the 3:1 non-text floor to clear margins
+  (data/info 2.96→3.71:1, warning 2.65→3.64:1, chart-10 2.96→3.61:1
+  against surface-3; primary 3.55→4.79:1 against white). Soft tints
+  (`--color-*-soft`, selection, focus halo, chart selection) deepen
+  from ~94% to 90–93% lightness, and canvas/surface-2/code/track gain
+  a step of separation. Text pairs keep their floors with margin
+  (text-subtle 6.69:1, on-primary 4.68:1 on surface-3/primary).
+  `@property` initial-values for the chart ramps move with the tokens.
+- **Storybook workshop:** typed attribute controls (number attributes
+  get number controls, JSON-valued attributes are labelled as text),
+  an RTL (`dir`) toolbar toggle, and a fuller story sort order.
+  Dev-only; no shipped surface changes.
+
+### Fixed
+
+- **`.c-theme-scope` brand drift:** the scope's `--brand-600` was
+  `oklch(61% …)` while `:root` declared 50%, so scoped primaries
+  rendered paler than root primaries in light theme. Both now declare
+  the same ramp.
+
 ## [1.20.0] - 2026-12-15
 
 Minor release: tree-shaking overhaul and god-file splits. No component,

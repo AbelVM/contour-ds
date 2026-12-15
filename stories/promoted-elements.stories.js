@@ -6,17 +6,19 @@
 // catalog shrinks and the widget is exercised as a first-class story rather
 // than one line in a 200+ export factory.
 //
-// The play is deliberately more than "the element exists": the interactive form
-// controls (check, radio, number, colour, time) get bespoke stories that drive
-// the real native control and assert its value/checked state and reactivity;
-// the remaining widgets share a generic play that asserts the element upgraded
-// (`:defined`), is styled by the system (a `c-` block class, or an inline svg
-// for the icon), and — when a fixture is supplied — rendered real content
-// rather than the empty/error placeholder.
+// The interactive form controls (check, radio, number-field, colour, time,
+// range, rating) now live in their own focused files (check.stories.js,
+// radio-control.stories.js, number-field.stories.js, color-picker.stories.js,
+// time-picker.stories.js, range.stories.js, rating.stories.js) with
+// StateMatrix stories and a11y `error`. What remains here is the display /
+// menu widgets, each with a bespoke play that drives its real interaction
+// (open a menu, select an item, activate a step, press a swatch) and asserts
+// the `contour:*` event and the visible state — not mere existence.
 //
-// a11y is `todo` for the same reason the catalog is: a generated fixture spans
-// an incomplete context, so an axe pass here would measure the fixture, not the
-// widget. The task is tracked under SB-31.
+// a11y stays `todo` for this file only: several stories render menu/popover
+// chrome whose axe context is the fixture, not the widget. The task is
+// tracked under SB-31; promote a widget to its own file (a11y `error`) as
+// its fixture matures, as the form controls above did.
 import { expect, userEvent } from "storybook/test";
 import "../dist/wc/content.mjs";
 import "../dist/wc/dashboard.mjs";
@@ -90,115 +92,217 @@ function makeStory(tag) {
   };
 }
 
-// ── Bespoke interactive form controls ───────────────────────────────────────
-// Each drives the real native control the element wraps and asserts the value
-// or checked state the user sees, plus reactivity where the attribute is
-// observed — the behaviour a consumer depends on, not the element's existence.
+// ── Bespoke interactive widgets ─────────────────────────────────────────────
+// Each drives the widget's real interaction and asserts the `contour:*` event
+// plus the visible state — the behaviour a consumer depends on.
 
-export const Check = {
+export const Breadcrumb = {
   render: () => {
-    const el = document.createElement("contour-check");
-    el.setAttribute("label", "I accept the terms");
-    el.setAttribute("name", "terms");
+    const el = document.createElement("contour-breadcrumb");
+    el.setAttribute("items", JSON.stringify([
+      { label: "Routes", href: "#routes" },
+      { label: "North loop", href: "#north-loop" },
+      { label: "Stops" },
+    ]));
     return el;
   },
   play: async ({ canvasElement }) => {
-    const el = canvasElement.querySelector("contour-check");
-    await expect(el).toHaveClass(/c-check/);
-    await expect(el).toHaveTextContent(/I accept the terms/);
-    const input = el.querySelector("input[type='checkbox']");
-    await expect(input).toBeTruthy();
-    // The native checkbox starts unchecked and toggles on click.
-    await expect(input.checked).toBe(false);
-    await userEvent.click(input);
-    await expect(input.checked).toBe(true);
+    const el = canvasElement.querySelector("contour-breadcrumb");
+    await expect(el).toHaveClass(/c-breadcrumb/);
+    await expect(el).toHaveAttribute("role", "navigation");
+    const links = el.querySelectorAll("a");
+    await expect(links.length).toBe(2);
+    await expect(el.querySelector('[aria-current="page"]')).toHaveTextContent("Stops");
+    const stepped = new Promise((resolve) => {
+      el.addEventListener("contour:step-select", (event) => resolve(event.detail), { once: true });
+    });
+    // A hash href would navigate the test iframe away; the host owns routing.
+    el.addEventListener("click", (event) => event.preventDefault(), { capture: true });
+    await userEvent.click(links[0]);
+    const detail = await stepped;
+    await expect(detail).toEqual({ index: 0, label: "Routes", href: "#routes" });
   },
 };
 
-export const Radio = {
+export const SplitButton = {
   render: () => {
-    const el = document.createElement("contour-radio");
-    el.setAttribute("label", "North loop");
-    el.setAttribute("name", "route");
-    el.setAttribute("value", "north");
+    const el = document.createElement("contour-split-button");
+    el.setAttribute("label", "Export");
+    el.setAttribute("menu", JSON.stringify(["CSV", "GeoJSON"]));
     return el;
   },
   play: async ({ canvasElement }) => {
-    const el = canvasElement.querySelector("contour-radio");
-    await expect(el).toHaveClass(/c-radio/);
-    const input = el.querySelector("input[type='radio']");
-    await expect(input).toBeTruthy();
-    await expect(input.checked).toBe(false);
-    await userEvent.click(input);
-    await expect(input.checked).toBe(true);
+    const el = canvasElement.querySelector("contour-split-button");
+    await expect(el).toHaveClass(/c-split-button/);
+    const activated = new Promise((resolve) => {
+      el.addEventListener("contour:activate", (event) => resolve(event.detail), { once: true });
+    });
+    await userEvent.click(el.querySelector(".c-split-button__main"));
+    await expect((await activated).label).toBe("Export");
+    // The toggle opens the menu; choosing an item selects and closes it.
+    await userEvent.click(el.querySelector(".c-split-button__toggle"));
+    const menu = el.querySelector(".c-split-button__menu");
+    await expect(menu.hidden).toBe(false);
+    const selected = new Promise((resolve) => {
+      el.addEventListener("contour:select", (event) => resolve(event.detail), { once: true });
+    });
+    await userEvent.click(menu.querySelectorAll(".c-menu__item")[1]);
+    await expect(await selected).toEqual({ label: "GeoJSON", index: 1 });
+    await expect(menu.hidden).toBe(true);
   },
 };
 
-export const NumberField = {
+export const Dropdown = {
   render: () => {
-    const el = document.createElement("contour-number-field");
-    el.setAttribute("label", "Stops");
-    el.setAttribute("value", "5");
-    el.setAttribute("min", "1");
-    el.setAttribute("max", "20");
+    const el = document.createElement("contour-dropdown");
+    el.setAttribute("label", "Route actions");
+    el.setAttribute("items", JSON.stringify(["Open", "Duplicate", "Remove"]));
     return el;
   },
   play: async ({ canvasElement }) => {
-    const el = canvasElement.querySelector("contour-number-field");
-    const input = el.querySelector("input[type='number']");
-    await expect(input).toBeTruthy();
-    // The `value` attribute is reflected onto the native number input, and the
-    // field is a real spinbutton a user can edit.
-    await expect(input.value).toBe("5");
-    await expect(input).toHaveAttribute("role", "spinbutton");
+    const el = canvasElement.querySelector("contour-dropdown");
+    await expect(el).toHaveClass(/c-dropdown/);
+    const trigger = el.querySelector(".c-dropdown__trigger");
+    await expect(trigger).toHaveAttribute("aria-haspopup", "menu");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    const menu = el.querySelector(".c-dropdown__menu");
+    await expect(menu.hidden).toBe(false);
+    const selected = new Promise((resolve) => {
+      el.addEventListener("contour:select", (event) => resolve(event.detail), { once: true });
+    });
+    await userEvent.click(menu.querySelectorAll(".c-menu__item")[1]);
+    await expect(await selected).toEqual({ index: 1, value: "Duplicate" });
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
   },
 };
 
-export const ColorPicker = {
+export const Fab = {
   render: () => {
-    const el = document.createElement("contour-color-picker");
-    el.setAttribute("label", "Accent");
-    el.setAttribute("value", "#2563eb");
+    const el = document.createElement("contour-fab");
+    el.setAttribute("label", "Add route");
+    el.setAttribute("icon", "i-plus");
     return el;
   },
   play: async ({ canvasElement }) => {
-    const el = canvasElement.querySelector("contour-color-picker");
-    const input = el.querySelector("input[type='color']");
-    await expect(input).toBeTruthy();
-    await expect(input.value).toBe("#2563eb");
+    const el = canvasElement.querySelector("contour-fab");
+    await expect(el).toHaveClass(/c-fab/);
+    await expect(el).toHaveAttribute("aria-label", "Add route");
+    await expect(el.querySelector("svg use")).toBeTruthy();
+    let activated = 0;
+    el.addEventListener("contour:activate", () => { activated += 1; });
+    await userEvent.click(el);
+    await expect(activated).toBe(1);
   },
 };
 
-export const TimePicker = {
+export const Steps = {
   render: () => {
-    const el = document.createElement("contour-time-picker");
-    el.setAttribute("label", "Departure");
-    el.setAttribute("value", "09:30");
+    const el = document.createElement("contour-steps");
+    el.setAttribute("steps", JSON.stringify([
+      { title: "Plan", body: "Choose a route." },
+      { title: "Review", body: "Confirm the result." },
+    ]));
+    el.setAttribute("current", "0");
     return el;
   },
   play: async ({ canvasElement }) => {
-    const el = canvasElement.querySelector("contour-time-picker");
-    const input = el.querySelector("input[type='time']");
-    await expect(input).toBeTruthy();
-    await expect(input.value).toBe("09:30");
+    const el = canvasElement.querySelector("contour-steps");
+    await expect(el).toHaveClass(/c-steps/);
+    const items = el.querySelectorAll(".c-steps__item");
+    await expect(items.length).toBe(2);
+    await expect(items[0]).toHaveAttribute("aria-current", "step");
+    const activated = new Promise((resolve) => {
+      el.addEventListener("contour:step-activate", (event) => resolve(event.detail), { once: true });
+    });
+    await userEvent.click(items[1]);
+    await expect(await activated).toEqual({ index: 1, title: "Review" });
+    await expect(items[1]).toHaveAttribute("aria-current", "step");
   },
 };
 
-// ── Remaining promoted widgets (generic strengthened play) ──────────────────
+export const Swatch = {
+  render: () => {
+    const el = document.createElement("contour-swatch");
+    el.setAttribute("color", "#2563eb");
+    el.setAttribute("label", "Primary blue");
+    return el;
+  },
+  play: async ({ canvasElement }) => {
+    const el = canvasElement.querySelector("contour-swatch");
+    await expect(el).toHaveClass(/c-swatch/);
+    await expect(el).toHaveAttribute("aria-label", "Primary blue");
+    await expect(el).toHaveAttribute("aria-pressed", "false");
+    const selected = new Promise((resolve) => {
+      el.addEventListener("contour:select", (event) => resolve(event.detail), { once: true });
+    });
+    await userEvent.click(el);
+    await expect(await selected).toEqual({ value: "#2563eb" });
+  },
+};
 
-export const Breadcrumb = { ...makeStory("contour-breadcrumb"), parameters: { contour: { maturity: "complete-widget" } } };
-export const Range = { ...makeStory("contour-range"), parameters: { contour: { maturity: "complete-widget" } } };
-export const Rating = { ...makeStory("contour-rating"), parameters: { contour: { maturity: "complete-widget" } } };
-export const SplitButton = { ...makeStory("contour-split-button"), parameters: { contour: { maturity: "complete-widget" } } };
-export const Dropdown = { ...makeStory("contour-dropdown"), parameters: { contour: { maturity: "complete-widget" } } };
-export const Fab = { ...makeStory("contour-fab"), parameters: { contour: { maturity: "complete-widget" } } };
+export const SmallMultiples = {
+  render: () => {
+    const el = document.createElement("contour-small-multiples");
+    el.setAttribute("label", "Routes");
+    el.setAttribute("multiples", JSON.stringify([
+      { label: "North loop", points: [1, 3, 2, 5] },
+      { label: "Harbor path", points: [4, 2, 3, 1] },
+    ]));
+    return el;
+  },
+  play: async ({ canvasElement }) => {
+    const el = canvasElement.querySelector("contour-small-multiples");
+    await expect(el).toHaveClass(/c-small-multiples/);
+    const cells = el.querySelectorAll(".c-small-multiples__cell");
+    await expect(cells.length).toBe(2);
+    const selected = new Promise((resolve) => {
+      el.addEventListener("contour:select", (event) => resolve(event.detail), { once: true });
+    });
+    await userEvent.click(cells[1]);
+    const detail = await selected;
+    await expect(detail.index).toBe(1);
+    await expect(detail.label).toBe("Harbor path");
+  },
+};
+
+export const SelectionGroup = {
+  render: () => {
+    const el = document.createElement("contour-selection-group");
+    el.setAttribute("selected", "north");
+    for (const [key, label] of [["north", "North loop"], ["harbor", "Harbor path"]]) {
+      const child = document.createElement("button");
+      child.type = "button";
+      child.setAttribute("data-selection", key);
+      child.textContent = label;
+      el.appendChild(child);
+    }
+    return el;
+  },
+  play: async ({ canvasElement }) => {
+    const el = canvasElement.querySelector("contour-selection-group");
+    await expect(el).toHaveClass(/c-selection-group/);
+    const children = el.querySelectorAll("[data-selection]");
+    await expect(children[0]).toHaveAttribute("data-selected", "true");
+    await expect(children[1]).toHaveAttribute("data-selected", "false");
+    const selected = new Promise((resolve) => {
+      el.addEventListener("contour:selection", (event) => resolve(event.detail), { once: true });
+    });
+    children[1].dispatchEvent(new CustomEvent("contour:select", {
+      bubbles: true, composed: true, detail: { value: "harbor" },
+    }));
+    await expect(await selected).toEqual({ value: "harbor", mode: "single" });
+    await expect(children[1]).toHaveAttribute("data-selected", "true");
+  },
+};
+
+// ── Display widgets (generic strengthened play) ─────────────────────────────
+
 export const Skeleton = { ...makeStory("contour-skeleton"), parameters: { contour: { maturity: "scaffold" } } };
 export const Spinner = { ...makeStory("contour-spinner"), parameters: { contour: { maturity: "complete-widget" } } };
-export const Steps = { ...makeStory("contour-steps"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Pager = { ...makeStory("contour-pager"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Icon = { ...makeStory("contour-icon"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Avatar = { ...makeStory("contour-avatar"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Dot = { ...makeStory("contour-dot"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Kbd = { ...makeStory("contour-kbd"), parameters: { contour: { maturity: "complete-widget" } } };
-export const Swatch = { ...makeStory("contour-swatch"), parameters: { contour: { maturity: "complete-widget" } } };export const SmallMultiples = { ...makeStory("contour-small-multiples"), parameters: { contour: { maturity: "complete-widget" } } };
-export const SelectionGroup = { ...makeStory("contour-selection-group"), parameters: { contour: { maturity: "complete-widget" } } };

@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-colorpicker": {
+      "id": "contour-forms-colorpicker",
+      "name": "ColorPicker",
+      "path": "./stories/color-picker.stories.js",
+      "stories": {
+        "contour-forms-colorpicker--default": {
+          "id": "contour-forms-colorpicker--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-colorpicker--empty": {
+          "id": "contour-forms-colorpicker--empty",
+          "name": "Empty",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-colorpicker--change-event": {
+          "id": "contour-forms-colorpicker--change-event",
+          "name": "Change Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-colorpicker--disabled": {
+          "id": "contour-forms-colorpicker--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-colorpicker--state-matrix": {
+          "id": "contour-forms-colorpicker--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
