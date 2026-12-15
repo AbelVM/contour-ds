@@ -564,10 +564,12 @@
     flex: none;
     vertical-align: -0.125em;
   }
-  /* R24-22: toggle state for icon buttons. When the sprite is missing */
+  /* R24-22: toggle state for icon buttons. When the sprite is missing.
+     Text on --color-primary-soft must use --color-primary-text: primary
+     (brand-600) over soft measures 3.97:1, below the 4.5:1 text floor. */
   .c-btn[aria-pressed="true"] {
     background: var(--color-primary-soft);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   /* Dashboard grid (R18-34): a responsive grid of widget cells. */

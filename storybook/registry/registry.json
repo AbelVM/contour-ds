@@ -40,7 +40,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 235400,
+        "bundleBytes": 235410,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -102,7 +102,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 329562,
+        "bundleBytes": 329572,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -164,7 +164,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 255570,
+        "bundleBytes": 255580,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -226,7 +226,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 247374,
+        "bundleBytes": 247384,
         "shared": [
           {
             "path": "contour.tokens.json",

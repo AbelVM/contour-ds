@@ -346,6 +346,13 @@ results.edgesLight = await page.evaluate(() => ({
   "text-muted vs surface-3": window.__ratio(window.__tokOver("--color-text-muted", "--color-surface-3"), window.__tok("--color-surface-3")),
   "text-subtle vs surface-1": window.__ratio(window.__tokOver("--color-text-subtle", "--color-surface-1"), window.__tok("--color-surface-1")),
   "on-primary vs primary": window.__ratio(window.__tokOver("--color-on-primary", "--color-primary"), window.__tok("--color-primary")),
+  // Primary-as-text pairs: --color-primary (brand-600 light) is a graphic
+  // token (3:1 class); text must use --color-primary-text. These pairs pin
+  // the stepper-current and pressed-button surfaces that regressed to
+  // 4.48:1 / 3.97:1 when the light ramp deepened (2026-12-15).
+  "primary-text vs canvas": window.__ratio(window.__tokOver("--color-primary-text", "--color-canvas"), window.__tok("--color-canvas")),
+  "primary-text vs surface-3": window.__ratio(window.__tokOver("--color-primary-text", "--color-surface-3"), window.__tok("--color-surface-3")),
+  "primary-text vs primary-soft": window.__ratio(window.__tokOver("--color-primary-text", "--color-primary-soft"), window.__tok("--color-primary-soft")),
 }));
 
 /* ---- keyboard focus: does :focus-visible change border-radius? ---- */
@@ -607,6 +614,9 @@ results.dark = await page.evaluate(() => ({
   "border-strong vs canvas": window.__ratio(window.__tokOver("--color-border-strong", "--color-canvas"), window.__tok("--color-canvas")),
   "text-subtle vs surface-3": window.__ratio(window.__tokOver("--color-text-subtle", "--color-surface-3"), window.__tok("--color-surface-3")),
   "on-primary vs primary": window.__ratio(window.__tokOver("--color-on-primary", "--color-primary"), window.__tok("--color-primary")),
+  "primary-text vs canvas": window.__ratio(window.__tokOver("--color-primary-text", "--color-canvas"), window.__tok("--color-canvas")),
+  "primary-text vs surface-3": window.__ratio(window.__tokOver("--color-primary-text", "--color-surface-3"), window.__tok("--color-surface-3")),
+  "primary-text vs primary-soft": window.__ratio(window.__tokOver("--color-primary-text", "--color-primary-soft"), window.__tok("--color-primary-soft")),
   haloRaw: window.__tok("--color-focus-halo").raw,
 }));
 results.controlDark = await overSurfaces();
@@ -691,6 +701,15 @@ check("light: text-subtle vs surface-1", results.edgesLight["text-subtle vs surf
 check("light: on-primary vs primary", results.edgesLight["on-primary vs primary"], TEXT_MIN, "1.4.3");
 check("dark: text-subtle vs surface-3", results.dark["text-subtle vs surface-3"], TEXT_MIN, "1.4.3");
 check("dark: on-primary vs primary", results.dark["on-primary vs primary"], TEXT_MIN, "1.4.3");
+// Primary-as-text: stepper current label (canvas/surface-3) and pressed
+// toggle text on primary-soft. --color-primary itself is NOT gated here —
+// it is a 3:1 graphic token; these pairs guard its text replacement.
+check("light: primary-text vs canvas", results.edgesLight["primary-text vs canvas"], TEXT_MIN, "1.4.3");
+check("light: primary-text vs surface-3", results.edgesLight["primary-text vs surface-3"], TEXT_MIN, "1.4.3");
+check("light: primary-text vs primary-soft", results.edgesLight["primary-text vs primary-soft"], TEXT_MIN, "1.4.3");
+check("dark: primary-text vs canvas", results.dark["primary-text vs canvas"], TEXT_MIN, "1.4.3");
+check("dark: primary-text vs surface-3", results.dark["primary-text vs surface-3"], TEXT_MIN, "1.4.3");
+check("dark: primary-text vs primary-soft", results.dark["primary-text vs primary-soft"], TEXT_MIN, "1.4.3");
 
 // Every categorical series clears 3:1 on every surface it can be drawn on, in
 // both themes — the README's sentence, enumerated. The count is asserted from

@@ -1,6 +1,6 @@
 {
   "version": "1.21.1",
-  "sourceRevision": "eb0b58bc0288e4edee27963ddbc7f9d3eb2c2c8c",
+  "sourceRevision": "71284c0706399d7005e2d1970d2e4b24746a14fc",
   "sources": {
     "src/css/base.css": {
       "bytes": 15699,
@@ -78,9 +78,9 @@
       "sha256": "4383cc97a56e4b3d"
     },
     "src/css/components-misc-contract.css": {
-      "bytes": 24031,
-      "mtimeMs": 1797177554043.7605,
-      "sha256": "b7d2c96cc3b4e5a7"
+      "bytes": 24182,
+      "mtimeMs": 1797360896331.5408,
+      "sha256": "0db588c60401c0e5"
     },
     "src/css/components-misc-feedback.css": {
       "bytes": 7511,
@@ -103,9 +103,9 @@
       "sha256": "6466d51f1d612e98"
     },
     "src/css/components-misc-widgets.css": {
-      "bytes": 29547,
-      "mtimeMs": 1797157864280.871,
-      "sha256": "d43bc72786024165"
+      "bytes": 29705,
+      "mtimeMs": 1797360890296.428,
+      "sha256": "7211d76d097f55a0"
     },
     "src/css/components-navigation.css": {
       "bytes": 17998,
@@ -559,25 +559,25 @@
     },
     "index.html": {
       "bytes": 1910554,
-      "mtimeMs": 1797358493987.1033,
+      "mtimeMs": 1797360331744.2002,
       "sha256": "db65f85ee867a043"
     }
   },
   "outputs": {
-    "contour.css": 560294,
-    "contour.min.css": 361725,
+    "contour.css": 560603,
+    "contour.min.css": 361735,
     "contour.js": 97727,
     "contour.min.js": 40555,
     "contour.tokens.json": 69508,
     "contour.themes.json": 24692,
-    "contour.components.json": 707807,
+    "contour.components.json": 707858,
     "docs/index.json": 7357,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 235400,
-    "surfaces/contour-data.min.css": 329562,
-    "surfaces/contour-docs.min.css": 255570,
-    "surfaces/contour-landing.min.css": 247374,
+    "surfaces/contour-core.min.css": 235410,
+    "surfaces/contour-data.min.css": 329572,
+    "surfaces/contour-docs.min.css": 255580,
+    "surfaces/contour-landing.min.css": 247384,
     "contour-wc-content.esm.min.js": 65668,
     "contour-wc-core.esm.min.js": 101817,
     "contour-wc-dashboard.esm.min.js": 285661,
@@ -1270,7 +1270,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 33472,
-      "mtimeMs": 1797358687934.8872,
+      "mtimeMs": 1797361128126.7356,
       "sha256": "5bdec6d56735a3c4"
     },
     "stories/route-panel.stories.js": {

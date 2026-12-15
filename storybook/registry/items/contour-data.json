@@ -35,7 +35,7 @@
   "meta": {
     "distribution": "pointer",
     "selfContained": true,
-    "bundleBytes": 329562,
+    "bundleBytes": 329572,
     "shared": [
       {
         "path": "contour.tokens.json",

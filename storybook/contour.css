@@ -7163,7 +7163,9 @@
     color: var(--color-text-muted);
     transition: color var(--dur-fast) var(--ease-standard);
   }
-  .c-stepper__step.is-current { color: var(--color-primary); font-weight: var(--weight-semibold); }
+  /* Text use: --color-primary-text (brand-700 light), not --color-primary
+     (brand-600 measures 4.48:1 on canvas — below the 4.5:1 text floor). */
+  .c-stepper__step.is-current { color: var(--color-primary-text); font-weight: var(--weight-semibold); }
   .c-stepper__step.is-done { color: var(--color-success); }
   /* R31-149: number/check marker + label. The marker is a small circle so a
      done step reads as a check, not just a colour change. */
@@ -8256,10 +8258,12 @@
     flex: none;
     vertical-align: -0.125em;
   }
-  /* R24-22: toggle state for icon buttons. When the sprite is missing */
+  /* R24-22: toggle state for icon buttons. When the sprite is missing.
+     Text on --color-primary-soft must use --color-primary-text: primary
+     (brand-600) over soft measures 3.97:1, below the 4.5:1 text floor. */
   .c-btn[aria-pressed="true"] {
     background: var(--color-primary-soft);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   /* Dashboard grid (R18-34): a responsive grid of widget cells. */
