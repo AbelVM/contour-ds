@@ -9,8 +9,8 @@ const names = inv.components.names;
 const tokens = Object.keys(inv.tokens.census);
 
 // Parse CONTOUR_EVENTS from core.mjs for the event detail-payload interfaces (BY3-I7).
-const coreSrc = readFileSync(join(ROOT, "src/js/wc/core.mjs"), "utf-8");
-const evBlock = /CONTOUR_EVENTS\s*=\s*Object\.freeze\(\{([\s\S]*?)\n\s*\}\);/.exec(coreSrc);
+const coreSrc = readFileSync(join(ROOT, "src/js/wc/core-events.mjs"), "utf-8");
+const evBlock = /CONTOUR_EVENTS\s*=\s*\{([\s\S]*?)\n\s*\};/.exec(coreSrc);
 const events = [];
 if (evBlock) {
   for (const line of evBlock[1].split("\n")) {

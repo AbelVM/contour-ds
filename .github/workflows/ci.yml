@@ -79,6 +79,9 @@ jobs:
       - name: Check size budget and that dist is current
         run: node tools/check-size.mjs
 
+      - name: Check tree-shaking (pure modules drop, registrations survive)
+        run: node tools/check-tree-shaking.mjs
+
       - name: Check the shipped bundle loads cleanly
         run: node tools/check-dist.mjs
 

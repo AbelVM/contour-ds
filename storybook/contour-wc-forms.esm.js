@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, brownoutLevelFrom, shouldShed, brownoutDetailFor, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
+import { ContourBase, MODS, applyLabel, contourId, cssLength, define, labelText, onDispose, setHTML, simple, warnBadJson, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, loadRemote, remoteData, renderEmpty, renderStates, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -1278,8 +1278,6 @@ class ContourForm extends ContourBase {
   define("contour-form", ContourForm);
 
 
-
-
   /**
  * Range: a native `<input type=range>` wrapper with optional dual-handle range
  * mode (`range`, `low`, `high`) and a sparkline canvas (`sparkline`). Form
@@ -1979,8 +1977,6 @@ class ContourSelect extends ContourBase {
   define("contour-select", ContourSelect);
 
 
-
-
 /**
  * Version: a `<select>` of version options from a JSON `options` attribute,
  * with `selected` support per option. Form associated; emits `contour:change`.
@@ -2283,7 +2279,6 @@ class ContourInputGroup extends ContourBase {
     }
   }
   define("contour-input-group", ContourInputGroup);
-
 
 
 

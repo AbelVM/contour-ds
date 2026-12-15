@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, brownoutLevelFrom, shouldShed, brownoutDetailFor, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
+import { ContourBase, MODS, bearing, contourId, define, formatValue, isRtl, labelText, mercatorResolution, navKey, onDispose, safeColor, setHTML, simple, unwrapBounds, warnBadJson, copyFeedback, compassNeedle, scaleBarTicks, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, loadRemote, remoteData, renderEmpty, renderStates, wireStates, readUrlState, writeUrlState } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -623,14 +623,12 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   export { SHADOW_MARKUP, renderShadowDSD };
 
 
-
-
 // R31-154: the layer-type vocabulary. A map layer is a shape first, a colour
 // second; these are the shapes a swatch can draw (`.c-swatch--<shape>`).
-const SHAPES = new Set(["point", "line", "polygon", "raster", "heatmap", "symbol"]);
+export const SHAPES = new Set(["point", "line", "polygon", "raster", "heatmap", "symbol"]);
 
 // Shared tooltip + roving + select wiring for the map components that render a
-function wireMapItems(host, itemSelector, tooltipClass) {
+export function wireMapItems(host, itemSelector, tooltipClass) {
   if (host._wiredMapItems) return;
   host._wiredMapItems = true;
   const items = () => Array.from(host.querySelectorAll(itemSelector));
@@ -680,6 +678,9 @@ function wireMapItems(host, itemSelector, tooltipClass) {
     }
   });
 }
+
+
+
 
 class ContourMinimap extends ContourBase {
     static get observed() { return ["label", "viewport", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
@@ -1473,6 +1474,11 @@ class ContourTimeSlider extends ContourBase {
     }
   }
   define("contour-temporal-deck", ContourTemporalDeck);
+
+
+
+
+
 /**
  * Hexbin: a grid of hexagonal value bins for density. Each cell is a square
  * clipped to a hexagon by `.c-hexbin__cell`; this is a compact density table,
@@ -2059,6 +2065,8 @@ class ContourBasemapSwitcher extends ContourBase {
     }
   }
   define("contour-basemap-switcher", ContourBasemapSwitcher);
+
+
 class ContourMapSlot extends ContourBase {
     static get observed() { return ["attribution", "scale", "chrome"]; }
     static get properties() { return { attribution: { attribute: "attribution" }, scale: { attribute: "scale" }, chrome: { attribute: "chrome" } }; }
@@ -2686,6 +2694,10 @@ class ContourMapArea extends ContourBase {
       }
     }
   define("contour-map-area", ContourMapArea);
+
+
+
+
 class ContourMapPanel extends ContourBase {
     static get observed() { return ["title", "data-snap"]; }
     static get properties() { return { title: { attribute: "title" } }; }
@@ -2882,6 +2894,9 @@ class ContourSplitMap extends ContourBase {
     }
   }
   define("contour-split-map", ContourSplitMap);
+
+
+
 // R31-131: a collapsible map overlay legend. Composes a legend list + a
 // toggle head; the engine owns the layers, the legend only shows their names.
 // U6: `ramp` (a colour/token, or a JSON array of colour stops) draws a value
@@ -3574,3 +3589,12 @@ class ContourMapLegend extends ContourBase {
     }
   }
   define("contour-isoline-field", ContourIsolineField);
+
+// Barrel: the map family split into per-concern fragments (map-controls,
+// map-layers, map-area, map-shell, map-legend over map-shared helpers).
+// Importing this registers every map element; import a fragment directly
+// to register only its concern.
+
+
+
+

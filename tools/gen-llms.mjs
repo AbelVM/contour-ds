@@ -4,7 +4,7 @@
  * Run: node tools/gen-llms.mjs
  *   node tools/gen-llms.mjs --check   fail if the committed copies are stale (CI)
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");

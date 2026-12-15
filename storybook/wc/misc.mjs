@@ -26,7 +26,7 @@ class ContourResizeObserver extends ContourBase {
   }
   define("contour-resize-observer", ContourResizeObserver);
 import { setHTML, ContourBase, define, onDispose, navKey , warnBadJson, labelText } from './core.mjs';
-import { loadRemote, remoteData, remoteRefresh, renderStates, renderEmpty, wireStates } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 class ContourReservedFull extends ContourBase {
     static get observed() { return ["title"]; }
     static get properties() { return { title: { attribute: "title" } }; }

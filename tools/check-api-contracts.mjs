@@ -16,7 +16,7 @@ import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const DOC = join(ROOT, "API-CONTRACTS.md");
-const CORE = join(ROOT, "src/js/wc/core.mjs");
+const CORE = join(ROOT, "src/js/wc/core-events.mjs");
 
 if (!existsSync(DOC)) {
   console.error("check-api-contracts: API-CONTRACTS.md is absent — the proposal it records cannot be checked.");

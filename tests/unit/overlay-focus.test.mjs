@@ -8,7 +8,7 @@
  */
 import { describe, it, expect, beforeEach } from "vitest";
 
-async function load() { await import("../../src/js/wc/ui-overlays.mjs"); }
+async function load() { await import("../../src/js/wc/ui-popovers.mjs"); }
 
 const ctx = (e) => new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 10, clientY: 10 });
 const esc = (e) => new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });

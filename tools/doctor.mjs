@@ -67,6 +67,7 @@ const gates = [
     ["gen-icons", "node", ["tools/gen-icons.mjs", "--check"]],
     ["gen-native-tokens", "node", ["tools/gen-native-tokens.mjs", "--check"]],
   ["check-size", "node", ["tools/check-size.mjs"]],
+  ["check-tree-shaking", "node", ["tools/check-tree-shaking.mjs"]],
   ["check-consumer-install", "node", ["tools/check-consumer-install.mjs"]],
   ["check-starters", "node", ["tools/check-starters.mjs"]],
   ["check-framework-markup", "node", ["tools/check-framework-markup.mjs"]],

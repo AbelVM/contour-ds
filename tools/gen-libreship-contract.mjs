@@ -21,8 +21,8 @@ import { inventory } from "./lib/inventory.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const OUT = join(ROOT, "integrations/libreship/contract.json");
-const CORE = join(ROOT, "src/js/wc/core.mjs");
-const MAP = join(ROOT, "src/js/wc/map.mjs");
+const CORE = join(ROOT, "src/js/wc/core-events.mjs");
+const MAP = join(ROOT, "src/js/wc/map-area.mjs");
 const WC_DIR = join(ROOT, "src/js/wc");
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 

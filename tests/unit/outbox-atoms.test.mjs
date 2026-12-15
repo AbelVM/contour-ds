@@ -10,7 +10,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 
 async function load() {
-  await import("../../src/js/wc/ui-data.mjs"); // contour-data-quality
+  await import("../../src/js/wc/ui-grids.mjs"); // contour-data-quality
   await import("../../src/js/wc/feedback.mjs"); // contour-offline
 }
 const mount = (tag, attrs = {}) => {

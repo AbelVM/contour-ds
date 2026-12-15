@@ -32,7 +32,7 @@ import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const DOC = join(ROOT, "LIBRESHIP.md");
-const CORE = join(ROOT, "src/js/wc/core.mjs");
+const CORE = join(ROOT, "src/js/wc/core-events.mjs");
 const CSS_DIR = join(ROOT, "src/css");
 const DS = join(CSS_DIR, "ds.css");
 

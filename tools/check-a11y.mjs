@@ -23,6 +23,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { inventory } from "./lib/inventory.mjs";
 import { buildA11y, a11yJson } from "./lib/a11y.mjs";
+import { buildComponentsDocument } from "./lib/components.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const ART = join(ROOT, "dist", "contour.a11y.json");
@@ -56,7 +57,7 @@ for (const b of blocks) {
 // -- 2. derivation (also re-validates every block/attr via buildA11y) ----------
 let fresh;
 try {
-  fresh = a11yJson(buildA11y(inventory()));
+  fresh = a11yJson(buildA11y(buildComponentsDocument(inventory())));
 } catch (e) {
   errors.push(`the a11y layer does not re-derive from the current contract — ${String(e.message).split("\n")[0]}`);
 }

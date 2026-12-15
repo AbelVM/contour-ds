@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, brownoutLevelFrom, shouldShed, brownoutDetailFor, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
+import { CONTOUR_EVENTS, ContourBase, MODS, applyLabel, contourId, cssLength, define, flagOn, formatValue, isRtl, labelText, navKey, onDispose, safeColor, setHTML, simple, warnBadJson, arcPath, barRects, contourPaths, donutSlices, isMissing, niceTicks, polylinePoints, smoothPath, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -641,7 +641,6 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
 
 
 
-
 /**
  * Readout: web component wrapper.
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
@@ -915,8 +914,6 @@ class ContourKpi extends ContourBase {
     }
   }
 define("contour-kpi", ContourKpi);
-
-
 
 
 
@@ -1708,268 +1705,6 @@ class ContourColumnPicker extends ContourBase {
   }
   define("contour-column-picker", ContourColumnPicker);
 
-
-
-
-
-const STREAM_BUFFER_MAX = 600;
-const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
-  if (!Array.isArray(arr) || arr.length <= max) return arr;
-  // R32-12: a numeric series is reduced with extrema-preserving buckets, so a
-  // short spike survives the 600-point cap instead of being stepped over by a
-  // fixed stride. Non-numeric payloads (histogram bins) keep the stride.
-  if (arr.every((v) => typeof v === "number" && Number.isFinite(v))) return decimateMinMax(arr, max);
-  const step = Math.ceil(arr.length / max);
-  const out = [];
-  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
-  const last = arr[arr.length - 1];
-  if (out[out.length - 1] !== last) out.push(last);
-  return out;
-};
-
-// R37-031: canvas renderer for large chart series. SVG DOM marks cap out
-// around 10–50k nodes, so line/scatter/area marks switch to a single
-// <canvas> overlay when the total rendered points across those series
-// exceeds this threshold under renderer="auto" (the default). Bar, band
-// and donut series stay SVG: they are few-mark encodings. Axes, grid,
-// legend, tooltip and the data table are untouched.
-export const CANVAS_RENDERER_THRESHOLD = 5000;
-
-/** True for series whose marks the canvas overlay can draw. */
-export function isCanvasMarkSeries(s) {
-  if (!s || typeof s !== "object" || !Array.isArray(s.values)) return false;
-  if (s.type === "donut" || s.type === "bar" || s.type === "histogram" || s.type === "band" || s.type === "stacked") return false;
-  if (s.type === "scatter" || s.type === "line" || s.type === "area" || s.style === "area") return true;
-  return !s.type; // untyped structured series take the line branch
-}
-
-/** Total rendered points across the canvas-eligible series in `parsed`. */
-export function canvasMarkPointTotal(parsed) {
-  if (!Array.isArray(parsed)) return 0;
-  return parsed.reduce((sum, s) => sum + (isCanvasMarkSeries(s) ? s.values.length : 0), 0);
-}
-
-/**
- * Resolve the `renderer` attribute to the paint route actually used.
- * "canvas"/"svg" are honoured verbatim; "auto" (and any malformed or
- * empty value) falls back to the threshold rule.
- */
-export function resolveChartRenderer(rawRenderer, totalPoints) {
-  const v = rawRenderer == null ? "" : String(rawRenderer).trim().toLowerCase();
-  if (v === "canvas") return "canvas";
-  if (v === "svg") return "svg";
-  return (Number(totalPoints) || 0) > CANVAS_RENDERER_THRESHOLD ? "canvas" : "svg";
-}
-
-// Precompute one canvas-eligible series in the SVG viewBox space
-// (300×120) so a resize or cursor move can repaint without re-deriving
-// domains. `seq` keeps the per-datum slot (null = gap) for line/area;
-// `cursorPoints` is the valid-point ordinal list the keyboard cursor
-// walks — the data-index model, with no DOM marks to query.
-function buildCanvasSeriesModel(s, seriesIndex, colorCss) {
-  if (s.type === "scatter") {
-    const pts = [];
-    (Array.isArray(s.values) ? s.values : []).forEach((v, dataIndex) => {
-      if (isMissing(v)) return;
-      const p = Array.isArray(v) ? { x: Number(v[0]) || 0, y: Number(v[1]) || 0 } : { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
-      pts.push({ ...p, dataIndex });
-    });
-    // Loop, not Math.min.apply: the canvas route exists for series too
-    // large for argument-spread domain maths.
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const p of pts) {
-      if (p.x < minX) minX = p.x;
-      if (p.x > maxX) maxX = p.x;
-      if (p.y < minY) minY = p.y;
-      if (p.y > maxY) maxY = p.y;
-    }
-    if (!pts.length) { minX = 0; maxX = 1; minY = 0; maxY = 1; }
-    const xRange = (maxX - minX) || 1;
-    const yRange = (maxY - minY) || 1;
-    const cursorPoints = pts.map((p) => ({
-      x: ((p.x - minX) / xRange) * 300,
-      y: 120 - ((p.y - minY) / yRange) * 120,
-      dataIndex: p.dataIndex,
-      title: p.x + ", " + p.y,
-    }));
-    return { kind: "scatter", seriesIndex, colorCss, seq: cursorPoints, cursorPoints };
-  }
-  const isArea = s.type === "area" || s.style === "area";
-  const vals = Array.isArray(s.values) ? s.values : [];
-  const finiteVals = vals.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
-  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
-  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
-  const rng = (mx - mn) || 1;
-  const vlen = vals.length || 1;
-  const seq = vals.map((v, pi) => {
-    if (isMissing(v)) return null;
-    const num = Number(v);
-    if (!Number.isFinite(num)) return null;
-    return { x: (pi / Math.max(1, vlen - 1)) * 300, y: 120 - ((num - mn) / rng) * 120, dataIndex: pi, title: String(v) };
-  });
-  return { kind: isArea ? "area" : "line", seriesIndex, colorCss, seq, cursorPoints: seq.filter(Boolean) };
-}
-
-// R37-074: worker-based chart data aggregation
-// Threshold: total points across series > 20000 triggers worker aggregation
-const WORKER_AGGREGATION_THRESHOLD = 20000;
-// Target bucket count for worker aggregation (peak-preserving min/max per bucket)
-const WORKER_BUCKET_COUNT = 1000;
-
-/**
- * Peak-preserving binning for a numeric series.
- * Partitions the series into `bucketCount` buckets and preserves the min and max
- * value from each bucket (by index order), plus the endpoints.
- * Returns the decimated values array.
- *
- * @param {number[]} values - Finite numbers in plot order
- * @param {number} bucketCount - Target number of buckets (>= 2)
- * @returns {number[]} Decimated values preserving peaks/troughs
- */
-export function binPeakPreserving(values, bucketCount) {
-  if (!Array.isArray(values)) return [];
-  const n = values.length;
-  if (n <= bucketCount) return values.slice();
-  if (bucketCount < 2) {
-    const step = Math.ceil(n / Math.max(1, bucketCount));
-    const out = [];
-    for (let i = 0; i < n; i += step) out.push(values[i]);
-    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
-    return out;
-  }
-  // Reserve two endpoints; remaining budget split across buckets (2 points each: min + max)
-  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
-  const picked = new Set([0, n - 1]);
-  for (let b = 0; b < buckets; b++) {
-    const start = Math.floor((b * (n - 2)) / buckets) + 1;
-    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
-    if (end <= start) continue;
-    let lo = start, hi = start;
-    for (let i = start + 1; i < end; i++) {
-      if (values[i] < values[lo]) lo = i;
-      if (values[i] > values[hi]) hi = i;
-    }
-    picked.add(lo);
-    picked.add(hi);
-  }
-  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
-}
-
-/**
- * Compute a fingerprint for a dataset to detect material changes.
- * Hashes series attribute hashes and lengths.
- *
- * @param {Array} parsedSeries - Parsed series array
- * @returns {string} Fingerprint string
- */
-function datasetFingerprint(parsedSeries) {
-  if (!Array.isArray(parsedSeries)) return "";
-  return parsedSeries.map(s => {
-    const vals = Array.isArray(s.values) ? s.values : [];
-    const len = vals.length;
-    // Simple hash of first, middle, last values + length
-    let h = len;
-    if (len > 0) {
-      h += vals[0] * 31;
-      h += vals[Math.floor(len / 2)] * 31 * 31;
-      h += vals[len - 1] * 31 * 31 * 31;
-    }
-    return String(h);
-  }).join("|");
-}
-
-// Inline worker source as template string (created lazily via Blob URL)
-const WORKER_SOURCE = `
-self.onmessage = function(e) {
-  const { series, bucketCount } = e.data;
-  if (!Array.isArray(series)) return;
-  const result = series.map(s => {
-    const vals = Array.isArray(s.values) ? s.values : [];
-    const finite = vals.filter(v => typeof v === 'number' && isFinite(v));
-    if (finite.length <= bucketCount) return { values: finite, decimated: false };
-    const decimated = binPeakPreserving(finite, bucketCount);
-    return { values: decimated, decimated: true, originalLength: finite.length };
-  });
-  self.postMessage({ series: result });
-};
-
-function binPeakPreserving(values, bucketCount) {
-  const n = values.length;
-  if (n <= bucketCount) return values.slice();
-  if (bucketCount < 2) {
-    const step = Math.ceil(n / Math.max(1, bucketCount));
-    const out = [];
-    for (let i = 0; i < n; i += step) out.push(values[i]);
-    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
-    return out;
-  }
-  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
-  const picked = new Set([0, n - 1]);
-  for (let b = 0; b < buckets; b++) {
-    const start = Math.floor((b * (n - 2)) / buckets) + 1;
-    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1;
-    if (end <= start) continue;
-    let lo = start, hi = start;
-    for (let i = start + 1; i < end; i++) {
-      if (values[i] < values[lo]) lo = i;
-      if (values[i] > values[hi]) hi = i;
-    }
-    picked.add(lo);
-    picked.add(hi);
-  }
-  return [...picked].sort((a, b) => a - b).map(i => values[i]);
-}
-`;
-
-/* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
-const patchChildren = (parent, src) => {
-  const newNodes = Array.from(src.childNodes);
-  const oldNodes = Array.from(parent.childNodes);
-  const n = Math.max(newNodes.length, oldNodes.length);
-  for (let i = 0; i < n; i++) {
-    const oldN = oldNodes[i];
-    const newN = newNodes[i];
-    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
-    if (!newN) { parent.removeChild(oldN); continue; }
-    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
-      for (const a of Array.from(oldN.attributes)) {
-        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
-      }
-      for (const a of Array.from(newN.attributes)) {
-        const v = newN.getAttribute(a.name);
-        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
-      }
-      patchChildren(oldN, newN);
-    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
-      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
-    } else {
-      parent.replaceChild(newN, oldN);
-    }
-  }
-};
-/**
- * Coerce a histogram bin into the published shape.
- *
- * A bin may arrive from the author (`series[].bins`) or be pushed by a binder
- * (`chart.bins = …`). Both go through here so `bins` reads back the same way
- * whichever door it came through, and a malformed entry is dropped rather than
- * rendered as NaN geometry.
- */
-const normalizeChartBin = (bin) => {
-  if (!bin || typeof bin !== "object") return null;
-  const x0 = Number(bin.x0);
-  const x1 = Number(bin.x1);
-  const count = Number(bin.count);
-  if (!Number.isFinite(x0) || !Number.isFinite(x1) || !Number.isFinite(count)) return null;
-  const out = { x0, x1, count };
-  const normalized = Number(bin.normalized);
-  if (Number.isFinite(normalized)) out.normalized = normalized;
-  // U-1: a bin may carry its own colour (a value-range ramp). safeColor guards
-  // injection; an invalid colour is dropped rather than rendered as a raw string.
-  const color = safeColor(bin.color);
-  if (color) out.color = color;
-  return out;
-};
 
 /**
  * Chart: web component wrapper.
@@ -4031,6 +3766,11 @@ svg.setAttribute("role", "group");
     }
   }
   define("contour-chart", ContourChart);
+
+
+
+
+
 /**
  * Comparison: web component wrapper.
  * Attributes: `divider`, `value`, `before`, `after`.
@@ -4494,6 +4234,266 @@ class ContourSmallMultiples extends ContourBase {
   define("contour-small-multiples", ContourSmallMultiples);
 
 
+export const STREAM_BUFFER_MAX = 600;
+export const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
+  if (!Array.isArray(arr) || arr.length <= max) return arr;
+  // R32-12: a numeric series is reduced with extrema-preserving buckets, so a
+  // short spike survives the 600-point cap instead of being stepped over by a
+  // fixed stride. Non-numeric payloads (histogram bins) keep the stride.
+  if (arr.every((v) => typeof v === "number" && Number.isFinite(v))) return decimateMinMax(arr, max);
+  const step = Math.ceil(arr.length / max);
+  const out = [];
+  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
+  const last = arr[arr.length - 1];
+  if (out[out.length - 1] !== last) out.push(last);
+  return out;
+};
+
+
+// R37-031: canvas renderer for large chart series. SVG DOM marks cap out
+// around 10–50k nodes, so line/scatter/area marks switch to a single
+// <canvas> overlay when the total rendered points across those series
+// exceeds this threshold under renderer="auto" (the default). Bar, band
+// and donut series stay SVG: they are few-mark encodings. Axes, grid,
+// legend, tooltip and the data table are untouched.
+export const CANVAS_RENDERER_THRESHOLD = 5000;
+
+/** True for series whose marks the canvas overlay can draw. */
+export function isCanvasMarkSeries(s) {
+  if (!s || typeof s !== "object" || !Array.isArray(s.values)) return false;
+  if (s.type === "donut" || s.type === "bar" || s.type === "histogram" || s.type === "band" || s.type === "stacked") return false;
+  if (s.type === "scatter" || s.type === "line" || s.type === "area" || s.style === "area") return true;
+  return !s.type; // untyped structured series take the line branch
+}
+
+/** Total rendered points across the canvas-eligible series in `parsed`. */
+export function canvasMarkPointTotal(parsed) {
+  if (!Array.isArray(parsed)) return 0;
+  return parsed.reduce((sum, s) => sum + (isCanvasMarkSeries(s) ? s.values.length : 0), 0);
+}
+
+/**
+ * Resolve the `renderer` attribute to the paint route actually used.
+ * "canvas"/"svg" are honoured verbatim; "auto" (and any malformed or
+ * empty value) falls back to the threshold rule.
+ */
+export function resolveChartRenderer(rawRenderer, totalPoints) {
+  const v = rawRenderer == null ? "" : String(rawRenderer).trim().toLowerCase();
+  if (v === "canvas") return "canvas";
+  if (v === "svg") return "svg";
+  return (Number(totalPoints) || 0) > CANVAS_RENDERER_THRESHOLD ? "canvas" : "svg";
+}
+
+// Precompute one canvas-eligible series in the SVG viewBox space
+// (300×120) so a resize or cursor move can repaint without re-deriving
+// domains. `seq` keeps the per-datum slot (null = gap) for line/area;
+// `cursorPoints` is the valid-point ordinal list the keyboard cursor
+// walks — the data-index model, with no DOM marks to query.
+export function buildCanvasSeriesModel(s, seriesIndex, colorCss) {
+  if (s.type === "scatter") {
+    const pts = [];
+    (Array.isArray(s.values) ? s.values : []).forEach((v, dataIndex) => {
+      if (isMissing(v)) return;
+      const p = Array.isArray(v) ? { x: Number(v[0]) || 0, y: Number(v[1]) || 0 } : { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+      pts.push({ ...p, dataIndex });
+    });
+    // Loop, not Math.min.apply: the canvas route exists for series too
+    // large for argument-spread domain maths.
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of pts) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    if (!pts.length) { minX = 0; maxX = 1; minY = 0; maxY = 1; }
+    const xRange = (maxX - minX) || 1;
+    const yRange = (maxY - minY) || 1;
+    const cursorPoints = pts.map((p) => ({
+      x: ((p.x - minX) / xRange) * 300,
+      y: 120 - ((p.y - minY) / yRange) * 120,
+      dataIndex: p.dataIndex,
+      title: p.x + ", " + p.y,
+    }));
+    return { kind: "scatter", seriesIndex, colorCss, seq: cursorPoints, cursorPoints };
+  }
+  const isArea = s.type === "area" || s.style === "area";
+  const vals = Array.isArray(s.values) ? s.values : [];
+  const finiteVals = vals.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
+  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
+  const rng = (mx - mn) || 1;
+  const vlen = vals.length || 1;
+  const seq = vals.map((v, pi) => {
+    if (isMissing(v)) return null;
+    const num = Number(v);
+    if (!Number.isFinite(num)) return null;
+    return { x: (pi / Math.max(1, vlen - 1)) * 300, y: 120 - ((num - mn) / rng) * 120, dataIndex: pi, title: String(v) };
+  });
+  return { kind: isArea ? "area" : "line", seriesIndex, colorCss, seq, cursorPoints: seq.filter(Boolean) };
+}
+
+// R37-074: worker-based chart data aggregation
+// Threshold: total points across series > 20000 triggers worker aggregation
+export const WORKER_AGGREGATION_THRESHOLD = 20000;
+// Target bucket count for worker aggregation (peak-preserving min/max per bucket)
+export const WORKER_BUCKET_COUNT = 1000;
+
+/**
+ * Peak-preserving binning for a numeric series.
+ * Partitions the series into `bucketCount` buckets and preserves the min and max
+ * value from each bucket (by index order), plus the endpoints.
+ * Returns the decimated values array.
+ *
+ * @param {number[]} values - Finite numbers in plot order
+ * @param {number} bucketCount - Target number of buckets (>= 2)
+ * @returns {number[]} Decimated values preserving peaks/troughs
+ */
+export function binPeakPreserving(values, bucketCount) {
+  if (!Array.isArray(values)) return [];
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  // Reserve two endpoints; remaining budget split across buckets (2 points each: min + max)
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
+}
+
+/**
+ * Compute a fingerprint for a dataset to detect material changes.
+ * Hashes series attribute hashes and lengths.
+ *
+ * @param {Array} parsedSeries - Parsed series array
+ * @returns {string} Fingerprint string
+ */
+export function datasetFingerprint(parsedSeries) {
+  if (!Array.isArray(parsedSeries)) return "";
+  return parsedSeries.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const len = vals.length;
+    // Simple hash of first, middle, last values + length
+    let h = len;
+    if (len > 0) {
+      h += vals[0] * 31;
+      h += vals[Math.floor(len / 2)] * 31 * 31;
+      h += vals[len - 1] * 31 * 31 * 31;
+    }
+    return String(h);
+  }).join("|");
+}
+
+// Inline worker source as template string (created lazily via Blob URL)
+export const WORKER_SOURCE = `
+self.onmessage = function(e) {
+  const { series, bucketCount } = e.data;
+  if (!Array.isArray(series)) return;
+  const result = series.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const finite = vals.filter(v => typeof v === 'number' && isFinite(v));
+    if (finite.length <= bucketCount) return { values: finite, decimated: false };
+    const decimated = binPeakPreserving(finite, bucketCount);
+    return { values: decimated, decimated: true, originalLength: finite.length };
+  });
+  self.postMessage({ series: result });
+};
+
+function binPeakPreserving(values, bucketCount) {
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1;
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map(i => values[i]);
+}
+`;
+
+
+/* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
+export const patchChildren = (parent, src) => {
+  const newNodes = Array.from(src.childNodes);
+  const oldNodes = Array.from(parent.childNodes);
+  const n = Math.max(newNodes.length, oldNodes.length);
+  for (let i = 0; i < n; i++) {
+    const oldN = oldNodes[i];
+    const newN = newNodes[i];
+    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
+    if (!newN) { parent.removeChild(oldN); continue; }
+    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
+      for (const a of Array.from(oldN.attributes)) {
+        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
+      }
+      for (const a of Array.from(newN.attributes)) {
+        const v = newN.getAttribute(a.name);
+        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
+      }
+      patchChildren(oldN, newN);
+    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
+      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
+    } else {
+      parent.replaceChild(newN, oldN);
+    }
+  }
+};
+/**
+ * Coerce a histogram bin into the published shape.
+ *
+ * A bin may arrive from the author (`series[].bins`) or be pushed by a binder
+ * (`chart.bins = …`). Both go through here so `bins` reads back the same way
+ * whichever door it came through, and a malformed entry is dropped rather than
+ * rendered as NaN geometry.
+ */
+export const normalizeChartBin = (bin) => {
+  if (!bin || typeof bin !== "object") return null;
+  const x0 = Number(bin.x0);
+  const x1 = Number(bin.x1);
+  const count = Number(bin.count);
+  if (!Number.isFinite(x0) || !Number.isFinite(x1) || !Number.isFinite(count)) return null;
+  const out = { x0, x1, count };
+  const normalized = Number(bin.normalized);
+  if (Number.isFinite(normalized)) out.normalized = normalized;
+  // U-1: a bin may carry its own colour (a value-range ramp). safeColor guards
+  // injection; an invalid colour is dropped rather than rendered as a raw string.
+  const color = safeColor(bin.color);
+  if (color) out.color = color;
+  return out;
+};
 
 
 
@@ -5413,7 +5413,6 @@ class ContourCategory extends ContourBase {
     }
   }
 define("contour-category", ContourCategory);
-
 
 
 
@@ -6623,8 +6622,6 @@ class ContourSelectionGroup extends ContourBase {
 
 
 
-
-
 /**
  * Legend: web component wrapper.
  * Attributes: `title`, `ramp`, `scale`, `items`, `method`, `norm`, `selectable`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `glyphs`, `thresholds`, `breaks`, `no-data-color`, `size`, `table`, `classification`, `audit`, `continuous`, `ends`, `caption`.
@@ -7122,7 +7119,6 @@ class ContourLegend extends ContourBase {
     }
   }
 define("contour-legend", ContourLegend);
-
 
 
 
@@ -7856,9 +7852,6 @@ class ContourContourPlot extends ContourBase {
 define("contour-contour-plot", ContourContourPlot);
 
 
-
-
-
 /**
  * Error Boundary: web component wrapper.
  * Attributes: `fallback`, `error`.
@@ -8404,7 +8397,6 @@ class ContourQueryBuilder extends ContourBase {
   }
 }
 define("contour-query-builder", ContourQueryBuilder);
-
 
 
 

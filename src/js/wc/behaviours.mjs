@@ -31,7 +31,7 @@
    ========================================================================= */
 
 // `contourId` is the shared counter: a generated node that needs an id (a
-import { contourId, supportsUntilFound, onDispose, navKey, isRtl, labelText, readUrlState, writeUrlState, copyFeedback } from './core.mjs';
+import { contourId, supportsUntilFound, navKey, isRtl, labelText, readUrlState, writeUrlState, copyFeedback } from './core.mjs';
 
 // A host is wired once per behaviour. Re-entering is normal — the base class
 const WIRED_HOSTS = new WeakMap();

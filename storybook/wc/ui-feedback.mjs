@@ -1,6 +1,4 @@
-import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay, statusIcon } from './core.mjs';
-import { wireRemovable, modalContain } from './behaviours.mjs';
-import { parseArrayAttr, renderEmpty } from './states.mjs';
+import { setHTML, ContourBase, define, contourId, onDispose, safeHref, labelText, flagOn, wcEmitOverlay, statusIcon } from './core.mjs';
 
 /**
  * Tooltip: a popover-triggered tooltip with anchor association, delay, and

@@ -28,7 +28,11 @@
 @import url("./components-data-widgets.css") layer(components);
 @import url("./components-docs.css") layer(components);
 @import url("./components-landing.css") layer(components);
-@import url("./patterns.css") layer(components);
+@import url("./patterns-core.css") layer(components);
+@import url("./patterns-workspace.css") layer(components);
+@import url("./patterns-landing.css") layer(components);
+@import url("./patterns-docs.css") layer(components);
+@import url("./patterns-dashboard.css") layer(components);
 @import url("./utilities.css") layer(utilities);
 
 /* Imported LAST, and with no layer() clause, because it declares its own: the */

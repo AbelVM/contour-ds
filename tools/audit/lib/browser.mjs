@@ -25,7 +25,7 @@
  */
 
 import { createRequire } from "node:module";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 const require_ = createRequire(import.meta.url);

@@ -24,7 +24,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { inventory } from "./inventory.mjs";
-import { CONTRACT_VERSION, buildComponentsDocument } from "./components.mjs";
+import { buildComponentsDocument } from "./components.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const BASELINE = join(ROOT, "tools/lib/contour.components.baseline.json");

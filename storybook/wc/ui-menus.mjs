@@ -1,5 +1,4 @@
-import { ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
-import { wireRemovable, modalContain } from './behaviours.mjs';
+import { ContourBase, define, contourId, onDispose, navKey, warnBadJson, labelText } from './core.mjs';
 import { parseArrayAttr, renderEmpty } from './states.mjs';
 
 // Top-layer menu escapes ancestor overflow clips and stacking contexts; popover="manual" keeps dismiss in-component.

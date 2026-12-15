@@ -20,7 +20,7 @@
  *   node tools/gen-native-tokens.mjs            # write integrations/native/build/
  *   node tools/gen-native-tokens.mjs --check     # CI: fail on drift
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");

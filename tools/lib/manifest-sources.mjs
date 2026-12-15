@@ -6,7 +6,7 @@
  * same sha256-compare pattern. This module owns them in one place so a new
  * build input is added once, not in three files.
  */
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

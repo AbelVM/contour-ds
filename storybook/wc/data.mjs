@@ -8,6 +8,7 @@
 import "./data-readout.mjs";
 import "./data-table.mjs";
 import "./data-chart.mjs";
+import "./data-chart-extra.mjs";
 import "./data-gauge.mjs";
 import "./data-series.mjs";
 import "./data-legend.mjs";

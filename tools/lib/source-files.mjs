@@ -5,7 +5,7 @@
  * directories independently. This module owns those enumerations in one
  * place so a new source file is discovered by every consumer consistently.
  */
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 

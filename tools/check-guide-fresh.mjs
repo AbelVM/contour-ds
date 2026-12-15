@@ -20,7 +20,7 @@
 import { readFileSync, existsSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { parse, findAll } from "./lib/html.mjs";
+import { parse } from "./lib/html.mjs";
 
 const GUIDE = "index.html";
 const SRC = "guide";

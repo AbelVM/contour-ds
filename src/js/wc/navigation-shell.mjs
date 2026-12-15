@@ -1,6 +1,4 @@
-import { setHTML, ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
-import { wireMenu, wirePagination, wireTabs, wireTree, wireRemovable } from './behaviours.mjs';
+import { setHTML, ContourBase, define, contourId, headingTag, navKey, safeHref, warnBadJson, labelText } from './core.mjs';
 
 class ContourHeader extends ContourBase {
     static get observed() { return ["brand", "brand-href", "links"]; }

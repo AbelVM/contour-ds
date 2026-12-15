@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, beforeEach } from "vitest";
 
-async function loadList() { await import("../../src/js/wc/ui-data.mjs"); }
+async function loadList() { await import("../../src/js/wc/ui-lists.mjs"); }
 async function loadOverlays() { await import("../../src/js/wc/ui-overlays.mjs"); }
 async function loadShell() { await import("../../src/js/wc/navigation-shell.mjs"); }
 

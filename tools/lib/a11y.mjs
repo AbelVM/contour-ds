@@ -20,7 +20,9 @@
  * accessible" are different questions an agent asks at different moments.
  */
 
-import { buildComponentsDocument } from "./components.mjs";
+// No import of components.mjs: buildComponentsDocument reads a11yKeyboard()
+// from here, so importing it back would cycle. buildA11y takes the contract
+// as a parameter; callers pass buildComponentsDocument(inventory()).
 
 /** Global HTML attributes a block may require without declaring them itself. */
 const GLOBAL_ATTRS = new Set([
@@ -238,8 +240,7 @@ const A11Y = {
  *   attribute that is neither a real attribute of the block, a global attribute,
  *   nor an aria-* name.
  */
-export function buildA11y(inv) {
-  const contract = buildComponentsDocument(inv);
+export function buildA11y(contract) {
   const byName = new Map(contract.blocks.map((b) => [b.name, b]));
   const problems = [];
 

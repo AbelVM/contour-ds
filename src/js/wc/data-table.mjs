@@ -1,7 +1,5 @@
-import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText, flagOn } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel, virtualRange } from './states.mjs';
-import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
-import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
+import { setHTML, ContourBase, define, onDispose, cssLength, warnBadJson, labelText, flagOn } from './core.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, virtualRange } from './states.mjs';
 
 /**
  * Table: web component wrapper.

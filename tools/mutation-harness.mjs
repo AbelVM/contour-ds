@@ -17,7 +17,7 @@
  * Exit non-zero if inventory finds a gate with neither self-test nor ledgered reason.
  */
 
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, basename } from "node:path";
 import { execFile } from "node:child_process";
 

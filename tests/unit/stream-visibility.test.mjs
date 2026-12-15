@@ -7,7 +7,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 
 async function load() {
-  await import("../../src/js/wc/data-chart.mjs"); // contour-streaming-chart
+  await import("../../src/js/wc/data-chart-extra.mjs"); // contour-streaming-chart
 }
 const mount = (tag, attrs = {}) => {
   const el = document.createElement(tag);

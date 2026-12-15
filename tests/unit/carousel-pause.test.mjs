@@ -9,7 +9,7 @@
  *   - teardown removes the document visibilitychange listener (no leak).
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import "../../src/js/wc/ui-data.mjs"; // defines <contour-carousel>
+import "../../src/js/wc/ui-lists.mjs"; // defines <contour-carousel>
 
 const ITEMS = JSON.stringify([{ label: "One" }, { label: "Two" }, { label: "Three" }]);
 

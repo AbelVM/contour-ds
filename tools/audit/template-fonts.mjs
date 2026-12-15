@@ -9,7 +9,7 @@
 //
 // Run: node tools/audit/template-fonts.mjs   (exit 1 on failure)
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");

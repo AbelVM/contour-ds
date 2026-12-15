@@ -1,7 +1,4 @@
-import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
-import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
-import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
+import { setHTML, ContourBase, define, warnBadJson, labelText } from './core.mjs';
 
 /**
  * Error Boundary: web component wrapper.

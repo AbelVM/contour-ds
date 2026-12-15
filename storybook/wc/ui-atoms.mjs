@@ -1,7 +1,7 @@
-import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, safeColor, safeHref, warnBadJson, labelText, flagOn, formatValue } from './core.mjs';
 import { wakeLock, setBadge } from './device.mjs';
-import { wireRemovable, modalContain } from './behaviours.mjs';
-import { parseArrayAttr, renderEmpty } from './states.mjs';
+import { wireRemovable } from './behaviours.mjs';
+import { renderEmpty } from './states.mjs';
 
 /**
  * Avatar: a circular avatar with initials (from `name`) or an image (`src`),

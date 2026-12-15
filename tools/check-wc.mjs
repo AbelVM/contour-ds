@@ -83,9 +83,9 @@ if (existsSync(distBundle)) {
 // that has already gone stale, and a dispatch without an entry is a page
 // that cannot learn from the component. The manifest is the count, and
 // this gate asserts it owns every number in the event vocabulary.
-const eventsBlock = /CONTOUR_EVENTS\s*=\s*Object\.freeze\(\{([\s\S]*?)\n\s*\}\);/.exec(src);
+const eventsBlock = /CONTOUR_EVENTS\s*=\s*\{([\s\S]*?)\n\s*\};/.exec(src);
 if (!eventsBlock) {
-  fail("no `CONTOUR_EVENTS = Object.freeze({...})` in the fragments — the event vocabulary has no manifest to gate");
+  fail("no `CONTOUR_EVENTS = {...}` in the fragments — the event vocabulary has no manifest to gate");
 } else {
   const manifestKeys = new Set([...eventsBlock[1].matchAll(/"contour:([a-z-]+)"/g)].map((m) => "contour:" + m[1]));
   // The vocabulary is read the way the source writes it: every quoted

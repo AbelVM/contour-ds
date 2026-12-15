@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { inventory } from "./lib/inventory.mjs";
 import { buildA11y, a11yJson } from "./lib/a11y.mjs";
+import { buildComponentsDocument } from "./lib/components.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const OUT = join(ROOT, "dist", "contour.a11y.json");
@@ -17,7 +18,7 @@ const CHECK = process.argv.includes("--check");
 
 let bytes;
 try {
-  bytes = a11yJson(buildA11y(inventory()));
+  bytes = a11yJson(buildA11y(buildComponentsDocument(inventory())));
 } catch (e) {
   console.error(String(e.message));
   process.exit(1);

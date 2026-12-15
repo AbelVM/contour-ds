@@ -10,7 +10,7 @@
  *
  * Usage: node tools/capture-tranche.mjs <storyId> [<storyId>…]
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "./audit/lib/browser.mjs";
 import { serveStatic } from "./lib/static-server.mjs";

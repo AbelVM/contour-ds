@@ -6,7 +6,7 @@
  * - Fallback when Worker undefined (renders via sync path)
  * - Threshold behaviour (small data never touches worker)
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { binPeakPreserving } from "../../src/js/wc/data-chart.mjs";
 
 describe("chart worker aggregation (R37-074)", () => {

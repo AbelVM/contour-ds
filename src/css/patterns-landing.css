@@ -1,0 +1,187 @@
+/* CONTOUR — Patterns: landing shell (hero, features, template steps/field). */
+
+@layer components {
+/* 1. LANDING PAGE — marketing page that has to earn a click. */
+  .c-landing-hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--space-3xl) var(--space-2xl);
+  }
+
+  .c-landing-hero__title {
+    font-family: var(--font-display);
+    font-size: var(--type-display-1);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+    color: var(--color-text-strong);
+    text-wrap: balance;
+    margin-block: var(--space-xs) var(--space-sm);
+  }
+
+  .c-landing-hero__text {
+    font-size: var(--type-lead);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+    max-inline-size: 54ch;
+  }
+
+  .c-landing-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-lg);
+  }
+  .c-landing-hero__actions > * {
+    min-inline-size: 0;
+  }
+
+  /* The preview pane: a product shot that reads as a live surface. */
+  .c-landing-hero__preview {
+    position: relative;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    background: var(--color-surface-1);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .c-landing-hero__preview-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-sm);
+    border-block-end: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-2);
+  }
+  .c-landing-hero__preview-bar > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .c-landing-hero__preview-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+  }
+
+  .c-landing-hero__preview-body {
+    padding: var(--space-md);
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  /* R34-87: the compact first viewport. The roomy hero stacks into a tall
+     editorial column that clips the title and pushes the action and preview
+     below the fold, so on a phone the hero tightens: a smaller display size, a
+     shorter top pad, and a full-width primary action that is reachable without
+     scrolling. The preview stays readable rather than filling the viewport. */
+  @media (width < 30rem) {
+    .c-landing-hero {
+      padding-block: var(--space-2xl) var(--space-lg);
+      gap: var(--space-lg);
+    }
+    .c-landing-hero__title {
+      font-size: var(--type-display-2);
+    }
+    .c-landing-hero__actions {
+      margin-block-start: var(--space-md);
+    }
+    .c-landing-hero__actions > * {
+      /* R37-002: stack full-width below 30rem. `1 1 14rem` shrank both
+         buttons onto one row and wrapped their labels to two lines. */
+      flex: 1 1 100%;
+    }
+    .c-landing-hero__preview {
+      border-radius: var(--radius-xl);
+    }
+    .c-landing-hero__preview-body {
+      padding: var(--space-sm);
+      gap: var(--space-xs);
+    }
+  }
+
+  /* Feature grid — deliberately not a uniform card grid. */
+  .c-landing-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-xl) var(--space-lg);
+  }
+
+  .c-landing-features__empty,
+  .c-landing-features__loading,
+  .c-landing-features__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
+  .c-landing-features__item {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+  }
+
+  .c-landing-features__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    margin-block-end: var(--space-2xs);
+  }
+
+  .c-landing-features__icon svg {
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
+  }
+
+  .c-landing-features__title {
+    font-family: var(--font-display);
+    font-size: var(--type-h3);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  .c-landing-features__text {
+    color: var(--color-text-muted);
+    font-size: var(--type-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+
+  /* Landing template */
+  .c-landing-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .c-landing-field {
+    position: relative;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-block-size: 20rem;
+    background: var(--color-surface-2);
+  }
+  .c-landing-field > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-landing-field__readout {
+    position: absolute;
+    inset-block-end: var(--space-sm);
+    inset-inline-start: var(--space-sm);
+    background: var(--color-surface-1);
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-md);
+  }
+
+}

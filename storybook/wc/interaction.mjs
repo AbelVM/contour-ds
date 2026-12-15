@@ -1,4 +1,4 @@
-import { setHTML, ContourBase, define, onDispose , flagOn, warnBadJson, safeHref, labelText } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, flagOn, safeHref, labelText } from './core.mjs';
 import { wireSegmented, modalContain } from './behaviours.mjs';
 class ContourPressableFull extends ContourBase {
     static get observed() { return ["disabled", "label"]; }

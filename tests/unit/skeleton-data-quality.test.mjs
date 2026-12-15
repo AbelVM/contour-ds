@@ -14,7 +14,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 
 async function load() {
   await import("../../src/js/wc/ui-atoms.mjs"); // contour-skeleton
-  await import("../../src/js/wc/ui-data.mjs"); // contour-data-quality
+  await import("../../src/js/wc/ui-grids.mjs"); // contour-data-quality
 }
 
 const mount = (tag, attrs = {}) => {

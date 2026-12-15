@@ -192,9 +192,9 @@ function assertNoUnlayeredRules(css) {
 // then exited 1 — and `npm pack`'s prepack, which is how the consumer tarball
 // is produced, took the built package down with it.
 const wcFragNames = [
-  "core.mjs", "svg.mjs", "glyph.mjs", "behaviours.mjs", "states.mjs", "content.mjs", "dashboard.mjs", "data.mjs", "data-readout.mjs", "data-table.mjs", "data-chart.mjs", "data-gauge.mjs", "data-series.mjs", "data-legend.mjs", "data-geo.mjs", "data-export.mjs", "data-glyphs.mjs", "docs.mjs",
-  "feedback.mjs", "forms.mjs", "forms-field.mjs", "forms-controls.mjs", "forms-input.mjs", "forms-groups.mjs", "interaction.mjs", "layout.mjs", "map.mjs",
-  "misc.mjs", "navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs", "ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-inputs.mjs", "ui-data.mjs", "registration.mjs", "shadow.mjs", "device.mjs",
+  "core-events.mjs", "core-messages.mjs", "core-format.mjs", "core-geo.mjs", "core-url.mjs", "core.mjs", "svg.mjs", "glyph.mjs", "behaviours.mjs", "states.mjs", "content.mjs", "dashboard.mjs", "data.mjs", "data-readout.mjs", "data-table.mjs", "data-chart.mjs", "data-chart-extra.mjs", "data-buffer.mjs", "chart-canvas.mjs", "chart-worker.mjs", "chart-dom.mjs", "data-gauge.mjs", "data-series.mjs", "data-legend.mjs", "data-geo.mjs", "data-export.mjs", "data-glyphs.mjs", "docs.mjs",
+  "feedback.mjs", "forms.mjs", "forms-field.mjs", "forms-controls.mjs", "forms-input.mjs", "forms-groups.mjs", "interaction.mjs", "layout.mjs", "map-shared.mjs", "map-controls.mjs", "map-layers.mjs", "map-area.mjs", "map-shell.mjs", "map-legend.mjs", "map.mjs",
+  "misc.mjs", "navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs", "ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-popovers.mjs", "ui-palettes.mjs", "ui-inputs.mjs", "ui-pickers.mjs", "ui-fields.mjs", "ui-data.mjs", "ui-lists.mjs", "ui-grids.mjs", "registration.mjs", "shadow.mjs", "device.mjs",
 ];
 // Assert the fragment list matches the directory (BY2-I7): a new fragment
 // landing in src/js/wc/ must not miss every surface bundle silently.
@@ -247,10 +247,10 @@ if (process.argv.includes("--single")) {
 // it: the only bundle shipped was the whole system, so the claim was about
 // `src/`, not about what a consumer downloads.
 //
-// `patterns.css` is composition, not audience — the dash, docs and landing
-// shells sit in one file — so it rides in core rather than being carved up
-// here. Splitting it is the follow-up that would make the per-surface
-// bundles smaller again.
+// `patterns.css` was composition, not audience — the dash, docs and landing
+// shells sat in one file, so it rode in core. It is now carved by audience
+// (patterns-landing/docs/dashboard) with the recipe frame, workspace shell
+// and affordance specimen left in core (patterns-core/workspace).
 // The core list is DERIVED from ds.css rather than written out beside it. It was
 // a hand-maintained array, which is a second enumeration of the same fact: a
 // sheet added to ds.css — as the light-dark() fallback just was — lands in
@@ -271,11 +271,14 @@ const SURFACE_ONLY = {
   "components-data-maps.css": "data",
   "components-data-widgets.css": "data",
   "components-landing.css": "landing",
+  "patterns-landing.css": "landing",
+  "patterns-docs.css": "docs",
+  "patterns-dashboard.css": "data",
 };
 const CORE = dsImports.filter((f) => !(f in SURFACE_ONLY));
 const SURFACES = {
   core: CORE,
-  docs: [...CORE, "components-docs.css"],
+  docs: [...CORE, "components-docs.css", "patterns-docs.css"],
   data: [
     ...CORE,
     "components-data-dashboard.css",
@@ -283,8 +286,9 @@ const SURFACES = {
     "components-data-tables.css",
     "components-data-maps.css",
     "components-data-widgets.css",
+    "patterns-dashboard.css",
   ],
-  landing: [...CORE, "components-landing.css"],
+  landing: [...CORE, "components-landing.css", "patterns-landing.css"],
 };
 
 // The derivation is only trustworthy if it is checked. The rule is NOT "every
@@ -349,6 +353,10 @@ writeFileSync(join(dist, "contour.esm.min.js"), `${await minifyJs(jsEsm)}\n`, "u
 const wcFrags = wcFragNames;
 function stripWc(code, { stripExports = false } = {}) {
   code = code.replace(/^\s*import\s+[^;]*;?\s*$/gm, "");
+  // Re-exports (`export { x } from './y.mjs'`) name a module the concatenated
+  // bundle inlines under a different path; drop the line (the definition is
+  // inlined with its home fragment). Local `export { x }` lists stay.
+  code = code.replace(/^\s*export\s*\{[^}]*\}\s*from\s*['"][^'"]+['"]\s*;?\s*$/gm, "");
   if (stripExports) {
     code = code.replace(/^\s*export\s+/gm, "");
     code = code.replace(/^\s*export\s*\{[^}]*\}\s*;?\s*$/gm, "");
@@ -438,7 +446,7 @@ console.log("  BUILD: WC ESM monolith minified");
 // and shadow.mjs are optional augmentations a family inlines (they register the
 // simple/shadow wrappers). The monolith stays self-contained (it inlines
 // everything and does not import the core).
-const WC_SHARED = ["core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs", "device.mjs"];
+const WC_SHARED = ["core-events.mjs", "core-messages.mjs", "core-format.mjs", "core-geo.mjs", "core-url.mjs", "core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs", "device.mjs"];
 const WC_AUGMENT = ["registration.mjs", "shadow.mjs"];
 const WC_CORE = [...WC_SHARED, ...WC_AUGMENT];
 
@@ -485,10 +493,10 @@ const familyPublish = publishBlock("export var");
 
 const WC_FAMILIES = {
   navigation: ["navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs"],
-  data: ["data.mjs", "data-readout.mjs", "data-table.mjs", "data-chart.mjs", "data-gauge.mjs", "data-series.mjs", "data-legend.mjs", "data-geo.mjs", "data-export.mjs", "data-glyphs.mjs", "glyph.mjs"],
-  map: ["map.mjs"],
+  data: ["data.mjs", "data-readout.mjs", "data-table.mjs", "data-chart.mjs", "data-chart-extra.mjs", "data-buffer.mjs", "chart-canvas.mjs", "chart-worker.mjs", "chart-dom.mjs", "data-gauge.mjs", "data-series.mjs", "data-legend.mjs", "data-geo.mjs", "data-export.mjs", "data-glyphs.mjs", "glyph.mjs"],
+  map: ["map-shared.mjs", "map-controls.mjs", "map-layers.mjs", "map-area.mjs", "map-shell.mjs", "map-legend.mjs", "map.mjs"],
   forms: ["forms.mjs", "forms-field.mjs", "forms-controls.mjs", "forms-input.mjs", "forms-groups.mjs"],
-  ui: ["ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-inputs.mjs", "ui-data.mjs"],
+  ui: ["ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-popovers.mjs", "ui-palettes.mjs", "ui-inputs.mjs", "ui-pickers.mjs", "ui-fields.mjs", "ui-data.mjs", "ui-lists.mjs", "ui-grids.mjs"],
   content: ["content.mjs"],
   dashboard: ["dashboard.mjs"],
   docs: ["docs.mjs"],
@@ -585,7 +593,14 @@ for (const [family, files] of Object.entries(WC_FAMILIES)) {
   // REGISTERED) and inlines only its augmentations (registration + shadow) and
   // its own fragments. The core's publish block fires contour:ready; the family
   // must NOT re-publish (that would fire ready twice and reset the version).
-  const coreImport = `import { ${SHARED_EXPORTS.join(", ")} } from "./contour-wc-core.esm.js";\n`;
+  // Tree-shaking: import only the shared names this family's inlined fragments
+  // actually reference (word-boundary scan of the stripped bodies). Importing
+  // all 95 names forced every bundler to retain the whole core surface.
+  const inlinedSrc = [...WC_AUGMENT, ...depFiles, ...files]
+    .map((f) => stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))
+    .join("\n");
+  const usedShared = SHARED_EXPORTS.filter((n) => new RegExp(`\\b${n}\\b`).test(inlinedSrc));
+  const coreImport = `import { ${usedShared.join(", ")} } from "./contour-wc-core.esm.js";\n`;
   const familyBody = `${coreImport}${[...WC_AUGMENT, ...depFiles, ...files].map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n")}`;
   const familyEsm = `${familyBody}`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.js`), familyEsm, "utf-8");

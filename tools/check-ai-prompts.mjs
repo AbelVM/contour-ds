@@ -31,7 +31,7 @@ const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const AI_DIR = join(ROOT, "integrations/ai");
 const CSS_DIR = join(ROOT, "src/css");
 const WC_DIR = join(ROOT, "src/js/wc");
-const CORE = join(WC_DIR, "core.mjs");
+const CORE = join(WC_DIR, "core-events.mjs");
 const CEM = join(ROOT, "dist/custom-elements.json");
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 

@@ -5,7 +5,7 @@
  * survive a hash write → read cycle, and restore applies them.
  */
 import { describe, it, expect, beforeEach } from "vitest";
-import { readUrlState, writeUrlState } from "../../src/js/wc/core.mjs";
+import { readUrlState } from "../../src/js/wc/core.mjs";
 import "../../src/js/wc/map.mjs";
 import "../../src/js/wc/dashboard.mjs";
 import "../../src/js/wc/data-series.mjs";

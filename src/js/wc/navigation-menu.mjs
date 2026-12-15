@@ -1,6 +1,6 @@
-import { setHTML, ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay, copyFeedback } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, contourId, navKey, safeHref, warnBadJson, labelText, copyFeedback } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
-import { wireMenu, wirePagination, wireTabs, wireTree, wireRemovable } from './behaviours.mjs';
+import { wireMenu, wirePagination, wireTabs } from './behaviours.mjs';
 
 class ContourMenu extends ContourBase {
     static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }

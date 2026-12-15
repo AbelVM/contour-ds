@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 
 describe("wc core helpers", () => {
   it("sanitizeHtml escapes when DOMParser is unavailable", async () => {
@@ -379,7 +379,11 @@ describe("updateMode policy (R12-06)", () => {
     await import("../../src/js/wc/ui-menus.mjs");
     await import("../../src/js/wc/ui-overlays.mjs");
     await import("../../src/js/wc/ui-inputs.mjs");
+    await import("../../src/js/wc/ui-pickers.mjs");
+    await import("../../src/js/wc/ui-fields.mjs");
     await import("../../src/js/wc/ui-data.mjs");
+    await import("../../src/js/wc/ui-lists.mjs");
+    await import("../../src/js/wc/ui-grids.mjs");
     await import("../../src/js/wc/docs.mjs");
     const tags = ["contour-table","contour-chart","contour-tree","contour-virtual-list","contour-data-grid","contour-tree-grid","contour-file-tree"];
     for (const t of tags) {
@@ -416,7 +420,11 @@ describe("mixed-page contention (R12-32/R12-34)", () => {
     await import("../../src/js/wc/ui-menus.mjs");
     await import("../../src/js/wc/ui-overlays.mjs");
     await import("../../src/js/wc/ui-inputs.mjs");
+    await import("../../src/js/wc/ui-pickers.mjs");
+    await import("../../src/js/wc/ui-fields.mjs");
     await import("../../src/js/wc/ui-data.mjs");
+    await import("../../src/js/wc/ui-lists.mjs");
+    await import("../../src/js/wc/ui-grids.mjs");
     await import("../../src/js/wc/forms.mjs");
     const t0 = performance.now();
     const els = [];

@@ -9,7 +9,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 
 beforeEach(async () => {
-  await import("../../src/js/wc/ui-data.mjs");
+  await import("../../src/js/wc/ui-grids.mjs");
 });
 afterEach(() => {
   document.body.innerHTML = "";

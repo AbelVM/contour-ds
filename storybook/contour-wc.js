@@ -1,213 +1,8 @@
 (function () {
   "use strict";
-var CONTOUR_VERSION = "1.19.2";
-/* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
-"use strict";
-
-  /** Names registered by this module, in registration order. */
-const REGISTERED = [];
-
-  /**
-   * R31-38: a real scroller is an element whose computed overflow is
-   * auto/scroll AND that actually overflows. The re-render layout pass used to
-   * read scrollHeight/clientHeight on EVERY element (4,018 layout reads per
-   * 500-row density change); the overflow pre-check is a style query (no
-   * layout) and short-circuits, so the layout reads happen only on scrollers.
-   */
-  const isScroller = (el) => {
-    if (typeof getComputedStyle !== "function") return false;
-    const s = getComputedStyle(el);
-    if (s.overflowY !== "auto" && s.overflowY !== "scroll" && s.overflowX !== "auto" && s.overflowX !== "scroll") return false;
-    return el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
-  };
-
-  // Anything a host starts against the document (fetch, timer, observer) registers
-  // cleanup here; `disconnectedCallback` runs the list, one disposal per mount.
-  const DISPOSERS = new WeakMap();
-  /** Register teardown work for the host's current connection. */
-const onDispose = (host, fn) => {
-    let list = DISPOSERS.get(host);
-    if (!list) { list = []; DISPOSERS.set(host, list); }
-    list.push(fn);
-  };
-  function contourDebugEnabled() {
-    try {
-      if (typeof window !== "undefined" && (window.ContourDebug || window.__CONTOUR_DEBUG__)) return true;
-    } catch (e) {}
-    try {
-      if (typeof process !== "undefined" && process.env && process.env.NODE_ENV !== "production" && process.env.CONTOUR_DEBUG) return true;
-    } catch (e) {}
-    return false;
-  }
-  const runDisposers = (host) => {
-    const list = DISPOSERS.get(host);
-    if (!list) return;
-    DISPOSERS.delete(host);
-    for (const fn of list) {
-      try { fn(); }
-      catch (e) {
-        // One bad cleanup cannot strand the rest. Surface the failure in
-        // development/debug mode so a leaking disposer is not invisible.
-        if (contourDebugEnabled()) {
-          try { console.warn("Contour disposer failed for", host && host.tagName, e); } catch (err) {}
-        }
-      }
-    }
-  };
-
-/**
- * Unified copy-feedback helper (R37-119).
- * @param {Element} trigger
- * @param {boolean} ok
- */
-function copyFeedback(trigger, ok) {
-  if (!trigger) return;
-  const icon = trigger.querySelector ? trigger.querySelector("use") : null;
-  const originalHref = icon && icon.getAttribute("href");
-  if (!trigger._copyStatus) {
-    const span = document.createElement("span");
-    span.className = "visually-hidden";
-    span.setAttribute("aria-live", "polite");
-    trigger.appendChild(span);
-    trigger._copyStatus = span;
-  }
-  if (ok && icon) icon.setAttribute("href", "#i-check");
-  trigger.dataset.copied = String(ok);
-  const status = trigger._copyStatus;
-  status.textContent = ok ? "Copied" : "Copy failed";
-  const timer = setTimeout(() => {
-    if (!trigger.isConnected) return;
-    if (icon && originalHref) icon.setAttribute("href", originalHref);
-    delete trigger.dataset.copied;
-    if (status) status.textContent = "";
-    trigger._copyTimer = null;
-  }, 1600);
-  if (trigger._copyTimer) clearTimeout(trigger._copyTimer);
-  trigger._copyTimer = timer;
-}
-  // Monotonic counter for unique IDs (avoids Math.random() collision risk).
-  let _contourIdCounter = 0;
-  /** Return a unique, document-safe id with the supplied prefix. */
-const contourId = (prefix) => prefix + "-" + (++_contourIdCounter).toString(36);
-
-  let _publishQueued = false;
-  /** Define a custom element once, while remaining safe in SSR runtimes. */
-const define = (name, cls) => {
-    // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
-    // stays unknown until a browser defines it.
-    if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
-    if (customElements.get(name)) return;
-    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until near viewport; REGISTERED names only handed elements.
-    // R36-034: the hook lives in the Contour* namespace (ContourDefineDefer,
-    // alongside ContourElements/ContourHydrate); the legacy __contourDefineDefer
-    // name is still read so a consumer who copied the old pattern keeps working.
-    if (typeof window !== "undefined") {
-      const defer = window.ContourDefineDefer || window.__contourDefineDefer;
-      if (typeof defer === "function" && defer(name, cls)) return;
-    }
-    customElements.define(name, cls);
-    REGISTERED.push(name);
-    // R36-031: batch ContourElements freeze/publish in a microtask so 416
-    // registrations do not copy and freeze the array 416 times (O(n^2)).
-    if (typeof window !== "undefined" && !_publishQueued) {
-      _publishQueued = true;
-      queueMicrotask(() => {
-        _publishQueued = false;
-        window.ContourElements = Object.freeze(REGISTERED.slice());
-      });
-    }
-  };
-
-  // One list for both layers — a separate modifier list is how light and shadow
-  // drifted apart over "color".
-  /** Attribute names that map to component modifier classes. */
-const MODS = ["variant", "size", "color"];
-
-  // The count — the gate compares emitted names against this object, so no
-  // number is written anywhere else; payload keys are the union across sites.
-  /**
-   * Sentinel type for JSON-typed reflected properties (R24-90). A property
-   * declared `type: JSON_TYPE` serialises objects/arrays with JSON.stringify and
-   * parses JSON-looking attribute values back on read, so a framework that
-   * assigns `el.items = [{label:"Alpha"}]` writes a JSON string instead of
-   * "[object Object]".
-   */
-  const JSON_TYPE = Symbol("JSON");
-
-  /**
-   * R34-46: the complete, executable property-descriptor model. Every declared
-   * property resolves to exactly these fields — the ones a framework wrapper (or
-   * a generated declaration) needs to agree with the runtime about:
-   *
-   *   attribute   the reflected attribute name (or the property name).
-   *   type        String | Number | Boolean | JSON_TYPE (runtime constructor/sentinel).
-   *   reflect     assignment writes the attribute (default true). `false` keeps
-   *               the value in an internal store and never touches the attribute.
-   *   controlled  the parent owns the value (value/checked/selected); the host
-   *               never treats its own write as the source of truth.
-   *   null        "clear" removes the attribute on null/undefined (default), or
-   *               "preserve" keeps the previous value.
-   *   collection  "none" (default) | "copy" (a JSON value is parsed fresh on
-   *               each read, so a caller cannot mutate the host's state) | "mutate"
-   *               (the same object reference is handed back).
-   *   json        the value is JSON-serialised (default: type === JSON_TYPE).
-   */
-const PROPERTY_FIELDS = Object.freeze(["attribute", "type", "reflect", "controlled", "null", "collection", "json"]);
-
-  /** The artifact-facing type name for a runtime `type` (symbol/constructor). */
-function propertyTypeOf(type) {
-    if (type === Boolean) return "boolean";
-    if (type === Number) return "number";
-    if (type === JSON_TYPE) return "json";
-    return "string";
-  }
-
-  /**
-   * Resolve a raw `properties` entry to the complete descriptor, filling every
-   * field with its default so an unannotated property is still *complete* (the
-   * defaults are the correct semantics for the common case). The runtime install
-   * and the generators both call this, so the published metadata cannot disagree
-   * with what the element actually does.
-   */
-function normalizeProperty(name, spec) {
-    const s = spec || {};
-    const type = s.type || String;
-    const json = s.json !== undefined ? !!s.json : type === JSON_TYPE;
-    let collection = s.collection;
-    if (collection !== "copy" && collection !== "mutate") collection = json ? "copy" : "none";
-    return {
-      name,
-      attribute: s.attribute || name,
-      type,
-      reflect: s.reflect !== undefined ? !!s.reflect : true,
-      controlled: !!s.controlled,
-      null: s.null === "preserve" ? "preserve" : "clear",
-      collection,
-      json,
-    };
-  }
-
-  /**
-   * The complete descriptor as a compact JSON-safe record (for generated
-   * artifacts). `name` is the map key and `attribute` is omitted when it equals
-   * the name, so the common case carries only the six behavioural fields; a
-   * consumer fills the two implied defaults (name = key, attribute = name).
-   */
-function propertyDescriptor(name, spec) {
-    const d = normalizeProperty(name, spec);
-    const rec = {};
-    if (d.attribute !== name) rec.attribute = d.attribute;
-    rec.type = propertyTypeOf(d.type);
-    rec.reflect = d.reflect;
-    rec.controlled = d.controlled;
-    rec.null = d.null;
-    rec.collection = d.collection;
-    rec.json = d.json;
-    return rec;
-  }
-
+var CONTOUR_VERSION = "1.20.0";
   /** Frozen event vocabulary with the public detail keys for each event. */
-const CONTOUR_EVENTS = Object.freeze({
+const CONTOUR_EVENTS = {
     "contour:activate": { payload: ["files", "label", "row", "value"], composed: true },
     "contour:add": { payload: ["value"], composed: true },
     "contour:annotation-action": { payload: ["action", "kind", "label"], composed: true },
@@ -336,7 +131,626 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:toggle": { payload: ["collapsed", "expanded", "label", "open", "path", "playing"], composed: true },
     "contour:view-enter": { payload: [], composed: true },
     "contour:view-leave": { payload: [], composed: true },
-  });
+  };
+
+const CONTOUR_MESSAGES = {
+  "accordion": "Accordion",
+  "action": "Action",
+  "add-color": "Add color",
+  "add-group": "Add group",
+  "add-rule": "Add rule",
+  "add-tag": "Add tag",
+  "affordance": "Affordance",
+  "aggregation": "Aggregation",
+  "alpha": "Alpha",
+  "animation-controls": "Animation controls",
+  "animation-controls-loop": "Animation controls, loop",
+  "apply": "Apply",
+  "archive": "Archive notification",
+  "axis": "Axis",
+  "back": "Back",
+  "basemap": "Basemap",
+  "breadcrumb": "Breadcrumb",
+  "brush-selection": "Brush selection",
+  "calendar": "Calendar",
+  "candidate": "{n} candidates",
+  "capacity": "Showing {shown} of {total}",
+  "category": "Category",
+  "cell": "Cell",
+  "chart": "Chart",
+  "chart-data": "Chart data",
+  "showing-sample": "Showing a sample",
+  "points": "points",
+  "checkbox": "Checkbox",
+  "class-breaks": "Class breaks",
+  "class-count": "Class count",
+  "classes": "Classes",
+  "classification": "Classification",
+  "classification-method": "Classification method",
+  "class-lower-bound": "Class lower bound",
+  "clear-all": "Clear all",
+  "clear": "Clear",
+  "close": "Close",
+  "cluster-list": "Clustered locations",
+  "code-sample": "Code sample",
+  "collapse": "Toggle panel",
+  "color-picker": "Color picker",
+  "colour-field": "Colour field",
+  "colour-for-class": "Colour for class",
+  "colour-for": "Colour for",
+  "columns": "Columns",
+  "command": "Command",
+  "command-palette": "Command palette",
+  "commands": "Commands",
+  "comparison-divider": "Comparison divider",
+  "complete": "Complete",
+  "conflict": "Conflict",
+  "connector": "Connector",
+  "context-menu": "Context menu",
+  "copied": "Copied!",
+  "copy-code": "Copy code",
+  "copy-command": "Copy command",
+  "copy-coordinate": "Copy coordinate",
+  "copy": "Copy",
+  "count": "Count",
+  "data-export": "Data export",
+  "data-grid": "Data grid",
+  "data-scope": "Data scope",
+  "data-table": "Data table",
+  "date-picker": "Date picker",
+  "default": "Default",
+  "delete": "Delete",
+  "demo": "Demo",
+  "diff": "Diff",
+  "dirty": "Unsaved",
+  "dismiss": "Dismiss",
+  "distance": "Distance",
+  "do-and-dont": "Do and don't",
+  "documentation-navigation": "Documentation navigation",
+  "domain": "Domain",
+  "done": "Done",
+  "donut-chart": "Donut chart",
+  "donut-glyph": "Donut glyph",
+  "down": "down",
+  "dropdown": "Dropdown",
+  "dropped": "{n} dropped",
+  "duplicate": "Duplicate",
+  "edit": "Edit",
+  "elevation-profile": "Elevation profile",
+  "empty": "Empty",
+  "error": "Could not load notifications",
+  "export": "Export",
+  "features": "features",
+  "field": "Field",
+  "file-rejected": "No files match the accepted types",
+  "filter": "Filter",
+  "filter-modes": "Filter modes",
+  "filter-pivot": "Filter pivot",
+  "flow-summary": "Flow summary",
+  "go-to-slide": "Go to slide",
+  "heatmap": "Heatmap",
+  "hide-legend": "Hide legend",
+  "hover-card": "Hover card",
+  "input": "Input",
+  "install-command": "Install command",
+  "invalid-fields": "invalid fields",
+  "is-null": "Is null",
+  "label": "Pull to refresh",
+  "layer": "layer",
+  "layer-panel": "Layer panel",
+  "layer-switch": "Layer switch",
+  "legend-items": "Legend items",
+  "legend": "Legend",
+  "legend-ramp": "Legend scale",
+  "level": "Level",
+  "live": "Live",
+  "load-error": "Failed to load changelog",
+  "loading": "Loading",
+  "loop": "Loop",
+  "main": "Main",
+  "map-area": "Map area",
+  "map-footer": "Map footer",
+  "map-scale": "Map scale",
+  "mean": "mean",
+  "measure": "Measure",
+  "median": "median",
+  "more-options": "More options",
+  "more": "Show more",
+  "move-rule": "Move rule",
+  "negate": "Negate",
+  "next-month": "Next month",
+  "next": "Next",
+  "next-slide": "Next slide",
+  "no-color": "No colour",
+  "no-matches": "No matches",
+  "notifications": "Notifications",
+  "of": "of",
+  "opacity-of": "Opacity of",
+  "opacity": "Opacity",
+  "open-calendar": "Open calendar",
+  "operator": "Operator",
+  "page": "Page",
+  "pagination": "Pagination",
+  "palette-editor": "Palette editor",
+  "palette": "Palette",
+  "pause": "Pause",
+  "pause-slides": "Pause automatic slides",
+  "pause-stream": "Pause stream",
+  "pick-color": "Pick color from screen",
+  "pick": "Pick",
+  "pivot": "Pivot table",
+  "pivot-table": "Pivot table data",
+  "placed": "{n} placed",
+  "playback-speed": "Playback speed",
+  "playhead": "Playhead",
+  "play": "Play",
+  "play-slides": "Play slides automatically",
+  "play-stream": "Play stream",
+  "popover": "Popover",
+  "preset": "Preset",
+  "prev": "Back",
+  "preview": "Preview",
+  "previous": "← Previous",
+  "previous-month": "Previous month",
+  "previous-slide": "Previous slide",
+  "profile": "Profile",
+  "projection-of": "Projection of",
+  "provenance": "Data provenance",
+  "purity-ring": "Purity ring",
+  "radio": "Radio",
+  "range": "Range",
+  "rating": "Rating",
+  "recent": "Recent",
+  "refreshing": "Refreshing…",
+  "refresh": "Refresh",
+  "remove-filter": "Remove filter",
+  "remove-group": "Remove group",
+  "remove": "Remove",
+  "remove-rule": "Remove rule",
+  "rename-layer": "Rename layer",
+  "rename": "Rename",
+  "render-error": "Component failed to render.",
+  "reorder": "Reorder",
+  "resize-handle": "Resize handle",
+  "resize-panels": "Resize panels",
+  "revert": "Revert",
+  "route": "Route",
+  "row": "Row",
+  "search-categories": "Search categories",
+  "search-commands": "Search commands",
+  "search": "Search",
+  "select-all-rows": "Select all rows",
+  "select-row": "Select row",
+  "select": "Select",
+  "select-visible-rows": "Select visible rows",
+  "series": "Series",
+  "show-legend": "Show legend",
+  "slide-controls": "Slide controls",
+  "source": "Source",
+  "sparkline-glyph": "Sparkline glyph",
+  "sparkline": "Sparkline",
+  "spatial-filter-modes": "Spatial filter modes",
+  "spatial-filter": "Spatial filter",
+  "split-divider": "Split divider",
+  "stacked-bar": "Stacked bar",
+  "stepper": "Stepper",
+  "step": "Step",
+  "streaming-chart": "Streaming chart",
+  "style-panel": "Style panel",
+  "style-switcher": "Style switcher",
+  "submit": "Submit",
+  "suggestions": "Suggestions",
+  "switch": "Switch",
+  "table-data": "Table data",
+  "tags-input": "Tags input",
+  "target": "target",
+  "textarea": "Textarea",
+  "time-picker": "Time picker",
+  "title": "Activity feed",
+  "toast-host": "Toast host",
+  "toggle-navigation": "Toggle navigation",
+  "toggle": "Toggle",
+  "tooltip": "Tooltip",
+  "tour": "Tour",
+  "tree-grid": "Tree grid",
+  "unit": "Unit",
+  "unnamed": "Saved view",
+  "unread": "Unread only",
+  "up": "up",
+  "validation-summary": "Please fix",
+  "value": "Value",
+  "version": "Version",
+  "virtual-list": "Virtual list",
+  "zoom-to": "Zoom to",
+  "zoom": "Zoom",
+};
+
+  // Value formatting: opt-in Intl formatting for kpi/stat/readout/coordinate. `format` is a preset or JSON of Intl options; `locale` defaults to runtime locale; returns raw value on failure.
+  /** Format a value with the component's supported Intl presets. */
+function formatValue(value, format, locale, unit) {
+    if (!format) return value;
+    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
+    // R34-59: a JSON format string is Intl options, so a consumer can name the
+    // calendar system, numbering system and time zone (DST is resolved by Intl
+    // for the named zone) rather than being stuck with the runtime defaults.
+    const jsonOpts = (() => { if (typeof format === "string" && format.trim()[0] === "{") { try { return JSON.parse(format); } catch (e) { return null; } } return null; })();
+    if (format === "date" || format === "time" || (jsonOpts && ("dateStyle" in jsonOpts || "timeStyle" in jsonOpts || "calendar" in jsonOpts || "timeZone" in jsonOpts))) {
+      try {
+        const opts = jsonOpts || (format === "time" ? { timeStyle: "short" } : undefined);
+        return new Intl.DateTimeFormat(loc, opts).format(new Date(value));
+      } catch (e) { return value; }
+    }
+    if (format === "relative") {
+      try {
+        const num = Number(value);
+        // Interpret the value as seconds from now unless it is an ISO date.
+        let seconds = num;
+        if (Number.isNaN(num)) {
+          const then = new Date(value).getTime();
+          if (Number.isFinite(then)) seconds = (then - Date.now()) / 1000;
+        }
+        const rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
+        if (Math.abs(seconds) < 60) return rtf.format(Math.round(seconds), "second");
+        if (Math.abs(seconds) < 3600) return rtf.format(Math.round(seconds / 60), "minute");
+        if (Math.abs(seconds) < 86400) return rtf.format(Math.round(seconds / 3600), "hour");
+        return rtf.format(Math.round(seconds / 86400), "day");
+      } catch (e) { return value; }
+    }
+    let opts = {};
+    if (format === "currency") opts = { style: "currency", currency: "USD" };
+    else if (format === "percent") opts = { style: "percent" };
+    else if (format === "compact") opts = { notation: "compact" };
+    else if (format === "unit") opts = { style: "unit", unit: unit || "meter" };
+    else if (format !== "number") {
+      try { opts = JSON.parse(format); } catch (e) { return value; }
+    }
+    try { return new Intl.NumberFormat(loc, opts).format(Number(value)); }
+    catch (e) { return value; }
+  }
+
+  /**
+   * R34-59: the locale's first day of the week (0=Sunday … 6=Saturday), for a
+   * calendar or date grid that must not assume Sunday. Uses `Intl.Locale`
+   * `weekInfo`/`firstDay` where the platform exposes it, else a small region
+   * table, else 0. DST and calendar-system edges are Intl's job; this is only
+   * the week-start seam a grid needs.
+   */
+function weekStart(locale) {
+    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
+    try {
+      const info = new Intl.Locale(loc).weekInfo || new Intl.Locale(loc).getWeekInfo?.();
+      if (info && typeof info.firstDay === "number") return info.firstDay % 7;
+      const fd = new Intl.Locale(loc).firstDay;
+      if (typeof fd === "number") return fd % 7;
+    } catch (e) { /* older platform without weekInfo */ }
+    // Region fallback: most of the world starts Monday (1); the US/Canada/JP
+    // start Sunday (0); much of the Middle East starts Saturday (6).
+    const region = (() => { try { return new Intl.Locale(loc).region; } catch (e) { return ""; } })();
+    if (/^(US|CA|JP|IL|MO|PH|IN|TW|HK|KR|ZA|NG|KE|GH|ET|UG|TZ|ZW|ZM|MW|NA|BW|LS|SZ|SS|SD|MU|SC|AO|MZ|CV|ST|GW|GQ|GA|CF|TD|CD|CG|CM|CI|BJ|BF|ML|NE|SN|TG|LR|SL|GM|GN|GW|MR|DJ|SO|ER|BI|RW|AF|IR|SY|IQ|JO|LB|PS|YE|OM|AE|QA|BH|KW|SA|EG|LY|TN|DZ|MA|EH|SU|NP|BD|PK|MM|LA|KH|TH|VN|MY|SG|BN|TL|PG|FJ|SB|VU|WS|TO|KI|TV|NR|MH|FM|PW|CL|PE|CO|VE|EC|GY|SR|PY|UY|BO|AR|CR|DO|GT|HN|NI|PA|SV|BZ|JM|TT|GD|LC|VC|BB|BS|KN|DM|AG|AW|CW|SX|BQ|AI|GP|MQ|MS|KY|TC|VG|PR|VI|GU|AS|MP|UM|FK|GS|IO|TF|HM|NF|CX|CC|AQ|BV|HK|MO|TW|KR|KP|JP)$/.test(region)) return 0;
+    if (/^(IL|IR|AF|BD|PK|MM|NP|BT|MV|SD|DJ|SO|YE|OM|QA|BH|KW|AE|SA|JO|LB|SY|IQ|PS|EG|LY|TN|DZ|MA|EH)$/.test(region)) return 6;
+    return 1;
+  }
+
+
+  // Haversine distance in meters between two lat/lon points.
+  /** Return the great-circle distance between two latitude/longitude points. */
+function haversine(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = (d) => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  // Bearing in degrees (clockwise from north) from point 1 to point 2.
+  /** Return the initial bearing from one latitude/longitude point to another. */
+function bearing(lat1, lon1, lat2, lon2) {
+    const toRad = (d) => d * Math.PI / 180;
+    const toDeg = (r) => r * 180 / Math.PI;
+    const dLon = toRad(lon2 - lon1);
+    const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+    const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+    return (toDeg(Math.atan2(y, x)) + 360) % 360;
+  }
+  // Mercator resolution (meters per pixel) at a given latitude and zoom.
+  /** The latitude Web Mercator can represent; beyond it the projection diverges. */
+const MERCATOR_MAX_LAT = 85.05112878;
+
+  /** Clamp a latitude into the Mercator domain; NaN when the input is not a number. */
+function clampLat(lat) {
+    const v = Number(lat);
+    if (!Number.isFinite(v)) return NaN;
+    return Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, v));
+  }
+
+  /** Wrap a longitude into [-180, 180). NaN when the input is not a number. */
+function normaliseLng(lng) {
+    const v = Number(lng);
+    if (!Number.isFinite(v)) return NaN;
+    return ((((v + 180) % 360) + 360) % 360) - 180;
+  }
+
+  /**
+   * Normalise a west/south/east/north box. A box that crosses the antimeridian
+   * arrives as `west > east` (MapLibre reports 170 → -170 that way), which makes
+   * `east - west` negative and hides the crossing. The returned box is unwrapped
+   * — `east` continues past 180 — and says so, so a span is always positive and
+   * a consumer that needs the engine's own numbers can subtract 360 from `east`
+   * when `crossesAntimeridian` is true.
+   */
+function unwrapBounds(bounds) {
+    const b = bounds || {};
+    const west = normaliseLng(b.west);
+    const eastRaw = normaliseLng(b.east);
+    const crossesAntimeridian = Number.isFinite(west) && Number.isFinite(eastRaw) && west > eastRaw;
+    return {
+      west,
+      south: clampLat(b.south),
+      east: crossesAntimeridian ? eastRaw + 360 : eastRaw,
+      north: clampLat(b.north),
+      crossesAntimeridian,
+    };
+  }
+
+  /** Return meters per pixel for Web Mercator at a latitude and zoom level. */
+function mercatorResolution(lat, zoom) {
+    // Beyond ±85.05112878° the projection is undefined and cos() collapses
+    // toward zero (resolution 6e-17 at the pole instead of a finite number).
+    const phi = clampLat(lat);
+    if (!Number.isFinite(phi)) return NaN;
+    return 156543.03392 * Math.cos(phi * Math.PI / 180) / Math.pow(2, zoom);
+  }
+
+  /** R37-127: read URL hash state into a plain object. */
+function readUrlState() {
+    const out = {};
+    try {
+      if (typeof location === "undefined" || !location.hash) return out;
+      const hash = String(location.hash).replace(/^#/, "");
+      if (!hash || !hash.includes("=")) return out;
+      const params = new URLSearchParams(hash);
+      for (const [k, v] of params) out[k] = v;
+    } catch (e) { /* no location / malformed */ }
+    return out;
+  }
+
+  /** R37-127: merge patch into URL hash params via replaceState. */
+function writeUrlState(patch) {
+    try {
+      if (typeof location === "undefined" || typeof history === "undefined" || typeof history.replaceState !== "function") return;
+      const hash = String(location.hash || "").replace(/^#/, "");
+      if (hash && !hash.includes("=")) return; // anchor links win
+      const params = new URLSearchParams(hash.includes("=") ? hash : "");
+      if (patch && typeof patch === "object") {
+        for (const k of Object.keys(patch)) {
+          const v = patch[k];
+          if (v === null || v === undefined) params.delete(k);
+          else params.set(k, String(v));
+        }
+      }
+      const newHash = params.toString();
+      const url = (location.pathname || "") + (location.search || "") + (newHash ? "#" + newHash : "");
+      history.replaceState(null, "", url);
+    } catch (e) { /* no history API */ }
+  }
+
+/* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
+"use strict";
+
+
+
+
+
+  /** Names registered by this module, in registration order. */
+const REGISTERED = [];
+
+  /**
+   * R31-38: a real scroller is an element whose computed overflow is
+   * auto/scroll AND that actually overflows. The re-render layout pass used to
+   * read scrollHeight/clientHeight on EVERY element (4,018 layout reads per
+   * 500-row density change); the overflow pre-check is a style query (no
+   * layout) and short-circuits, so the layout reads happen only on scrollers.
+   */
+  const isScroller = (el) => {
+    if (typeof getComputedStyle !== "function") return false;
+    const s = getComputedStyle(el);
+    if (s.overflowY !== "auto" && s.overflowY !== "scroll" && s.overflowX !== "auto" && s.overflowX !== "scroll") return false;
+    return el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
+  };
+
+  // Anything a host starts against the document (fetch, timer, observer) registers
+  // cleanup here; `disconnectedCallback` runs the list, one disposal per mount.
+  const DISPOSERS = new WeakMap();
+  /** Register teardown work for the host's current connection. */
+const onDispose = (host, fn) => {
+    let list = DISPOSERS.get(host);
+    if (!list) { list = []; DISPOSERS.set(host, list); }
+    list.push(fn);
+  };
+  function contourDebugEnabled() {
+    try {
+      if (typeof window !== "undefined" && (window.ContourDebug || window.__CONTOUR_DEBUG__)) return true;
+    } catch (e) {}
+    try {
+      if (typeof process !== "undefined" && process.env && process.env.NODE_ENV !== "production" && process.env.CONTOUR_DEBUG) return true;
+    } catch (e) {}
+    return false;
+  }
+  const runDisposers = (host) => {
+    const list = DISPOSERS.get(host);
+    if (!list) return;
+    DISPOSERS.delete(host);
+    for (const fn of list) {
+      try { fn(); }
+      catch (e) {
+        // One bad cleanup cannot strand the rest. Surface the failure in
+        // development/debug mode so a leaking disposer is not invisible.
+        if (contourDebugEnabled()) {
+          try { console.warn("Contour disposer failed for", host && host.tagName, e); } catch (err) {}
+        }
+      }
+    }
+  };
+
+/**
+ * Unified copy-feedback helper (R37-119).
+ * @param {Element} trigger
+ * @param {boolean} ok
+ */
+function copyFeedback(trigger, ok) {
+  if (!trigger) return;
+  const icon = trigger.querySelector ? trigger.querySelector("use") : null;
+  const originalHref = icon && icon.getAttribute("href");
+  if (!trigger._copyStatus) {
+    const span = document.createElement("span");
+    span.className = "visually-hidden";
+    span.setAttribute("aria-live", "polite");
+    trigger.appendChild(span);
+    trigger._copyStatus = span;
+  }
+  if (ok && icon) icon.setAttribute("href", "#i-check");
+  trigger.dataset.copied = String(ok);
+  const status = trigger._copyStatus;
+  status.textContent = ok ? "Copied" : "Copy failed";
+  const timer = setTimeout(() => {
+    if (!trigger.isConnected) return;
+    if (icon && originalHref) icon.setAttribute("href", originalHref);
+    delete trigger.dataset.copied;
+    if (status) status.textContent = "";
+    trigger._copyTimer = null;
+  }, 1600);
+  if (trigger._copyTimer) clearTimeout(trigger._copyTimer);
+  trigger._copyTimer = timer;
+}
+  // Monotonic counter for unique IDs (avoids Math.random() collision risk).
+  let _contourIdCounter = 0;
+  /** Return a unique, document-safe id with the supplied prefix. */
+const contourId = (prefix) => prefix + "-" + (++_contourIdCounter).toString(36);
+
+  let _publishQueued = false;
+  /** Define a custom element once, while remaining safe in SSR runtimes. */
+const define = (name, cls) => {
+    // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
+    // stays unknown until a browser defines it.
+    if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
+    if (customElements.get(name)) return;
+    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until near viewport; REGISTERED names only handed elements.
+    // R36-034: the hook lives in the Contour* namespace (ContourDefineDefer,
+    // alongside ContourElements/ContourHydrate); the legacy __contourDefineDefer
+    // name is still read so a consumer who copied the old pattern keeps working.
+    if (typeof window !== "undefined") {
+      const defer = window.ContourDefineDefer || window.__contourDefineDefer;
+      if (typeof defer === "function" && defer(name, cls)) return;
+    }
+    customElements.define(name, cls);
+    REGISTERED.push(name);
+    // Freeze + publish the vocabularies on first registration, not at import:
+    // the exports are plain data consts so bundlers can drop them when only a
+    // pure helper is imported. Any registration path still exposes them (A2).
+    if (typeof window !== "undefined" && !window.ContourEvents) {
+      Object.freeze(CONTOUR_EVENTS);
+      Object.freeze(CONTOUR_MESSAGES);
+      window.ContourEvents = CONTOUR_EVENTS;
+      window.ContourMessages = CONTOUR_MESSAGES;
+    }
+    // R36-031: batch ContourElements freeze/publish in a microtask so 416
+    // registrations do not copy and freeze the array 416 times (O(n^2)).
+    if (typeof window !== "undefined" && !_publishQueued) {
+      _publishQueued = true;
+      queueMicrotask(() => {
+        _publishQueued = false;
+        window.ContourElements = Object.freeze(REGISTERED.slice());
+      });
+    }
+  };
+
+  // One list for both layers — a separate modifier list is how light and shadow
+  // drifted apart over "color".
+  /** Attribute names that map to component modifier classes. */
+const MODS = ["variant", "size", "color"];
+
+  // The count — the gate compares emitted names against this object, so no
+  // number is written anywhere else; payload keys are the union across sites.
+  /**
+   * Sentinel type for JSON-typed reflected properties (R24-90). A property
+   * declared `type: JSON_TYPE` serialises objects/arrays with JSON.stringify and
+   * parses JSON-looking attribute values back on read, so a framework that
+   * assigns `el.items = [{label:"Alpha"}]` writes a JSON string instead of
+   * "[object Object]".
+   */
+  const JSON_TYPE = Symbol("JSON");
+
+  /**
+   * R34-46: the complete, executable property-descriptor model. Every declared
+   * property resolves to exactly these fields — the ones a framework wrapper (or
+   * a generated declaration) needs to agree with the runtime about:
+   *
+   *   attribute   the reflected attribute name (or the property name).
+   *   type        String | Number | Boolean | JSON_TYPE (runtime constructor/sentinel).
+   *   reflect     assignment writes the attribute (default true). `false` keeps
+   *               the value in an internal store and never touches the attribute.
+   *   controlled  the parent owns the value (value/checked/selected); the host
+   *               never treats its own write as the source of truth.
+   *   null        "clear" removes the attribute on null/undefined (default), or
+   *               "preserve" keeps the previous value.
+   *   collection  "none" (default) | "copy" (a JSON value is parsed fresh on
+   *               each read, so a caller cannot mutate the host's state) | "mutate"
+   *               (the same object reference is handed back).
+   *   json        the value is JSON-serialised (default: type === JSON_TYPE).
+   */
+const PROPERTY_FIELDS = Object.freeze(["attribute", "type", "reflect", "controlled", "null", "collection", "json"]);
+
+  /** The artifact-facing type name for a runtime `type` (symbol/constructor). */
+function propertyTypeOf(type) {
+    if (type === Boolean) return "boolean";
+    if (type === Number) return "number";
+    if (type === JSON_TYPE) return "json";
+    return "string";
+  }
+
+  /**
+   * Resolve a raw `properties` entry to the complete descriptor, filling every
+   * field with its default so an unannotated property is still *complete* (the
+   * defaults are the correct semantics for the common case). The runtime install
+   * and the generators both call this, so the published metadata cannot disagree
+   * with what the element actually does.
+   */
+function normalizeProperty(name, spec) {
+    const s = spec || {};
+    const type = s.type || String;
+    const json = s.json !== undefined ? !!s.json : type === JSON_TYPE;
+    let collection = s.collection;
+    if (collection !== "copy" && collection !== "mutate") collection = json ? "copy" : "none";
+    return {
+      name,
+      attribute: s.attribute || name,
+      type,
+      reflect: s.reflect !== undefined ? !!s.reflect : true,
+      controlled: !!s.controlled,
+      null: s.null === "preserve" ? "preserve" : "clear",
+      collection,
+      json,
+    };
+  }
+
+  /**
+   * The complete descriptor as a compact JSON-safe record (for generated
+   * artifacts). `name` is the map key and `attribute` is omitted when it equals
+   * the name, so the common case carries only the six behavioural fields; a
+   * consumer fills the two implied defaults (name = key, attribute = name).
+   */
+function propertyDescriptor(name, spec) {
+    const d = normalizeProperty(name, spec);
+    const rec = {};
+    if (d.attribute !== name) rec.attribute = d.attribute;
+    rec.type = propertyTypeOf(d.type);
+    rec.reflect = d.reflect;
+    rec.controlled = d.controlled;
+    rec.null = d.null;
+    rec.collection = d.collection;
+    rec.json = d.json;
+    return rec;
+  }
 
   // DOMParser allowlist (blocklist regexes let `javascript:` variants through); `style` dropped (UI-redress), colour via safeColor.
   const SANITIZE_DROP = new Set(["script", "iframe", "object", "embed", "style", "link", "meta", "base", "form", "input", "button"]);
@@ -627,237 +1041,6 @@ function wcEmitOverlay(host, type, detail) {
     }
     host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
-const CONTOUR_MESSAGES = Object.freeze({
-  "accordion": "Accordion",
-  "action": "Action",
-  "add-color": "Add color",
-  "add-group": "Add group",
-  "add-rule": "Add rule",
-  "add-tag": "Add tag",
-  "affordance": "Affordance",
-  "aggregation": "Aggregation",
-  "alpha": "Alpha",
-  "animation-controls": "Animation controls",
-  "animation-controls-loop": "Animation controls, loop",
-  "apply": "Apply",
-  "archive": "Archive notification",
-  "axis": "Axis",
-  "back": "Back",
-  "basemap": "Basemap",
-  "breadcrumb": "Breadcrumb",
-  "brush-selection": "Brush selection",
-  "calendar": "Calendar",
-  "candidate": "{n} candidates",
-  "capacity": "Showing {shown} of {total}",
-  "category": "Category",
-  "cell": "Cell",
-  "chart": "Chart",
-  "chart-data": "Chart data",
-  "showing-sample": "Showing a sample",
-  "points": "points",
-  "checkbox": "Checkbox",
-  "class-breaks": "Class breaks",
-  "class-count": "Class count",
-  "classes": "Classes",
-  "classification": "Classification",
-  "classification-method": "Classification method",
-  "class-lower-bound": "Class lower bound",
-  "clear-all": "Clear all",
-  "clear": "Clear",
-  "close": "Close",
-  "cluster-list": "Clustered locations",
-  "code-sample": "Code sample",
-  "collapse": "Toggle panel",
-  "color-picker": "Color picker",
-  "colour-field": "Colour field",
-  "colour-for-class": "Colour for class",
-  "colour-for": "Colour for",
-  "columns": "Columns",
-  "command": "Command",
-  "command-palette": "Command palette",
-  "commands": "Commands",
-  "comparison-divider": "Comparison divider",
-  "complete": "Complete",
-  "conflict": "Conflict",
-  "connector": "Connector",
-  "context-menu": "Context menu",
-  "copied": "Copied!",
-  "copy-code": "Copy code",
-  "copy-command": "Copy command",
-  "copy-coordinate": "Copy coordinate",
-  "copy": "Copy",
-  "count": "Count",
-  "data-export": "Data export",
-  "data-grid": "Data grid",
-  "data-scope": "Data scope",
-  "data-table": "Data table",
-  "date-picker": "Date picker",
-  "default": "Default",
-  "delete": "Delete",
-  "demo": "Demo",
-  "diff": "Diff",
-  "dirty": "Unsaved",
-  "dismiss": "Dismiss",
-  "distance": "Distance",
-  "do-and-dont": "Do and don't",
-  "documentation-navigation": "Documentation navigation",
-  "domain": "Domain",
-  "done": "Done",
-  "donut-chart": "Donut chart",
-  "donut-glyph": "Donut glyph",
-  "down": "down",
-  "dropdown": "Dropdown",
-  "dropped": "{n} dropped",
-  "duplicate": "Duplicate",
-  "edit": "Edit",
-  "elevation-profile": "Elevation profile",
-  "empty": "Empty",
-  "error": "Could not load notifications",
-  "export": "Export",
-  "features": "features",
-  "field": "Field",
-  "file-rejected": "No files match the accepted types",
-  "filter": "Filter",
-  "filter-modes": "Filter modes",
-  "filter-pivot": "Filter pivot",
-  "flow-summary": "Flow summary",
-  "go-to-slide": "Go to slide",
-  "heatmap": "Heatmap",
-  "hide-legend": "Hide legend",
-  "hover-card": "Hover card",
-  "input": "Input",
-  "install-command": "Install command",
-  "invalid-fields": "invalid fields",
-  "is-null": "Is null",
-  "label": "Pull to refresh",
-  "layer": "layer",
-  "layer-panel": "Layer panel",
-  "layer-switch": "Layer switch",
-  "legend-items": "Legend items",
-  "legend": "Legend",
-  "legend-ramp": "Legend scale",
-  "level": "Level",
-  "live": "Live",
-  "load-error": "Failed to load changelog",
-  "loading": "Loading",
-  "loop": "Loop",
-  "main": "Main",
-  "map-area": "Map area",
-  "map-footer": "Map footer",
-  "map-scale": "Map scale",
-  "mean": "mean",
-  "measure": "Measure",
-  "median": "median",
-  "more-options": "More options",
-  "more": "Show more",
-  "move-rule": "Move rule",
-  "negate": "Negate",
-  "next-month": "Next month",
-  "next": "Next",
-  "next-slide": "Next slide",
-  "no-color": "No colour",
-  "no-matches": "No matches",
-  "notifications": "Notifications",
-  "of": "of",
-  "opacity-of": "Opacity of",
-  "opacity": "Opacity",
-  "open-calendar": "Open calendar",
-  "operator": "Operator",
-  "page": "Page",
-  "pagination": "Pagination",
-  "palette-editor": "Palette editor",
-  "palette": "Palette",
-  "pause": "Pause",
-  "pause-slides": "Pause automatic slides",
-  "pause-stream": "Pause stream",
-  "pick-color": "Pick color from screen",
-  "pick": "Pick",
-  "pivot": "Pivot table",
-  "pivot-table": "Pivot table data",
-  "placed": "{n} placed",
-  "playback-speed": "Playback speed",
-  "playhead": "Playhead",
-  "play": "Play",
-  "play-slides": "Play slides automatically",
-  "play-stream": "Play stream",
-  "popover": "Popover",
-  "preset": "Preset",
-  "prev": "Back",
-  "preview": "Preview",
-  "previous": "← Previous",
-  "previous-month": "Previous month",
-  "previous-slide": "Previous slide",
-  "profile": "Profile",
-  "projection-of": "Projection of",
-  "provenance": "Data provenance",
-  "purity-ring": "Purity ring",
-  "radio": "Radio",
-  "range": "Range",
-  "rating": "Rating",
-  "recent": "Recent",
-  "refreshing": "Refreshing…",
-  "refresh": "Refresh",
-  "remove-filter": "Remove filter",
-  "remove-group": "Remove group",
-  "remove": "Remove",
-  "remove-rule": "Remove rule",
-  "rename-layer": "Rename layer",
-  "rename": "Rename",
-  "render-error": "Component failed to render.",
-  "reorder": "Reorder",
-  "resize-handle": "Resize handle",
-  "resize-panels": "Resize panels",
-  "revert": "Revert",
-  "route": "Route",
-  "row": "Row",
-  "search-categories": "Search categories",
-  "search-commands": "Search commands",
-  "search": "Search",
-  "select-all-rows": "Select all rows",
-  "select-row": "Select row",
-  "select": "Select",
-  "select-visible-rows": "Select visible rows",
-  "series": "Series",
-  "show-legend": "Show legend",
-  "slide-controls": "Slide controls",
-  "source": "Source",
-  "sparkline-glyph": "Sparkline glyph",
-  "sparkline": "Sparkline",
-  "spatial-filter-modes": "Spatial filter modes",
-  "spatial-filter": "Spatial filter",
-  "split-divider": "Split divider",
-  "stacked-bar": "Stacked bar",
-  "stepper": "Stepper",
-  "step": "Step",
-  "streaming-chart": "Streaming chart",
-  "style-panel": "Style panel",
-  "style-switcher": "Style switcher",
-  "submit": "Submit",
-  "suggestions": "Suggestions",
-  "switch": "Switch",
-  "table-data": "Table data",
-  "tags-input": "Tags input",
-  "target": "target",
-  "textarea": "Textarea",
-  "time-picker": "Time picker",
-  "title": "Activity feed",
-  "toast-host": "Toast host",
-  "toggle-navigation": "Toggle navigation",
-  "toggle": "Toggle",
-  "tooltip": "Tooltip",
-  "tour": "Tour",
-  "tree-grid": "Tree grid",
-  "unit": "Unit",
-  "unnamed": "Saved view",
-  "unread": "Unread only",
-  "up": "up",
-  "validation-summary": "Please fix",
-  "value": "Value",
-  "version": "Version",
-  "virtual-list": "Virtual list",
-  "zoom-to": "Zoom to",
-  "zoom": "Zoom",
-});
 
   /**
    * Resolve a localised label for a host (R18-63). A consumer supplies a
@@ -2006,72 +2189,6 @@ function supportsUntilFound() {
     } catch (e) { return false; }
   }
 
-  // Value formatting: opt-in Intl formatting for kpi/stat/readout/coordinate. `format` is a preset or JSON of Intl options; `locale` defaults to runtime locale; returns raw value on failure.
-  /** Format a value with the component's supported Intl presets. */
-function formatValue(value, format, locale, unit) {
-    if (!format) return value;
-    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
-    // R34-59: a JSON format string is Intl options, so a consumer can name the
-    // calendar system, numbering system and time zone (DST is resolved by Intl
-    // for the named zone) rather than being stuck with the runtime defaults.
-    const jsonOpts = (() => { if (typeof format === "string" && format.trim()[0] === "{") { try { return JSON.parse(format); } catch (e) { return null; } } return null; })();
-    if (format === "date" || format === "time" || (jsonOpts && ("dateStyle" in jsonOpts || "timeStyle" in jsonOpts || "calendar" in jsonOpts || "timeZone" in jsonOpts))) {
-      try {
-        const opts = jsonOpts || (format === "time" ? { timeStyle: "short" } : undefined);
-        return new Intl.DateTimeFormat(loc, opts).format(new Date(value));
-      } catch (e) { return value; }
-    }
-    if (format === "relative") {
-      try {
-        const num = Number(value);
-        // Interpret the value as seconds from now unless it is an ISO date.
-        let seconds = num;
-        if (Number.isNaN(num)) {
-          const then = new Date(value).getTime();
-          if (Number.isFinite(then)) seconds = (then - Date.now()) / 1000;
-        }
-        const rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
-        if (Math.abs(seconds) < 60) return rtf.format(Math.round(seconds), "second");
-        if (Math.abs(seconds) < 3600) return rtf.format(Math.round(seconds / 60), "minute");
-        if (Math.abs(seconds) < 86400) return rtf.format(Math.round(seconds / 3600), "hour");
-        return rtf.format(Math.round(seconds / 86400), "day");
-      } catch (e) { return value; }
-    }
-    let opts = {};
-    if (format === "currency") opts = { style: "currency", currency: "USD" };
-    else if (format === "percent") opts = { style: "percent" };
-    else if (format === "compact") opts = { notation: "compact" };
-    else if (format === "unit") opts = { style: "unit", unit: unit || "meter" };
-    else if (format !== "number") {
-      try { opts = JSON.parse(format); } catch (e) { return value; }
-    }
-    try { return new Intl.NumberFormat(loc, opts).format(Number(value)); }
-    catch (e) { return value; }
-  }
-
-  /**
-   * R34-59: the locale's first day of the week (0=Sunday … 6=Saturday), for a
-   * calendar or date grid that must not assume Sunday. Uses `Intl.Locale`
-   * `weekInfo`/`firstDay` where the platform exposes it, else a small region
-   * table, else 0. DST and calendar-system edges are Intl's job; this is only
-   * the week-start seam a grid needs.
-   */
-function weekStart(locale) {
-    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
-    try {
-      const info = new Intl.Locale(loc).weekInfo || new Intl.Locale(loc).getWeekInfo?.();
-      if (info && typeof info.firstDay === "number") return info.firstDay % 7;
-      const fd = new Intl.Locale(loc).firstDay;
-      if (typeof fd === "number") return fd % 7;
-    } catch (e) { /* older platform without weekInfo */ }
-    // Region fallback: most of the world starts Monday (1); the US/Canada/JP
-    // start Sunday (0); much of the Middle East starts Saturday (6).
-    const region = (() => { try { return new Intl.Locale(loc).region; } catch (e) { return ""; } })();
-    if (/^(US|CA|JP|IL|MO|PH|IN|TW|HK|KR|ZA|NG|KE|GH|ET|UG|TZ|ZW|ZM|MW|NA|BW|LS|SZ|SS|SD|MU|SC|AO|MZ|CV|ST|GW|GQ|GA|CF|TD|CD|CG|CM|CI|BJ|BF|ML|NE|SN|TG|LR|SL|GM|GN|GW|MR|DJ|SO|ER|BI|RW|AF|IR|SY|IQ|JO|LB|PS|YE|OM|AE|QA|BH|KW|SA|EG|LY|TN|DZ|MA|EH|SU|NP|BD|PK|MM|LA|KH|TH|VN|MY|SG|BN|TL|PG|FJ|SB|VU|WS|TO|KI|TV|NR|MH|FM|PW|CL|PE|CO|VE|EC|GY|SR|PY|UY|BO|AR|CR|DO|GT|HN|NI|PA|SV|BZ|JM|TT|GD|LC|VC|BB|BS|KN|DM|AG|AW|CW|SX|BQ|AI|GP|MQ|MS|KY|TC|VG|PR|VI|GU|AS|MP|UM|FK|GS|IO|TF|HM|NF|CX|CC|AQ|BV|HK|MO|TW|KR|KP|JP)$/.test(region)) return 0;
-    if (/^(IL|IR|AF|BD|PK|MM|NP|BT|MV|SD|DJ|SO|YE|OM|QA|BH|KW|AE|SA|JO|LB|SY|IQ|PS|EG|LY|TN|DZ|MA|EH)$/.test(region)) return 6;
-    return 1;
-  }
-
   // Shared keyboard navigation for roving-tabindex patterns. Options: { wrap=true, enter=true, homeEnd=false, onKey(key,idx,item)→truthy prevents default, onNavigate(newIdx), rtl (defaults to dir attr) }.
   /** Navigate a roving-tabindex group with arrow keys, Home/End, Enter/Space. */
 function navKey(e, items, { wrap = true, enter = true, homeEnd = false, onKey, onNavigate, rtl } = {}) {
@@ -2110,114 +2227,7 @@ function isRtl(el) {
     catch (e) { return false; }
   }
 
-  // Spatial maths (BY-23): pure functions on the host's own attributes.
-  // Haversine distance in meters between two lat/lon points.
-  /** Return the great-circle distance between two latitude/longitude points. */
-function haversine(lat1, lon1, lat2, lon2) {
-    const R = 6371000;
-    const toRad = (d) => d * Math.PI / 180;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(a));
-  }
-  // Bearing in degrees (clockwise from north) from point 1 to point 2.
-  /** Return the initial bearing from one latitude/longitude point to another. */
-function bearing(lat1, lon1, lat2, lon2) {
-    const toRad = (d) => d * Math.PI / 180;
-    const toDeg = (r) => r * 180 / Math.PI;
-    const dLon = toRad(lon2 - lon1);
-    const y = Math.sin(dLon) * Math.cos(toRad(lat2));
-    const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
-    return (toDeg(Math.atan2(y, x)) + 360) % 360;
-  }
-  // Mercator resolution (meters per pixel) at a given latitude and zoom.
-  /** The latitude Web Mercator can represent; beyond it the projection diverges. */
-const MERCATOR_MAX_LAT = 85.05112878;
 
-  /** Clamp a latitude into the Mercator domain; NaN when the input is not a number. */
-function clampLat(lat) {
-    const v = Number(lat);
-    if (!Number.isFinite(v)) return NaN;
-    return Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, v));
-  }
-
-  /** Wrap a longitude into [-180, 180). NaN when the input is not a number. */
-function normaliseLng(lng) {
-    const v = Number(lng);
-    if (!Number.isFinite(v)) return NaN;
-    return ((((v + 180) % 360) + 360) % 360) - 180;
-  }
-
-  /**
-   * Normalise a west/south/east/north box. A box that crosses the antimeridian
-   * arrives as `west > east` (MapLibre reports 170 → -170 that way), which makes
-   * `east - west` negative and hides the crossing. The returned box is unwrapped
-   * — `east` continues past 180 — and says so, so a span is always positive and
-   * a consumer that needs the engine's own numbers can subtract 360 from `east`
-   * when `crossesAntimeridian` is true.
-   */
-function unwrapBounds(bounds) {
-    const b = bounds || {};
-    const west = normaliseLng(b.west);
-    const eastRaw = normaliseLng(b.east);
-    const crossesAntimeridian = Number.isFinite(west) && Number.isFinite(eastRaw) && west > eastRaw;
-    return {
-      west,
-      south: clampLat(b.south),
-      east: crossesAntimeridian ? eastRaw + 360 : eastRaw,
-      north: clampLat(b.north),
-      crossesAntimeridian,
-    };
-  }
-
-  /** Return meters per pixel for Web Mercator at a latitude and zoom level. */
-function mercatorResolution(lat, zoom) {
-    // Beyond ±85.05112878° the projection is undefined and cos() collapses
-    // toward zero (resolution 6e-17 at the pole instead of a finite number).
-    const phi = clampLat(lat);
-    if (!Number.isFinite(phi)) return NaN;
-    return 156543.03392 * Math.cos(phi * Math.PI / 180) / Math.pow(2, zoom);
-  }
-
-  // Event vocabulary is static, so publish once here (frozen) rather than per-registration; any import path reaching core.mjs exposes it.
-  if (typeof window !== "undefined") {
-    window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
-    window.ContourMessages = Object.freeze(CONTOUR_MESSAGES);
-  }
-
-  /** R37-127: read URL hash state into a plain object. */
-function readUrlState() {
-    const out = {};
-    try {
-      if (typeof location === "undefined" || !location.hash) return out;
-      const hash = String(location.hash).replace(/^#/, "");
-      if (!hash || !hash.includes("=")) return out;
-      const params = new URLSearchParams(hash);
-      for (const [k, v] of params) out[k] = v;
-    } catch (e) { /* no location / malformed */ }
-    return out;
-  }
-
-  /** R37-127: merge patch into URL hash params via replaceState. */
-function writeUrlState(patch) {
-    try {
-      if (typeof location === "undefined" || typeof history === "undefined" || typeof history.replaceState !== "function") return;
-      const hash = String(location.hash || "").replace(/^#/, "");
-      if (hash && !hash.includes("=")) return; // anchor links win
-      const params = new URLSearchParams(hash.includes("=") ? hash : "");
-      if (patch && typeof patch === "object") {
-        for (const k of Object.keys(patch)) {
-          const v = patch[k];
-          if (v === null || v === undefined) params.delete(k);
-          else params.set(k, String(v));
-        }
-      }
-      const newHash = params.toString();
-      const url = (location.pathname || "") + (location.search || "") + (newHash ? "#" + newHash : "");
-      history.replaceState(null, "", url);
-    } catch (e) { /* no history API */ }
-  }
 
 /* CONTOUR — SVG geometry helpers: pure path generators, zero dependencies. */
 "use strict";
@@ -4335,7 +4345,9 @@ function wireDocumentLifetime() {
   window.addEventListener("pagehide", dropAll);
   window.addEventListener("pageshow", (e) => { if (e.persisted) dropAll(); });
 }
-wireDocumentLifetime();
+// No top-level call: states.mjs must stay side-effect-free for tree-shaking.
+// loadRemote() wires this on first use — the only path that populates the
+// inflight/cache/circuit maps the policy drops.
 
 function setStatus(host, status) {
   host._remoteStatus = status;
@@ -4387,6 +4399,7 @@ function leaveRequest(host) {
  */
 /** Load remote data for the given fields on a host. */
 function loadRemote(host, fields) {
+  wireDocumentLifetime();
   const src = host.getAttribute("src");
   if (!src) {
     leaveRequest(host);
@@ -7160,7 +7173,6 @@ if (typeof document !== "undefined") {
 
 
 
-
 /**
  * Readout: web component wrapper.
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
@@ -7434,8 +7446,6 @@ class ContourKpi extends ContourBase {
     }
   }
 define("contour-kpi", ContourKpi);
-
-
 
 
 
@@ -8227,268 +8237,6 @@ class ContourColumnPicker extends ContourBase {
   }
   define("contour-column-picker", ContourColumnPicker);
 
-
-
-
-
-const STREAM_BUFFER_MAX = 600;
-const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
-  if (!Array.isArray(arr) || arr.length <= max) return arr;
-  // R32-12: a numeric series is reduced with extrema-preserving buckets, so a
-  // short spike survives the 600-point cap instead of being stepped over by a
-  // fixed stride. Non-numeric payloads (histogram bins) keep the stride.
-  if (arr.every((v) => typeof v === "number" && Number.isFinite(v))) return decimateMinMax(arr, max);
-  const step = Math.ceil(arr.length / max);
-  const out = [];
-  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
-  const last = arr[arr.length - 1];
-  if (out[out.length - 1] !== last) out.push(last);
-  return out;
-};
-
-// R37-031: canvas renderer for large chart series. SVG DOM marks cap out
-// around 10–50k nodes, so line/scatter/area marks switch to a single
-// <canvas> overlay when the total rendered points across those series
-// exceeds this threshold under renderer="auto" (the default). Bar, band
-// and donut series stay SVG: they are few-mark encodings. Axes, grid,
-// legend, tooltip and the data table are untouched.
-const CANVAS_RENDERER_THRESHOLD = 5000;
-
-/** True for series whose marks the canvas overlay can draw. */
-function isCanvasMarkSeries(s) {
-  if (!s || typeof s !== "object" || !Array.isArray(s.values)) return false;
-  if (s.type === "donut" || s.type === "bar" || s.type === "histogram" || s.type === "band" || s.type === "stacked") return false;
-  if (s.type === "scatter" || s.type === "line" || s.type === "area" || s.style === "area") return true;
-  return !s.type; // untyped structured series take the line branch
-}
-
-/** Total rendered points across the canvas-eligible series in `parsed`. */
-function canvasMarkPointTotal(parsed) {
-  if (!Array.isArray(parsed)) return 0;
-  return parsed.reduce((sum, s) => sum + (isCanvasMarkSeries(s) ? s.values.length : 0), 0);
-}
-
-/**
- * Resolve the `renderer` attribute to the paint route actually used.
- * "canvas"/"svg" are honoured verbatim; "auto" (and any malformed or
- * empty value) falls back to the threshold rule.
- */
-function resolveChartRenderer(rawRenderer, totalPoints) {
-  const v = rawRenderer == null ? "" : String(rawRenderer).trim().toLowerCase();
-  if (v === "canvas") return "canvas";
-  if (v === "svg") return "svg";
-  return (Number(totalPoints) || 0) > CANVAS_RENDERER_THRESHOLD ? "canvas" : "svg";
-}
-
-// Precompute one canvas-eligible series in the SVG viewBox space
-// (300×120) so a resize or cursor move can repaint without re-deriving
-// domains. `seq` keeps the per-datum slot (null = gap) for line/area;
-// `cursorPoints` is the valid-point ordinal list the keyboard cursor
-// walks — the data-index model, with no DOM marks to query.
-function buildCanvasSeriesModel(s, seriesIndex, colorCss) {
-  if (s.type === "scatter") {
-    const pts = [];
-    (Array.isArray(s.values) ? s.values : []).forEach((v, dataIndex) => {
-      if (isMissing(v)) return;
-      const p = Array.isArray(v) ? { x: Number(v[0]) || 0, y: Number(v[1]) || 0 } : { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
-      pts.push({ ...p, dataIndex });
-    });
-    // Loop, not Math.min.apply: the canvas route exists for series too
-    // large for argument-spread domain maths.
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const p of pts) {
-      if (p.x < minX) minX = p.x;
-      if (p.x > maxX) maxX = p.x;
-      if (p.y < minY) minY = p.y;
-      if (p.y > maxY) maxY = p.y;
-    }
-    if (!pts.length) { minX = 0; maxX = 1; minY = 0; maxY = 1; }
-    const xRange = (maxX - minX) || 1;
-    const yRange = (maxY - minY) || 1;
-    const cursorPoints = pts.map((p) => ({
-      x: ((p.x - minX) / xRange) * 300,
-      y: 120 - ((p.y - minY) / yRange) * 120,
-      dataIndex: p.dataIndex,
-      title: p.x + ", " + p.y,
-    }));
-    return { kind: "scatter", seriesIndex, colorCss, seq: cursorPoints, cursorPoints };
-  }
-  const isArea = s.type === "area" || s.style === "area";
-  const vals = Array.isArray(s.values) ? s.values : [];
-  const finiteVals = vals.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
-  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
-  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
-  const rng = (mx - mn) || 1;
-  const vlen = vals.length || 1;
-  const seq = vals.map((v, pi) => {
-    if (isMissing(v)) return null;
-    const num = Number(v);
-    if (!Number.isFinite(num)) return null;
-    return { x: (pi / Math.max(1, vlen - 1)) * 300, y: 120 - ((num - mn) / rng) * 120, dataIndex: pi, title: String(v) };
-  });
-  return { kind: isArea ? "area" : "line", seriesIndex, colorCss, seq, cursorPoints: seq.filter(Boolean) };
-}
-
-// R37-074: worker-based chart data aggregation
-// Threshold: total points across series > 20000 triggers worker aggregation
-const WORKER_AGGREGATION_THRESHOLD = 20000;
-// Target bucket count for worker aggregation (peak-preserving min/max per bucket)
-const WORKER_BUCKET_COUNT = 1000;
-
-/**
- * Peak-preserving binning for a numeric series.
- * Partitions the series into `bucketCount` buckets and preserves the min and max
- * value from each bucket (by index order), plus the endpoints.
- * Returns the decimated values array.
- *
- * @param {number[]} values - Finite numbers in plot order
- * @param {number} bucketCount - Target number of buckets (>= 2)
- * @returns {number[]} Decimated values preserving peaks/troughs
- */
-function binPeakPreserving(values, bucketCount) {
-  if (!Array.isArray(values)) return [];
-  const n = values.length;
-  if (n <= bucketCount) return values.slice();
-  if (bucketCount < 2) {
-    const step = Math.ceil(n / Math.max(1, bucketCount));
-    const out = [];
-    for (let i = 0; i < n; i += step) out.push(values[i]);
-    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
-    return out;
-  }
-  // Reserve two endpoints; remaining budget split across buckets (2 points each: min + max)
-  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
-  const picked = new Set([0, n - 1]);
-  for (let b = 0; b < buckets; b++) {
-    const start = Math.floor((b * (n - 2)) / buckets) + 1;
-    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
-    if (end <= start) continue;
-    let lo = start, hi = start;
-    for (let i = start + 1; i < end; i++) {
-      if (values[i] < values[lo]) lo = i;
-      if (values[i] > values[hi]) hi = i;
-    }
-    picked.add(lo);
-    picked.add(hi);
-  }
-  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
-}
-
-/**
- * Compute a fingerprint for a dataset to detect material changes.
- * Hashes series attribute hashes and lengths.
- *
- * @param {Array} parsedSeries - Parsed series array
- * @returns {string} Fingerprint string
- */
-function datasetFingerprint(parsedSeries) {
-  if (!Array.isArray(parsedSeries)) return "";
-  return parsedSeries.map(s => {
-    const vals = Array.isArray(s.values) ? s.values : [];
-    const len = vals.length;
-    // Simple hash of first, middle, last values + length
-    let h = len;
-    if (len > 0) {
-      h += vals[0] * 31;
-      h += vals[Math.floor(len / 2)] * 31 * 31;
-      h += vals[len - 1] * 31 * 31 * 31;
-    }
-    return String(h);
-  }).join("|");
-}
-
-// Inline worker source as template string (created lazily via Blob URL)
-const WORKER_SOURCE = `
-self.onmessage = function(e) {
-  const { series, bucketCount } = e.data;
-  if (!Array.isArray(series)) return;
-  const result = series.map(s => {
-    const vals = Array.isArray(s.values) ? s.values : [];
-    const finite = vals.filter(v => typeof v === 'number' && isFinite(v));
-    if (finite.length <= bucketCount) return { values: finite, decimated: false };
-    const decimated = binPeakPreserving(finite, bucketCount);
-    return { values: decimated, decimated: true, originalLength: finite.length };
-  });
-  self.postMessage({ series: result });
-};
-
-function binPeakPreserving(values, bucketCount) {
-  const n = values.length;
-  if (n <= bucketCount) return values.slice();
-  if (bucketCount < 2) {
-    const step = Math.ceil(n / Math.max(1, bucketCount));
-    const out = [];
-    for (let i = 0; i < n; i += step) out.push(values[i]);
-    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
-    return out;
-  }
-  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
-  const picked = new Set([0, n - 1]);
-  for (let b = 0; b < buckets; b++) {
-    const start = Math.floor((b * (n - 2)) / buckets) + 1;
-    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1;
-    if (end <= start) continue;
-    let lo = start, hi = start;
-    for (let i = start + 1; i < end; i++) {
-      if (values[i] < values[lo]) lo = i;
-      if (values[i] > values[hi]) hi = i;
-    }
-    picked.add(lo);
-    picked.add(hi);
-  }
-  return [...picked].sort((a, b) => a - b).map(i => values[i]);
-}
-`;
-
-/* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
-const patchChildren = (parent, src) => {
-  const newNodes = Array.from(src.childNodes);
-  const oldNodes = Array.from(parent.childNodes);
-  const n = Math.max(newNodes.length, oldNodes.length);
-  for (let i = 0; i < n; i++) {
-    const oldN = oldNodes[i];
-    const newN = newNodes[i];
-    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
-    if (!newN) { parent.removeChild(oldN); continue; }
-    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
-      for (const a of Array.from(oldN.attributes)) {
-        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
-      }
-      for (const a of Array.from(newN.attributes)) {
-        const v = newN.getAttribute(a.name);
-        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
-      }
-      patchChildren(oldN, newN);
-    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
-      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
-    } else {
-      parent.replaceChild(newN, oldN);
-    }
-  }
-};
-/**
- * Coerce a histogram bin into the published shape.
- *
- * A bin may arrive from the author (`series[].bins`) or be pushed by a binder
- * (`chart.bins = …`). Both go through here so `bins` reads back the same way
- * whichever door it came through, and a malformed entry is dropped rather than
- * rendered as NaN geometry.
- */
-const normalizeChartBin = (bin) => {
-  if (!bin || typeof bin !== "object") return null;
-  const x0 = Number(bin.x0);
-  const x1 = Number(bin.x1);
-  const count = Number(bin.count);
-  if (!Number.isFinite(x0) || !Number.isFinite(x1) || !Number.isFinite(count)) return null;
-  const out = { x0, x1, count };
-  const normalized = Number(bin.normalized);
-  if (Number.isFinite(normalized)) out.normalized = normalized;
-  // U-1: a bin may carry its own colour (a value-range ramp). safeColor guards
-  // injection; an invalid colour is dropped rather than rendered as a raw string.
-  const color = safeColor(bin.color);
-  if (color) out.color = color;
-  return out;
-};
 
 /**
  * Chart: web component wrapper.
@@ -10550,6 +10298,11 @@ svg.setAttribute("role", "group");
     }
   }
   define("contour-chart", ContourChart);
+
+
+
+
+
 /**
  * Comparison: web component wrapper.
  * Attributes: `divider`, `value`, `before`, `after`.
@@ -11012,7 +10765,266 @@ class ContourSmallMultiples extends ContourBase {
   }
   define("contour-small-multiples", ContourSmallMultiples);
 
+const STREAM_BUFFER_MAX = 600;
+const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
+  if (!Array.isArray(arr) || arr.length <= max) return arr;
+  // R32-12: a numeric series is reduced with extrema-preserving buckets, so a
+  // short spike survives the 600-point cap instead of being stepped over by a
+  // fixed stride. Non-numeric payloads (histogram bins) keep the stride.
+  if (arr.every((v) => typeof v === "number" && Number.isFinite(v))) return decimateMinMax(arr, max);
+  const step = Math.ceil(arr.length / max);
+  const out = [];
+  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
+  const last = arr[arr.length - 1];
+  if (out[out.length - 1] !== last) out.push(last);
+  return out;
+};
 
+
+// R37-031: canvas renderer for large chart series. SVG DOM marks cap out
+// around 10–50k nodes, so line/scatter/area marks switch to a single
+// <canvas> overlay when the total rendered points across those series
+// exceeds this threshold under renderer="auto" (the default). Bar, band
+// and donut series stay SVG: they are few-mark encodings. Axes, grid,
+// legend, tooltip and the data table are untouched.
+const CANVAS_RENDERER_THRESHOLD = 5000;
+
+/** True for series whose marks the canvas overlay can draw. */
+function isCanvasMarkSeries(s) {
+  if (!s || typeof s !== "object" || !Array.isArray(s.values)) return false;
+  if (s.type === "donut" || s.type === "bar" || s.type === "histogram" || s.type === "band" || s.type === "stacked") return false;
+  if (s.type === "scatter" || s.type === "line" || s.type === "area" || s.style === "area") return true;
+  return !s.type; // untyped structured series take the line branch
+}
+
+/** Total rendered points across the canvas-eligible series in `parsed`. */
+function canvasMarkPointTotal(parsed) {
+  if (!Array.isArray(parsed)) return 0;
+  return parsed.reduce((sum, s) => sum + (isCanvasMarkSeries(s) ? s.values.length : 0), 0);
+}
+
+/**
+ * Resolve the `renderer` attribute to the paint route actually used.
+ * "canvas"/"svg" are honoured verbatim; "auto" (and any malformed or
+ * empty value) falls back to the threshold rule.
+ */
+function resolveChartRenderer(rawRenderer, totalPoints) {
+  const v = rawRenderer == null ? "" : String(rawRenderer).trim().toLowerCase();
+  if (v === "canvas") return "canvas";
+  if (v === "svg") return "svg";
+  return (Number(totalPoints) || 0) > CANVAS_RENDERER_THRESHOLD ? "canvas" : "svg";
+}
+
+// Precompute one canvas-eligible series in the SVG viewBox space
+// (300×120) so a resize or cursor move can repaint without re-deriving
+// domains. `seq` keeps the per-datum slot (null = gap) for line/area;
+// `cursorPoints` is the valid-point ordinal list the keyboard cursor
+// walks — the data-index model, with no DOM marks to query.
+function buildCanvasSeriesModel(s, seriesIndex, colorCss) {
+  if (s.type === "scatter") {
+    const pts = [];
+    (Array.isArray(s.values) ? s.values : []).forEach((v, dataIndex) => {
+      if (isMissing(v)) return;
+      const p = Array.isArray(v) ? { x: Number(v[0]) || 0, y: Number(v[1]) || 0 } : { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+      pts.push({ ...p, dataIndex });
+    });
+    // Loop, not Math.min.apply: the canvas route exists for series too
+    // large for argument-spread domain maths.
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of pts) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    if (!pts.length) { minX = 0; maxX = 1; minY = 0; maxY = 1; }
+    const xRange = (maxX - minX) || 1;
+    const yRange = (maxY - minY) || 1;
+    const cursorPoints = pts.map((p) => ({
+      x: ((p.x - minX) / xRange) * 300,
+      y: 120 - ((p.y - minY) / yRange) * 120,
+      dataIndex: p.dataIndex,
+      title: p.x + ", " + p.y,
+    }));
+    return { kind: "scatter", seriesIndex, colorCss, seq: cursorPoints, cursorPoints };
+  }
+  const isArea = s.type === "area" || s.style === "area";
+  const vals = Array.isArray(s.values) ? s.values : [];
+  const finiteVals = vals.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
+  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
+  const rng = (mx - mn) || 1;
+  const vlen = vals.length || 1;
+  const seq = vals.map((v, pi) => {
+    if (isMissing(v)) return null;
+    const num = Number(v);
+    if (!Number.isFinite(num)) return null;
+    return { x: (pi / Math.max(1, vlen - 1)) * 300, y: 120 - ((num - mn) / rng) * 120, dataIndex: pi, title: String(v) };
+  });
+  return { kind: isArea ? "area" : "line", seriesIndex, colorCss, seq, cursorPoints: seq.filter(Boolean) };
+}
+
+// R37-074: worker-based chart data aggregation
+// Threshold: total points across series > 20000 triggers worker aggregation
+const WORKER_AGGREGATION_THRESHOLD = 20000;
+// Target bucket count for worker aggregation (peak-preserving min/max per bucket)
+const WORKER_BUCKET_COUNT = 1000;
+
+/**
+ * Peak-preserving binning for a numeric series.
+ * Partitions the series into `bucketCount` buckets and preserves the min and max
+ * value from each bucket (by index order), plus the endpoints.
+ * Returns the decimated values array.
+ *
+ * @param {number[]} values - Finite numbers in plot order
+ * @param {number} bucketCount - Target number of buckets (>= 2)
+ * @returns {number[]} Decimated values preserving peaks/troughs
+ */
+function binPeakPreserving(values, bucketCount) {
+  if (!Array.isArray(values)) return [];
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  // Reserve two endpoints; remaining budget split across buckets (2 points each: min + max)
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
+}
+
+/**
+ * Compute a fingerprint for a dataset to detect material changes.
+ * Hashes series attribute hashes and lengths.
+ *
+ * @param {Array} parsedSeries - Parsed series array
+ * @returns {string} Fingerprint string
+ */
+function datasetFingerprint(parsedSeries) {
+  if (!Array.isArray(parsedSeries)) return "";
+  return parsedSeries.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const len = vals.length;
+    // Simple hash of first, middle, last values + length
+    let h = len;
+    if (len > 0) {
+      h += vals[0] * 31;
+      h += vals[Math.floor(len / 2)] * 31 * 31;
+      h += vals[len - 1] * 31 * 31 * 31;
+    }
+    return String(h);
+  }).join("|");
+}
+
+// Inline worker source as template string (created lazily via Blob URL)
+const WORKER_SOURCE = `
+self.onmessage = function(e) {
+  const { series, bucketCount } = e.data;
+  if (!Array.isArray(series)) return;
+  const result = series.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const finite = vals.filter(v => typeof v === 'number' && isFinite(v));
+    if (finite.length <= bucketCount) return { values: finite, decimated: false };
+    const decimated = binPeakPreserving(finite, bucketCount);
+    return { values: decimated, decimated: true, originalLength: finite.length };
+  });
+  self.postMessage({ series: result });
+};
+
+function binPeakPreserving(values, bucketCount) {
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1;
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map(i => values[i]);
+}
+`;
+
+
+/* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
+const patchChildren = (parent, src) => {
+  const newNodes = Array.from(src.childNodes);
+  const oldNodes = Array.from(parent.childNodes);
+  const n = Math.max(newNodes.length, oldNodes.length);
+  for (let i = 0; i < n; i++) {
+    const oldN = oldNodes[i];
+    const newN = newNodes[i];
+    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
+    if (!newN) { parent.removeChild(oldN); continue; }
+    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
+      for (const a of Array.from(oldN.attributes)) {
+        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
+      }
+      for (const a of Array.from(newN.attributes)) {
+        const v = newN.getAttribute(a.name);
+        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
+      }
+      patchChildren(oldN, newN);
+    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
+      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
+    } else {
+      parent.replaceChild(newN, oldN);
+    }
+  }
+};
+/**
+ * Coerce a histogram bin into the published shape.
+ *
+ * A bin may arrive from the author (`series[].bins`) or be pushed by a binder
+ * (`chart.bins = …`). Both go through here so `bins` reads back the same way
+ * whichever door it came through, and a malformed entry is dropped rather than
+ * rendered as NaN geometry.
+ */
+const normalizeChartBin = (bin) => {
+  if (!bin || typeof bin !== "object") return null;
+  const x0 = Number(bin.x0);
+  const x1 = Number(bin.x1);
+  const count = Number(bin.count);
+  if (!Number.isFinite(x0) || !Number.isFinite(x1) || !Number.isFinite(count)) return null;
+  const out = { x0, x1, count };
+  const normalized = Number(bin.normalized);
+  if (Number.isFinite(normalized)) out.normalized = normalized;
+  // U-1: a bin may carry its own colour (a value-range ramp). safeColor guards
+  // injection; an invalid colour is dropped rather than rendered as a raw string.
+  const color = safeColor(bin.color);
+  if (color) out.color = color;
+  return out;
+};
 
 
 
@@ -11932,7 +11944,6 @@ class ContourCategory extends ContourBase {
     }
   }
 define("contour-category", ContourCategory);
-
 
 
 
@@ -13142,8 +13153,6 @@ class ContourSelectionGroup extends ContourBase {
 
 
 
-
-
 /**
  * Legend: web component wrapper.
  * Attributes: `title`, `ramp`, `scale`, `items`, `method`, `norm`, `selectable`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `glyphs`, `thresholds`, `breaks`, `no-data-color`, `size`, `table`, `classification`, `audit`, `continuous`, `ends`, `caption`.
@@ -13641,7 +13650,6 @@ class ContourLegend extends ContourBase {
     }
   }
 define("contour-legend", ContourLegend);
-
 
 
 
@@ -14375,9 +14383,6 @@ class ContourContourPlot extends ContourBase {
 define("contour-contour-plot", ContourContourPlot);
 
 
-
-
-
 /**
  * Error Boundary: web component wrapper.
  * Attributes: `fallback`, `error`.
@@ -14923,7 +14928,6 @@ class ContourQueryBuilder extends ContourBase {
   }
 }
 define("contour-query-builder", ContourQueryBuilder);
-
 
 
 
@@ -17512,8 +17516,6 @@ class ContourForm extends ContourBase {
   define("contour-form", ContourForm);
 
 
-
-
   /**
  * Range: a native `<input type=range>` wrapper with optional dual-handle range
  * mode (`range`, `low`, `high`) and a sparkline canvas (`sparkline`). Form
@@ -18213,8 +18215,6 @@ class ContourSelect extends ContourBase {
   define("contour-select", ContourSelect);
 
 
-
-
 /**
  * Version: a `<select>` of version options from a JSON `options` attribute,
  * with `selected` support per option. Form associated; emits `contour:change`.
@@ -18517,7 +18517,6 @@ class ContourInputGroup extends ContourBase {
     }
   }
   define("contour-input-group", ContourInputGroup);
-
 
 
 
@@ -20018,8 +20017,6 @@ class ContourAnalysisStack extends ContourBase {
 define("contour-analysis-stack", ContourAnalysisStack);
 
 
-
-
 // R31-154: the layer-type vocabulary. A map layer is a shape first, a colour
 // second; these are the shapes a swatch can draw (`.c-swatch--<shape>`).
 const SHAPES = new Set(["point", "line", "polygon", "raster", "heatmap", "symbol"]);
@@ -20075,6 +20072,9 @@ function wireMapItems(host, itemSelector, tooltipClass) {
     }
   });
 }
+
+
+
 
 class ContourMinimap extends ContourBase {
     static get observed() { return ["label", "viewport", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
@@ -20868,6 +20868,11 @@ class ContourTimeSlider extends ContourBase {
     }
   }
   define("contour-temporal-deck", ContourTemporalDeck);
+
+
+
+
+
 /**
  * Hexbin: a grid of hexagonal value bins for density. Each cell is a square
  * clipped to a hexagon by `.c-hexbin__cell`; this is a compact density table,
@@ -21454,6 +21459,8 @@ class ContourBasemapSwitcher extends ContourBase {
     }
   }
   define("contour-basemap-switcher", ContourBasemapSwitcher);
+
+
 class ContourMapSlot extends ContourBase {
     static get observed() { return ["attribution", "scale", "chrome"]; }
     static get properties() { return { attribution: { attribute: "attribution" }, scale: { attribute: "scale" }, chrome: { attribute: "chrome" } }; }
@@ -22081,6 +22088,10 @@ class ContourMapArea extends ContourBase {
       }
     }
   define("contour-map-area", ContourMapArea);
+
+
+
+
 class ContourMapPanel extends ContourBase {
     static get observed() { return ["title", "data-snap"]; }
     static get properties() { return { title: { attribute: "title" } }; }
@@ -22277,6 +22288,9 @@ class ContourSplitMap extends ContourBase {
     }
   }
   define("contour-split-map", ContourSplitMap);
+
+
+
 // R31-131: a collapsible map overlay legend. Composes a legend list + a
 // toggle head; the engine owns the layers, the legend only shows their names.
 // U6: `ramp` (a colour/token, or a JSON array of colour stops) draws a value
@@ -22969,6 +22983,15 @@ class ContourMapLegend extends ContourBase {
     }
   }
   define("contour-isoline-field", ContourIsolineField);
+
+// Barrel: the map family split into per-concern fragments (map-controls,
+// map-layers, map-area, map-shell, map-legend over map-shared helpers).
+// Importing this registers every map element; import a fragment directly
+// to register only its concern.
+
+
+
+
 
 class ContourResizeObserver extends ContourBase {
     static get observed() { return ["debounce"]; }
@@ -24131,8 +24154,6 @@ class ContourTocFull extends ContourBase {
     }
   }
 define("contour-toc", ContourTocFull);
-
-
 
 
 class ContourHeader extends ContourBase {
@@ -26559,8 +26580,6 @@ class ContourBadgeOverflow extends ContourBase {
   define("contour-badge-overflow", ContourBadgeOverflow);
 
 
-
-
 /**
  * Tooltip: a popover-triggered tooltip with anchor association, delay, and
  * viewport flip.
@@ -27032,7 +27051,6 @@ class ContourPullToRefresh extends ContourBase {
 
 
 
-
 // Top-layer menu escapes ancestor overflow clips and stacking contexts; popover="manual" keeps dismiss in-component.
 function menuPopoverCapable(el) {
   return !!el && typeof el.showPopover === "function" && typeof el.hidePopover === "function";
@@ -27335,7 +27353,6 @@ class ContourSplitButton extends ContourBase {
     }
   }
   define("contour-split-button", ContourSplitButton);
-
 
 
 
@@ -28342,6 +28359,8 @@ class ContourStylePanel extends ContourBase {
     }
   }
   define("contour-style-panel", ContourStylePanel);
+
+
 /**
  * Popover: web component wrapper.
  * Attributes: `title`, `content`.
@@ -28789,6 +28808,9 @@ class ContourFab extends ContourBase {
     }
   }
   define("contour-fab", ContourFab);
+
+
+
 /**
  * Command Palette: web component wrapper.
  * Attributes: `open`, `items`.
@@ -29420,8 +29442,6 @@ class ContourTour extends ContourBase {
   define("contour-tour", ContourTour);
 
 
-
-
 /**
  * Responsive Content: web component wrapper.
  * Attributes: `breakpoint`.
@@ -29721,6 +29741,8 @@ class ContourShortcut extends ContourBase {
     }
   }
   define("contour-shortcut", ContourShortcut);
+
+
 /**
  * Date Picker: web component wrapper.
  * Attributes: `value`, `range`, `range-start`, `range-end`, `label`, `disabled`, `error`, `help`, `time`, `min`, `max`, `locale`.
@@ -30389,6 +30411,8 @@ class ContourColorPicker extends ContourBase {
   }
   define("contour-color-picker", ContourColorPicker);
 
+
+
 /**
  * Number Field: web component wrapper.
  * Attributes: `value`, `min`, `max`, `step`, `label`, `disabled`, `error`, `help`.
@@ -31055,8 +31079,6 @@ class ContourCalendar extends ContourBase {
   define("contour-calendar", ContourCalendar);
 
 
-
-
 /**
  * Notification Center: web component wrapper.
  * Attributes: `count`, `items`, `color`.
@@ -31364,6 +31386,8 @@ class ContourStepper extends ContourBase {
     }
   }
   define("contour-stepper", ContourStepper);
+
+
 
 /**
  * Virtual List: web component wrapper.
@@ -32120,6 +32144,9 @@ class ContourCarousel extends ContourBase {
     }
   }
   define("contour-carousel", ContourCarousel);
+
+
+
 
 /**
  * Data Grid: web component wrapper.

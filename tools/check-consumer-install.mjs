@@ -222,6 +222,14 @@ async function verifyFixture(fixture) {
     // treated as side-effect-free and a bundler may drop its
     // customElements.define side effect. Check every concrete JS/MJS/CSS export
     // target against the declared globs.
+    // Tree-shaking refinement: only modules with top-level registration side
+    // effects are listed. The pure shared modules (wc/core, svg, behaviours,
+    // states, device, glyph and the contour-wc-core bundle) are deliberately
+    // absent so a bundler can drop their unused exports; they carry no
+    // top-level side effect (publish/wiring moved to first use). Wildcard
+    // export targets are expanded to the concrete files they match, because
+    // the literal pattern string ("dist/wc/*.mjs") is not a shipped file and
+    // covering it with a glob would also cover the pure modules.
     const sideEffects = Array.isArray(pkg.sideEffects) ? pkg.sideEffects : null;
     if (!sideEffects) {
       fail('package.json declares no sideEffects — a bundler may tree-shake custom-element registration');
@@ -231,20 +239,44 @@ async function verifyFixture(fixture) {
           .replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$',
       );
       const globs = sideEffects.map(toRe);
-      const targets = [...new Set(
+      const rawTargets = [...new Set(
         Object.values(pkg.exports || {}).flatMap((t) =>
           typeof t === 'string' ? [t] : t && typeof t === 'object' ? Object.values(t) : [],
         ),
       )].filter((r) => typeof r === 'string' && /\.(js|mjs|css)$/.test(r));
-      let uncovered = 0;
-      for (const rel of targets) {
+      const targets = [];
+      for (const rel of rawTargets) {
         const clean = rel.replace(/^\.\//, '');
+        if (!clean.includes('*')) { targets.push(clean); continue; }
+        const re = toRe(clean);
+        const dir = clean.slice(0, clean.indexOf('*')).replace(/[^/]*$/, '');
+        let entries = [];
+        try { entries = readdirSync(join(ROOT, dir), { withFileTypes: true }); } catch { /* no dist yet */ }
+        const before = targets.length;
+        for (const e of entries) {
+          if (e.isDirectory()) continue;
+          const candidate = `${dir}${e.name}`;
+          if (re.test(candidate)) targets.push(candidate);
+        }
+        if (targets.length === before) targets.push(clean);
+      }
+      // Pure shared modules must stay uncovered, or the tree-shaking win is lost.
+      const PURE = ['dist/wc/core.mjs', 'dist/wc/svg.mjs', 'dist/wc/behaviours.mjs', 'dist/wc/states.mjs', 'dist/wc/device.mjs', 'dist/wc/glyph.mjs', 'dist/wc/map-shared.mjs', 'dist/wc/data-buffer.mjs', 'dist/wc/core-events.mjs', 'dist/wc/core-messages.mjs', 'dist/wc/core-format.mjs', 'dist/wc/core-geo.mjs', 'dist/wc/core-url.mjs', 'dist/wc/chart-canvas.mjs', 'dist/wc/chart-worker.mjs', 'dist/wc/chart-dom.mjs', 'dist/contour-wc-core.esm.js', 'dist/contour-wc-core.esm.min.js'];
+      let uncovered = 0;
+      for (const clean of targets) {
+        if (PURE.includes(clean)) continue;
         if (!globs.some((g) => g.test(clean))) {
           uncovered += 1;
-          fail(`sideEffects does not cover ${rel} — a bundler may drop its registration side effect`);
+          fail(`sideEffects does not cover ${clean} — a bundler may drop its registration side effect`);
         }
       }
-      if (!uncovered) ok(`sideEffects covers all ${targets.length} shipped .js/.mjs/.css export target(s)`);
+      for (const pure of PURE) {
+        if (globs.some((g) => g.test(pure))) {
+          uncovered += 1;
+          fail(`sideEffects covers pure module ${pure} — it must stay tree-shakeable`);
+        }
+      }
+      if (!uncovered) ok(`sideEffects covers all ${targets.length} shipped .js/.mjs/.css export target(s) (pure shared modules excluded)`);
     }
 
     // R34-66: the assets a shipped stylesheet references must travel with it. A

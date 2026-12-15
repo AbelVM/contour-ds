@@ -1,5 +1,4 @@
-import { ContourBase, define, contourId, cssLength , warnBadJson, labelText, applyLabel, onDispose } from './core.mjs';
-import { wireCombobox } from './behaviours.mjs';
+import { ContourBase, define, contourId, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 
 /**

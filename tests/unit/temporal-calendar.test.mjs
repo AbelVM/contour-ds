@@ -4,7 +4,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 
 async function mount(tag, attrs = {}) {
-  await import("../../src/js/wc/ui-inputs.mjs");
+  await import("../../src/js/wc/ui-pickers.mjs"); await import("../../src/js/wc/ui-fields.mjs");
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   document.body.appendChild(el);

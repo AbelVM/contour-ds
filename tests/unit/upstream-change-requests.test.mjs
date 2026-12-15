@@ -8,13 +8,13 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 
 async function loadChart() { await import("../../src/js/wc/data-chart.mjs"); }
-async function loadOverlays() { await import("../../src/js/wc/ui-overlays.mjs"); }
+async function loadOverlays() { await import("../../src/js/wc/ui-overlays.mjs"); await import("../../src/js/wc/ui-popovers.mjs"); await import("../../src/js/wc/ui-palettes.mjs"); }
 async function loadNav() { await import("../../src/js/wc/navigation-menu.mjs"); }
 async function loadFeedback() { await import("../../src/js/wc/feedback.mjs"); }
 async function loadForms() { await import("../../src/js/wc/forms-input.mjs"); }
 async function loadCombobox() { await import("../../src/js/wc/forms-field.mjs"); }
 async function loadTooltip() { await import("../../src/js/wc/ui-feedback.mjs"); }
-async function loadGrid() { await import("../../src/js/wc/ui-data.mjs"); }
+async function loadGrid() { await import("../../src/js/wc/ui-grids.mjs"); }
 async function loadExport() { await import("../../src/js/wc/data-export.mjs"); }
 async function loadTable() { await import("../../src/js/wc/data-table.mjs"); }
 async function loadRange() { await import("../../src/js/wc/forms-controls.mjs"); }
@@ -315,7 +315,7 @@ describe("elevation profile data contract (U-16)", () => {
 });
 
 describe("overlay contracts (U-17)", () => {
-  beforeEach(async () => { await import("../../src/js/wc/ui-overlays.mjs"); });
+  beforeEach(async () => { await import("../../src/js/wc/ui-popovers.mjs"); });
 
   it("context-menu renders items and emits contour:select with the label", () => {
     const trigger = document.createElement("button");

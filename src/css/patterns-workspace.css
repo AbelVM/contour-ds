@@ -1,0 +1,135 @@
+/* CONTOUR — Patterns: workspace shell (header, stage, docked inspector). */
+
+@layer components {
+/* WORKSPACE SHELL — header, navigation, central stage, docked inspector. */
+  .c-workspace-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: 100%;
+  }
+
+  .c-workspace-shell__body {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) auto 16rem;
+    align-items: stretch;
+    min-block-size: 0;
+  }
+
+  .c-workspace-shell__sidebar,
+  .c-workspace-shell__stage,
+  .c-workspace-shell__inspector {
+    min-inline-size: 0;
+  }
+
+  .c-workspace-shell__inspector {
+    /* Fill the grid track rather than the panel's min-content width: a long
+       title otherwise pushes the fixed 16rem column past the viewport (R32-28). */
+    inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Drawer controller (inspector below 64rem); shares the docs nav-toggle
+     contract in patterns-docs.css. */
+  .c-workspace-shell__inspector-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: var(--target-control);
+    padding-inline: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-1);
+    color: var(--color-text-strong);
+    font: inherit;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+
+  /* Open drawer surface; only the open state paints (closed popover stays
+     hidden). The docs nav drawer shares this surface in patterns-docs.css. */
+  .c-workspace-shell__inspector[popover]:popover-open {
+    display: block;
+    position: fixed;
+    inset-block: var(--header-height) 0;
+    max-block-size: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-md);
+    background: var(--color-surface-1);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .c-workspace-shell__inspector[popover]::backdrop {
+    background: var(--color-scrim);
+  }
+
+  @media (width < 64rem) {
+    .c-workspace-shell__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .c-workspace-shell__sidebar {
+      grid-row: 1;
+    }
+
+    .c-workspace-shell__stage {
+      grid-row: 2;
+    }
+
+    .c-workspace-shell__resize {
+      display: none;
+    }
+
+    .c-workspace-shell__inspector-toggle {
+      display: inline-flex;
+    }
+
+    /* Closed is hidden; the open surface is declared once for both drawers. */
+    .c-workspace-shell__inspector {
+      display: none;
+    }
+
+    /* The shared open surface is declared above; this is the edge and width
+       that make it a right-hand inspector drawer. */
+    .c-workspace-shell__inspector[popover]:popover-open {
+      inset-inline-end: 0;
+      inline-size: min(22rem, 90vw);
+      border-inline-start: 1px solid var(--color-border);
+    }
+  }
+
+  @media (width >= 64rem) {
+    /* A closed popover is `display: none` by UA rule; on a wide screen the
+       inspector is a normal column, so that state must not hide it. */
+    .c-workspace-shell__inspector[popover] {
+      display: block;
+      position: static;
+      inset: auto;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  /* R34-94: on a compact phone the inspector is a bottom sheet, not a narrow
+     right column that pushes the page into horizontal scroll. Full width, docked
+     to the bottom edge, capped at 85svh so the stage stays visible above it; the
+     top corners and top border read as a sheet, and the bottom inset clears the
+     home indicator. */
+  @media (width < 30rem) {
+    .c-workspace-shell__inspector[popover]:popover-open {
+      inset-block: auto 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      max-inline-size: none;
+      max-block-size: min(85svh, 40rem);
+      padding-block-end: calc(var(--space-md) + var(--safe-area-bottom));
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--color-border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+  }
+
+}

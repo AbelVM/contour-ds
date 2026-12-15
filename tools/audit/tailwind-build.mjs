@@ -10,7 +10,6 @@
 //   node tools/audit/tailwind-build.mjs   (exit 1 on failure)
 import { execSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");

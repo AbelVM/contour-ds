@@ -15394,7 +15394,346 @@
   }
 }
 
-/* CONTOUR — Patterns: landing, docs and dashboard shells compose components into complete screens. */
+/* CONTOUR — Patterns: recipe frame, affordance specimen, map template shell. */
+
+@layer components {
+/* RECIPE FRAME — complete screen rendered in a device frame for in-context judgment. */
+  .c-recipe {
+    display: grid;
+    gap: var(--space-md);
+    margin-block-start: var(--space-2xl);
+  }
+
+  .c-recipe__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+  }
+
+  .c-recipe__index {
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    font-family: var(--font-mono);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  .c-recipe__title {
+    font-family: var(--font-display);
+    font-size: var(--type-h2);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-text-strong);
+  }
+
+  .c-recipe__desc {
+    color: var(--color-text-muted);
+    font-size: var(--type-sm);
+    line-height: var(--leading-relaxed);
+    max-inline-size: 68ch;
+    margin-block-start: var(--space-3xs);
+  }
+
+  .c-recipe__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-xs);
+  }
+  .c-recipe__tags > * {
+    min-inline-size: 0;
+  }
+
+  /* The device frame the recipe renders inside. */
+  .c-recipe__frame {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-canvas);
+    overflow: clip;
+    container-type: inline-size;
+  }
+
+  /* R36-010: the frame clips at its radius (overflow: clip); controls at
+     its edges lose an outward focus ring. Draw rings inside the frame. */
+  .c-recipe__frame :focus-visible {
+    outline-offset: -2px;
+  }
+
+  .c-recipe__frame-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-sm);
+    border-block-end: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-2);
+  }
+  .c-recipe__frame-bar > * {
+    min-inline-size: 0;
+  }
+
+  .c-recipe__frame-dot {
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+  }
+
+  .c-recipe__frame-url {
+    margin-inline-start: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+  }
+
+  .c-recipe__canvas {
+    padding: var(--space-lg);
+  }
+
+  @container (inline-size < 46rem) {
+    .c-recipe__canvas {
+      padding: var(--space-md);
+    }
+  }
+
+
+/* AFFORDANCE SPECIMEN — every interactive class with its signifier. */
+  .c-affordances {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-md);
+  }
+
+  .c-affordance {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+  }
+
+  .c-affordance__demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 2.75rem;
+    padding: var(--space-2xs);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+  }
+  .c-affordance__demo > * {
+    min-inline-size: 0;
+  }
+
+  .c-affordance__name {
+    font-family: var(--font-display);
+    font-size: var(--type-h4);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  .c-affordance__note {
+    font-size: var(--type-xs);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+  }
+
+  .c-affordance__note b {
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+  }
+
+
+  /* Map template workspace: map beside a scrolling control panel, stacking
+     below 40rem (R35-054/055/057). */
+  .c-map-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 38%, 22.5rem);
+    /* Dynamic viewport with a 100vh fallback for older engines. */
+    block-size: 100vh;
+    block-size: 100dvh;
+  }
+  .c-map-shell > .c-map-area {
+    min-inline-size: 0;
+  }
+  .c-map-shell__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-inline-start: 1px solid var(--color-border);
+    background: var(--color-surface-1);
+    padding: var(--space-md);
+  }
+  @media (width < 40rem) {
+    .c-map-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 46%);
+    }
+    .c-map-shell__panel {
+      border-inline-start: none;
+      border-block-start: 1px solid var(--color-border);
+    }
+  }
+  .c-map-shell__panel .c-readout__row,
+  .c-map-shell__panel .c-readout__value {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-map-shell__panel .c-dash-kpi-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  }
+
+}
+
+/* CONTOUR — Patterns: workspace shell (header, stage, docked inspector). */
+
+@layer components {
+/* WORKSPACE SHELL — header, navigation, central stage, docked inspector. */
+  .c-workspace-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: 100%;
+  }
+
+  .c-workspace-shell__body {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) auto 16rem;
+    align-items: stretch;
+    min-block-size: 0;
+  }
+
+  .c-workspace-shell__sidebar,
+  .c-workspace-shell__stage,
+  .c-workspace-shell__inspector {
+    min-inline-size: 0;
+  }
+
+  .c-workspace-shell__inspector {
+    /* Fill the grid track rather than the panel's min-content width: a long
+       title otherwise pushes the fixed 16rem column past the viewport (R32-28). */
+    inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Drawer controller (inspector below 64rem); shares the docs nav-toggle
+     contract in patterns-docs.css. */
+  .c-workspace-shell__inspector-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: var(--target-control);
+    padding-inline: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-1);
+    color: var(--color-text-strong);
+    font: inherit;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+
+  /* Open drawer surface; only the open state paints (closed popover stays
+     hidden). The docs nav drawer shares this surface in patterns-docs.css. */
+  .c-workspace-shell__inspector[popover]:popover-open {
+    display: block;
+    position: fixed;
+    inset-block: var(--header-height) 0;
+    max-block-size: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-md);
+    background: var(--color-surface-1);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .c-workspace-shell__inspector[popover]::backdrop {
+    background: var(--color-scrim);
+  }
+
+  @media (width < 64rem) {
+    .c-workspace-shell__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .c-workspace-shell__sidebar {
+      grid-row: 1;
+    }
+
+    .c-workspace-shell__stage {
+      grid-row: 2;
+    }
+
+    .c-workspace-shell__resize {
+      display: none;
+    }
+
+    .c-workspace-shell__inspector-toggle {
+      display: inline-flex;
+    }
+
+    /* Closed is hidden; the open surface is declared once for both drawers. */
+    .c-workspace-shell__inspector {
+      display: none;
+    }
+
+    /* The shared open surface is declared above; this is the edge and width
+       that make it a right-hand inspector drawer. */
+    .c-workspace-shell__inspector[popover]:popover-open {
+      inset-inline-end: 0;
+      inline-size: min(22rem, 90vw);
+      border-inline-start: 1px solid var(--color-border);
+    }
+  }
+
+  @media (width >= 64rem) {
+    /* A closed popover is `display: none` by UA rule; on a wide screen the
+       inspector is a normal column, so that state must not hide it. */
+    .c-workspace-shell__inspector[popover] {
+      display: block;
+      position: static;
+      inset: auto;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  /* R34-94: on a compact phone the inspector is a bottom sheet, not a narrow
+     right column that pushes the page into horizontal scroll. Full width, docked
+     to the bottom edge, capped at 85svh so the stage stays visible above it; the
+     top corners and top border read as a sheet, and the bottom inset clears the
+     home indicator. */
+  @media (width < 30rem) {
+    .c-workspace-shell__inspector[popover]:popover-open {
+      inset-block: auto 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      max-inline-size: none;
+      max-block-size: min(85svh, 40rem);
+      padding-block-end: calc(var(--space-md) + var(--safe-area-bottom));
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--color-border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+  }
+
+}
+
+/* CONTOUR — Patterns: landing shell (hero, features, template steps/field). */
 
 @layer components {
 /* 1. LANDING PAGE — marketing page that has to earn a click. */
@@ -15550,6 +15889,41 @@
     line-height: var(--leading-relaxed);
   }
 
+
+  /* Landing template */
+  .c-landing-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .c-landing-field {
+    position: relative;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-block-size: 20rem;
+    background: var(--color-surface-2);
+  }
+  .c-landing-field > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-landing-field__readout {
+    position: absolute;
+    inset-block-end: var(--space-sm);
+    inset-inline-start: var(--space-sm);
+    background: var(--color-surface-1);
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-md);
+  }
+
+}
+
+/* CONTOUR — Patterns: documentation shell (reading column, nav, pager). */
+
+@layer components {
 /* DOCUMENTATION SHELL — left tree, reading column, on-this-page rail. */
   .c-docs-shell {
     display: grid;
@@ -15558,10 +15932,9 @@
     align-items: start;
   }
 
-  /* Drawer controllers share one visual contract. Each is rendered only at its
-     own breakpoint: docs below 56rem, the workspace inspector below 64rem. */
-  .c-docs-shell__nav-toggle,
-  .c-workspace-shell__inspector-toggle {
+  /* Drawer controller (docs nav below 56rem). The workspace inspector toggle
+     shares this contract in patterns-workspace.css (core). */
+  .c-docs-shell__nav-toggle {
     display: none;
     align-items: center;
     gap: var(--space-2xs);
@@ -15576,9 +15949,9 @@
     cursor: pointer;
   }
 
-/* Both drawers share one open surface; only the open state paints (closed popover stays hidden). */
-  .c-docs-shell__nav[popover]:popover-open,
-  .c-workspace-shell__inspector[popover]:popover-open {
+/* Open surface; only the open state paints (closed popover stays hidden).
+   The workspace inspector drawer shares this surface in patterns-workspace.css. */
+  .c-docs-shell__nav[popover]:popover-open {
     display: block;
     position: fixed;
     inset-block: var(--header-height) 0;
@@ -15590,8 +15963,7 @@
     box-shadow: var(--shadow-lg);
   }
 
-  .c-docs-shell__nav[popover]::backdrop,
-  .c-workspace-shell__inspector[popover]::backdrop {
+  .c-docs-shell__nav[popover]::backdrop {
     background: var(--color-scrim);
   }
 
@@ -15686,102 +16058,20 @@
     max-inline-size: 62ch;
   }
 
-/* WORKSPACE SHELL — header, navigation, central stage, docked inspector. */
-  .c-workspace-shell {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    min-block-size: 100%;
+
+  /* Documentation template pager arrows */
+  .c-docs-nav__pager-arrow {
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
   }
-
-  .c-workspace-shell__body {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr) auto 16rem;
-    align-items: stretch;
-    min-block-size: 0;
+  .c-docs-nav__pager-arrow--flip {
+    transform: rotate(180deg);
   }
+}
 
-  .c-workspace-shell__sidebar,
-  .c-workspace-shell__stage,
-  .c-workspace-shell__inspector {
-    min-inline-size: 0;
-  }
+/* CONTOUR — Patterns: dashboard shell (toolbar, KPI row, chart grid) + template recipes. */
 
-  .c-workspace-shell__inspector {
-    /* Fill the grid track rather than the panel's min-content width: a long
-       title otherwise pushes the fixed 16rem column past the viewport (R32-28). */
-    inline-size: 100%;
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
-
-  @media (width < 64rem) {
-    .c-workspace-shell__body {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .c-workspace-shell__sidebar {
-      grid-row: 1;
-    }
-
-    .c-workspace-shell__stage {
-      grid-row: 2;
-    }
-
-    .c-workspace-shell__resize {
-      display: none;
-    }
-
-    .c-workspace-shell__inspector-toggle {
-      display: inline-flex;
-    }
-
-    /* Closed is hidden; the open surface is declared once for both drawers. */
-    .c-workspace-shell__inspector {
-      display: none;
-    }
-
-    /* The shared open surface is declared above; this is the edge and width
-       that make it a right-hand inspector drawer. */
-    .c-workspace-shell__inspector[popover]:popover-open {
-      inset-inline-end: 0;
-      inline-size: min(22rem, 90vw);
-      border-inline-start: 1px solid var(--color-border);
-    }
-  }
-
-  @media (width >= 64rem) {
-    /* A closed popover is `display: none` by UA rule; on a wide screen the
-       inspector is a normal column, so that state must not hide it. */
-    .c-workspace-shell__inspector[popover] {
-      display: block;
-      position: static;
-      inset: auto;
-      border: 0;
-      padding: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-  }
-
-  /* R34-94: on a compact phone the inspector is a bottom sheet, not a narrow
-     right column that pushes the page into horizontal scroll. Full width, docked
-     to the bottom edge, capped at 85svh so the stage stays visible above it; the
-     top corners and top border read as a sheet, and the bottom inset clears the
-     home indicator. */
-  @media (width < 30rem) {
-    .c-workspace-shell__inspector[popover]:popover-open {
-      inset-block: auto 0;
-      inset-inline: 0;
-      inline-size: 100%;
-      max-inline-size: none;
-      max-block-size: min(85svh, 40rem);
-      padding-block-end: calc(var(--space-md) + var(--safe-area-bottom));
-      border-inline-start: 0;
-      border-block-start: 1px solid var(--color-border);
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    }
-  }
-
+@layer components {
 /* DASHBOARD SHELL — sticky toolbar, filter bar, KPI row, chart grid, detail table. */
   .c-dash-shell {
     display: grid;
@@ -15892,160 +16182,6 @@
     white-space: nowrap;
   }
 
-/* RECIPE FRAME — complete screen rendered in a device frame for in-context judgment. */
-  .c-recipe {
-    display: grid;
-    gap: var(--space-md);
-    margin-block-start: var(--space-2xl);
-  }
-
-  .c-recipe__head {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-md);
-    align-items: start;
-  }
-
-  .c-recipe__index {
-    display: grid;
-    place-items: center;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-    border-radius: var(--radius-md);
-    background: var(--color-primary-soft);
-    color: var(--color-primary-text);
-    font-family: var(--font-mono);
-    font-size: var(--type-xs);
-    font-weight: var(--weight-semibold);
-    font-variant-numeric: tabular-nums slashed-zero;
-  }
-
-  .c-recipe__title {
-    font-family: var(--font-display);
-    font-size: var(--type-h2);
-    font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-text-strong);
-  }
-
-  .c-recipe__desc {
-    color: var(--color-text-muted);
-    font-size: var(--type-sm);
-    line-height: var(--leading-relaxed);
-    max-inline-size: 68ch;
-    margin-block-start: var(--space-3xs);
-  }
-
-  .c-recipe__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-    margin-block-start: var(--space-xs);
-  }
-  .c-recipe__tags > * {
-    min-inline-size: 0;
-  }
-
-  /* The device frame the recipe renders inside. */
-  .c-recipe__frame {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    background: var(--color-canvas);
-    overflow: clip;
-    container-type: inline-size;
-  }
-
-  /* R36-010: the frame clips at its radius (overflow: clip); controls at
-     its edges lose an outward focus ring. Draw rings inside the frame. */
-  .c-recipe__frame :focus-visible {
-    outline-offset: -2px;
-  }
-
-  .c-recipe__frame-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2xs);
-    padding: var(--space-2xs) var(--space-sm);
-    border-block-end: 1px solid var(--color-border-subtle);
-    background: var(--color-surface-2);
-  }
-  .c-recipe__frame-bar > * {
-    min-inline-size: 0;
-  }
-
-  .c-recipe__frame-dot {
-    inline-size: 0.55rem;
-    block-size: 0.55rem;
-    border-radius: 50%;
-    background: var(--color-border-strong);
-  }
-
-  .c-recipe__frame-url {
-    margin-inline-start: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: var(--type-micro);
-    color: var(--color-text-subtle);
-  }
-
-  .c-recipe__canvas {
-    padding: var(--space-lg);
-  }
-
-  @container (inline-size < 46rem) {
-    .c-recipe__canvas {
-      padding: var(--space-md);
-    }
-  }
-
-/* AFFORDANCE SPECIMEN — every interactive class with its signifier. */
-  .c-affordances {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--space-md);
-  }
-
-  .c-affordance {
-    display: grid;
-    gap: var(--space-xs);
-    align-content: start;
-    padding: var(--space-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-1);
-  }
-
-  .c-affordance__demo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2xs);
-    min-block-size: 2.75rem;
-    padding: var(--space-2xs);
-    border-radius: var(--radius-sm);
-    background: var(--color-surface-2);
-  }
-  .c-affordance__demo > * {
-    min-inline-size: 0;
-  }
-
-  .c-affordance__name {
-    font-family: var(--font-display);
-    font-size: var(--type-h4);
-    font-weight: var(--weight-semibold);
-    color: var(--color-text-strong);
-  }
-
-  .c-affordance__note {
-    font-size: var(--type-xs);
-    line-height: var(--leading-normal);
-    color: var(--color-text-muted);
-  }
-
-  .c-affordance__note b {
-    color: var(--color-text);
-    font-weight: var(--weight-semibold);
-  }
 
   /* ---- Template recipes (R36-014/R36-115) --------------------------------
      Layout that used to live in template <style> blocks and inline style
@@ -16084,84 +16220,6 @@
     border-radius: 0;
   }
 
-  /* Map template workspace: map beside a scrolling control panel, stacking
-     below 40rem (R35-054/055/057). */
-  .c-map-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(10rem, 38%, 22.5rem);
-    /* Dynamic viewport with a 100vh fallback for older engines. */
-    block-size: 100vh;
-    block-size: 100dvh;
-  }
-  .c-map-shell > .c-map-area {
-    min-inline-size: 0;
-  }
-  .c-map-shell__panel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    overflow: auto;
-    overscroll-behavior: contain;
-    border-inline-start: 1px solid var(--color-border);
-    background: var(--color-surface-1);
-    padding: var(--space-md);
-  }
-  @media (width < 40rem) {
-    .c-map-shell {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) minmax(0, 46%);
-    }
-    .c-map-shell__panel {
-      border-inline-start: none;
-      border-block-start: 1px solid var(--color-border);
-    }
-  }
-  .c-map-shell__panel .c-readout__row,
-  .c-map-shell__panel .c-readout__value {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
-  .c-map-shell__panel .c-dash-kpi-row {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-  }
-
-  /* Landing template */
-  .c-landing-steps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .c-landing-field {
-    position: relative;
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    min-block-size: 20rem;
-    background: var(--color-surface-2);
-  }
-  .c-landing-field > svg {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-  }
-  .c-landing-field__readout {
-    position: absolute;
-    inset-block-end: var(--space-sm);
-    inset-inline-start: var(--space-sm);
-    background: var(--color-surface-1);
-    padding: var(--space-2xs) var(--space-sm);
-    border-radius: var(--radius-md);
-  }
-
-  /* Documentation template pager arrows */
-  .c-docs-nav__pager-arrow {
-    inline-size: 0.85rem;
-    block-size: 0.85rem;
-  }
-  .c-docs-nav__pager-arrow--flip {
-    transform: rotate(180deg);
-  }
 }
 
 /* CONTOUR — Utilities: single-purpose helpers */

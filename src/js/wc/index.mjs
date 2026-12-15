@@ -21,15 +21,25 @@ import "./feedback.mjs";
 import "./forms.mjs";
 import "./interaction.mjs";
 import "./layout.mjs";
-import "./map.mjs";
+import "./map-controls.mjs";
+import "./map-layers.mjs";
+import "./map-area.mjs";
+import "./map-shell.mjs";
+import "./map-legend.mjs";
 import "./misc.mjs";
 import "./navigation.mjs";
 import "./ui-atoms.mjs";
 import "./ui-feedback.mjs";
 import "./ui-menus.mjs";
 import "./ui-overlays.mjs";
+import "./ui-popovers.mjs";
+import "./ui-palettes.mjs";
 import "./ui-inputs.mjs";
+import "./ui-pickers.mjs";
+import "./ui-fields.mjs";
 import "./ui-data.mjs";
+import "./ui-lists.mjs";
+import "./ui-grids.mjs";
 import "./registration.mjs";
 import { SHADOW_MARKUP, renderShadowDSD } from "./shadow.mjs";
 export { SHADOW_MARKUP, renderShadowDSD };
@@ -37,7 +47,7 @@ export { SHADOW_MARKUP, renderShadowDSD };
 // Published version + readiness signal, fired after every fragment runs. The
 // literal is a source-time fallback; the build stamps the package.json version.
 /** Published component runtime version. */
-export const CONTOUR_VERSION = "1.18.1";
+export const CONTOUR_VERSION = "1.20.0";
 if (typeof window !== "undefined") {
   window.ContourVersion = CONTOUR_VERSION;
   if (!window.Contour) {

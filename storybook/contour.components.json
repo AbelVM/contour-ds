@@ -370,7 +370,7 @@
       "name": "c-affordance",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css",
+        "patterns-core.css",
         "utilities.css"
       ],
       "rules": 8,
@@ -461,7 +461,7 @@
       "name": "c-affordances",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-core.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6503,7 +6503,7 @@
       "name": "c-dash-chart-plot",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6534,7 +6534,7 @@
       "name": "c-dash-chart-svg",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6565,7 +6565,7 @@
       "name": "c-dash-freshness",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6648,7 +6648,8 @@
       "name": "c-dash-kpi-row",
       "maturity": "composition",
       "sheets": [
-        "patterns.css"
+        "patterns-core.css",
+        "patterns-dashboard.css"
       ],
       "rules": 2,
       "elements": [],
@@ -6702,7 +6703,7 @@
       "name": "c-dash-main",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6736,7 +6737,7 @@
       "name": "c-dash-map",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6767,7 +6768,7 @@
       "name": "c-dash-scale-line",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6798,7 +6799,7 @@
       "name": "c-dash-shell",
       "maturity": "composition",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6849,7 +6850,7 @@
       "name": "c-dash-table-wrap",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6880,7 +6881,7 @@
       "name": "c-dash-threshold",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-dashboard.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6911,7 +6912,7 @@
       "name": "c-dash-toolbar",
       "maturity": "composition",
       "sheets": [
-        "patterns.css",
+        "patterns-dashboard.css",
         "utilities.css"
       ],
       "rules": 13,
@@ -8595,7 +8596,7 @@
       "sheets": [
         "components-docs.css",
         "components-misc-contract.css",
-        "patterns.css"
+        "patterns-docs.css"
       ],
       "rules": 39,
       "elements": [
@@ -8720,7 +8721,7 @@
       "name": "c-docs-shell",
       "maturity": "composition",
       "sheets": [
-        "patterns.css"
+        "patterns-docs.css"
       ],
       "rules": 18,
       "elements": [
@@ -13682,7 +13683,7 @@
       "name": "c-landing-features",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-landing.css"
       ],
       "rules": 9,
       "elements": [
@@ -13772,7 +13773,7 @@
       "name": "c-landing-field",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-landing.css"
       ],
       "rules": 3,
       "elements": [
@@ -13814,7 +13815,7 @@
       "name": "c-landing-hero",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css",
+        "patterns-landing.css",
         "utilities.css"
       ],
       "rules": 17,
@@ -13926,7 +13927,7 @@
       "name": "c-landing-steps",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-landing.css"
       ],
       "rules": 1,
       "elements": [],
@@ -14830,7 +14831,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-maps.css",
-        "patterns.css"
+        "patterns-core.css"
       ],
       "rules": 5,
       "elements": [],
@@ -15414,7 +15415,7 @@
       "name": "c-map-shell",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-core.css"
       ],
       "rules": 8,
       "elements": [
@@ -18908,7 +18909,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-cards.css",
-        "patterns.css"
+        "patterns-core.css"
       ],
       "rules": 27,
       "elements": [
@@ -19044,7 +19045,7 @@
       "name": "c-recipe",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-core.css"
       ],
       "rules": 15,
       "elements": [
@@ -27490,7 +27491,7 @@
       "name": "c-workspace-shell",
       "maturity": "complete-widget",
       "sheets": [
-        "patterns.css"
+        "patterns-workspace.css"
       ],
       "rules": 18,
       "elements": [

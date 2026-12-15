@@ -32,7 +32,7 @@
  *
  * Run: node tools/execute-docs.mjs [--strict] [--class-check-only]
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { decodeEntities, parse, findAll, classes } from "./lib/html.mjs";

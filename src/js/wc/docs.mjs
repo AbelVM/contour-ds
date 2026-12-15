@@ -1,4 +1,4 @@
-import { setHTML, ContourBase, define, onDispose, sanitizeHtml, headingTag, navKey, safeHref , warnBadJson, labelText } from './core.mjs';
+import { setHTML, ContourBase, define, sanitizeHtml, headingTag, navKey, safeHref, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 
 /* Route matching (CDS-075). The URL is the state for a documentation surface, so

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parse, serialize, format, decodeEntities, escapeAttr, escapeText, findAll, classes, text } from "../../tools/lib/html.mjs";
+import { parse, serialize, decodeEntities, escapeAttr, escapeText, findAll, classes, text } from "../../tools/lib/html.mjs";
 
 describe("html parser", () => {
   it("round-trips a simple document", () => {

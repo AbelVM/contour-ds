@@ -1,0 +1,152 @@
+/* CONTOUR — Patterns: dashboard shell (toolbar, KPI row, chart grid) + template recipes. */
+
+@layer components {
+/* DASHBOARD SHELL — sticky toolbar, filter bar, KPI row, chart grid, detail table. */
+  .c-dash-shell {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .c-dash-toolbar {
+    position: sticky;
+    inset-block-start: var(--header-height);
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    padding: var(--space-2xs) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklab, var(--color-canvas) 88%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  /* R36-078: malformed-JSON error state (renderJsonError). */
+  .c-dash-toolbar__error {
+    color: var(--color-danger-text);
+    padding: var(--space-md);
+  }
+
+  .c-dash-toolbar__title {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--font-display);
+    font-size: var(--type-h3);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  .c-dash-toolbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin-inline-start: auto;
+    flex-wrap: wrap;
+  }
+  .c-dash-toolbar__actions > * {
+    min-inline-size: 0;
+  }
+  /* R36-001/046: at narrow widths the flat wrapping toolbar grew before the KPIs.
+     Collapse it to a title over a single-row horizontal action strip; children
+     must not shrink below content width so the strip scrolls instead of crushing. */
+  @media (width < 40rem) {
+    .c-dash-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      min-inline-size: 0;
+    }
+    .c-dash-toolbar__actions {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin-inline-start: 0;
+      padding-block-end: var(--space-2xs);
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .c-dash-toolbar__actions::-webkit-scrollbar {
+      display: none;
+    }
+    .c-dash-toolbar__actions > * {
+      flex: 0 0 auto;
+    }
+    /* R37-005: scroll-driven edge fade (tabs pattern, R35-023) so the hidden
+       scrollbar does not hide that the strip scrolls. No-op when the strip
+       does not overflow. */
+    .c-dash-toolbar__actions {
+      mask-image: linear-gradient(to right, currentColor 0, currentColor 100%);
+    }
+    @supports (animation-timeline: scroll()) {
+      .c-dash-toolbar__actions {
+        animation: c-dash-toolbar-fade linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
+    @keyframes c-dash-toolbar-fade {
+      to { mask-image: linear-gradient(to right, transparent 0, currentColor 1.5rem, currentColor calc(100% - 1.5rem), transparent 100%); }
+    }
+  }
+
+  .c-dash-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-md);
+    /* R33-80: the KPI row scrolls off-screen on narrow viewports; skip its
+       layout/paint when it is. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 120px;
+  }
+
+  /* A live indicator that says when the data was last refreshed. */
+  .c-dash-freshness {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+    white-space: nowrap;
+  }
+
+
+  /* ---- Template recipes (R36-014/R36-115) --------------------------------
+     Layout that used to live in template <style> blocks and inline style
+     attributes now ships as documented recipe classes, so copying template
+     markup without its inline styles keeps the layout. Chart-colour host
+     vars (--c, --x, --h, --w, --value, --target) stay inline by design. */
+
+  /* Dashboard template */
+  .c-dash-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+  .c-dash-threshold {
+    flex: 1;
+    min-inline-size: 4rem;
+  }
+  .c-dash-map {
+    min-block-size: 22rem;
+  }
+  .c-dash-scale-line {
+    inline-size: 4rem;
+  }
+  .c-dash-chart-svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-dash-chart-plot {
+    aspect-ratio: 4 / 5;
+  }
+  .c-dash-table-wrap {
+    border: 0;
+    border-radius: 0;
+  }
+
+}

@@ -13,7 +13,7 @@
  *
  * Read-only. No browser, no build. Run: node tools/audit/guide-coherence.mjs
  */
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse, findAll, classes, text } from "../lib/html.mjs";
 

@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 
 async function load() {
-  await import("../../src/js/wc/data-chart.mjs"); // contour-small-multiples
+  await import("../../src/js/wc/data-chart-extra.mjs"); // contour-small-multiples
 }
 const mount = (tag, attrs = {}) => {
   const el = document.createElement(tag);

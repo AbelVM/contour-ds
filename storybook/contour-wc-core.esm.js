@@ -1,211 +1,6 @@
-export var CONTOUR_VERSION = "1.19.2";
-/* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
-"use strict";
-
-  /** Names registered by this module, in registration order. */
-  export const REGISTERED = [];
-
-  /**
-   * R31-38: a real scroller is an element whose computed overflow is
-   * auto/scroll AND that actually overflows. The re-render layout pass used to
-   * read scrollHeight/clientHeight on EVERY element (4,018 layout reads per
-   * 500-row density change); the overflow pre-check is a style query (no
-   * layout) and short-circuits, so the layout reads happen only on scrollers.
-   */
-  const isScroller = (el) => {
-    if (typeof getComputedStyle !== "function") return false;
-    const s = getComputedStyle(el);
-    if (s.overflowY !== "auto" && s.overflowY !== "scroll" && s.overflowX !== "auto" && s.overflowX !== "scroll") return false;
-    return el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
-  };
-
-  // Anything a host starts against the document (fetch, timer, observer) registers
-  // cleanup here; `disconnectedCallback` runs the list, one disposal per mount.
-  const DISPOSERS = new WeakMap();
-  /** Register teardown work for the host's current connection. */
-  export const onDispose = (host, fn) => {
-    let list = DISPOSERS.get(host);
-    if (!list) { list = []; DISPOSERS.set(host, list); }
-    list.push(fn);
-  };
-  function contourDebugEnabled() {
-    try {
-      if (typeof window !== "undefined" && (window.ContourDebug || window.__CONTOUR_DEBUG__)) return true;
-    } catch (e) {}
-    try {
-      if (typeof process !== "undefined" && process.env && process.env.NODE_ENV !== "production" && process.env.CONTOUR_DEBUG) return true;
-    } catch (e) {}
-    return false;
-  }
-  const runDisposers = (host) => {
-    const list = DISPOSERS.get(host);
-    if (!list) return;
-    DISPOSERS.delete(host);
-    for (const fn of list) {
-      try { fn(); }
-      catch (e) {
-        // One bad cleanup cannot strand the rest. Surface the failure in
-        // development/debug mode so a leaking disposer is not invisible.
-        if (contourDebugEnabled()) {
-          try { console.warn("Contour disposer failed for", host && host.tagName, e); } catch (err) {}
-        }
-      }
-    }
-  };
-
-/**
- * Unified copy-feedback helper (R37-119).
- * @param {Element} trigger
- * @param {boolean} ok
- */
-export function copyFeedback(trigger, ok) {
-  if (!trigger) return;
-  const icon = trigger.querySelector ? trigger.querySelector("use") : null;
-  const originalHref = icon && icon.getAttribute("href");
-  if (!trigger._copyStatus) {
-    const span = document.createElement("span");
-    span.className = "visually-hidden";
-    span.setAttribute("aria-live", "polite");
-    trigger.appendChild(span);
-    trigger._copyStatus = span;
-  }
-  if (ok && icon) icon.setAttribute("href", "#i-check");
-  trigger.dataset.copied = String(ok);
-  const status = trigger._copyStatus;
-  status.textContent = ok ? "Copied" : "Copy failed";
-  const timer = setTimeout(() => {
-    if (!trigger.isConnected) return;
-    if (icon && originalHref) icon.setAttribute("href", originalHref);
-    delete trigger.dataset.copied;
-    if (status) status.textContent = "";
-    trigger._copyTimer = null;
-  }, 1600);
-  if (trigger._copyTimer) clearTimeout(trigger._copyTimer);
-  trigger._copyTimer = timer;
-}
-  // Monotonic counter for unique IDs (avoids Math.random() collision risk).
-  let _contourIdCounter = 0;
-  /** Return a unique, document-safe id with the supplied prefix. */
-  export const contourId = (prefix) => prefix + "-" + (++_contourIdCounter).toString(36);
-
-  let _publishQueued = false;
-  /** Define a custom element once, while remaining safe in SSR runtimes. */
-  export const define = (name, cls) => {
-    // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
-    // stays unknown until a browser defines it.
-    if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
-    if (customElements.get(name)) return;
-    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until near viewport; REGISTERED names only handed elements.
-    // R36-034: the hook lives in the Contour* namespace (ContourDefineDefer,
-    // alongside ContourElements/ContourHydrate); the legacy __contourDefineDefer
-    // name is still read so a consumer who copied the old pattern keeps working.
-    if (typeof window !== "undefined") {
-      const defer = window.ContourDefineDefer || window.__contourDefineDefer;
-      if (typeof defer === "function" && defer(name, cls)) return;
-    }
-    customElements.define(name, cls);
-    REGISTERED.push(name);
-    // R36-031: batch ContourElements freeze/publish in a microtask so 416
-    // registrations do not copy and freeze the array 416 times (O(n^2)).
-    if (typeof window !== "undefined" && !_publishQueued) {
-      _publishQueued = true;
-      queueMicrotask(() => {
-        _publishQueued = false;
-        window.ContourElements = Object.freeze(REGISTERED.slice());
-      });
-    }
-  };
-
-  // One list for both layers — a separate modifier list is how light and shadow
-  // drifted apart over "color".
-  /** Attribute names that map to component modifier classes. */
-  export const MODS = ["variant", "size", "color"];
-
-  // The count — the gate compares emitted names against this object, so no
-  // number is written anywhere else; payload keys are the union across sites.
-  /**
-   * Sentinel type for JSON-typed reflected properties (R24-90). A property
-   * declared `type: JSON_TYPE` serialises objects/arrays with JSON.stringify and
-   * parses JSON-looking attribute values back on read, so a framework that
-   * assigns `el.items = [{label:"Alpha"}]` writes a JSON string instead of
-   * "[object Object]".
-   */
-  const JSON_TYPE = Symbol("JSON");
-
-  /**
-   * R34-46: the complete, executable property-descriptor model. Every declared
-   * property resolves to exactly these fields — the ones a framework wrapper (or
-   * a generated declaration) needs to agree with the runtime about:
-   *
-   *   attribute   the reflected attribute name (or the property name).
-   *   type        String | Number | Boolean | JSON_TYPE (runtime constructor/sentinel).
-   *   reflect     assignment writes the attribute (default true). `false` keeps
-   *               the value in an internal store and never touches the attribute.
-   *   controlled  the parent owns the value (value/checked/selected); the host
-   *               never treats its own write as the source of truth.
-   *   null        "clear" removes the attribute on null/undefined (default), or
-   *               "preserve" keeps the previous value.
-   *   collection  "none" (default) | "copy" (a JSON value is parsed fresh on
-   *               each read, so a caller cannot mutate the host's state) | "mutate"
-   *               (the same object reference is handed back).
-   *   json        the value is JSON-serialised (default: type === JSON_TYPE).
-   */
-  export const PROPERTY_FIELDS = Object.freeze(["attribute", "type", "reflect", "controlled", "null", "collection", "json"]);
-
-  /** The artifact-facing type name for a runtime `type` (symbol/constructor). */
-  export function propertyTypeOf(type) {
-    if (type === Boolean) return "boolean";
-    if (type === Number) return "number";
-    if (type === JSON_TYPE) return "json";
-    return "string";
-  }
-
-  /**
-   * Resolve a raw `properties` entry to the complete descriptor, filling every
-   * field with its default so an unannotated property is still *complete* (the
-   * defaults are the correct semantics for the common case). The runtime install
-   * and the generators both call this, so the published metadata cannot disagree
-   * with what the element actually does.
-   */
-  export function normalizeProperty(name, spec) {
-    const s = spec || {};
-    const type = s.type || String;
-    const json = s.json !== undefined ? !!s.json : type === JSON_TYPE;
-    let collection = s.collection;
-    if (collection !== "copy" && collection !== "mutate") collection = json ? "copy" : "none";
-    return {
-      name,
-      attribute: s.attribute || name,
-      type,
-      reflect: s.reflect !== undefined ? !!s.reflect : true,
-      controlled: !!s.controlled,
-      null: s.null === "preserve" ? "preserve" : "clear",
-      collection,
-      json,
-    };
-  }
-
-  /**
-   * The complete descriptor as a compact JSON-safe record (for generated
-   * artifacts). `name` is the map key and `attribute` is omitted when it equals
-   * the name, so the common case carries only the six behavioural fields; a
-   * consumer fills the two implied defaults (name = key, attribute = name).
-   */
-  export function propertyDescriptor(name, spec) {
-    const d = normalizeProperty(name, spec);
-    const rec = {};
-    if (d.attribute !== name) rec.attribute = d.attribute;
-    rec.type = propertyTypeOf(d.type);
-    rec.reflect = d.reflect;
-    rec.controlled = d.controlled;
-    rec.null = d.null;
-    rec.collection = d.collection;
-    rec.json = d.json;
-    return rec;
-  }
-
+export var CONTOUR_VERSION = "1.20.0";
   /** Frozen event vocabulary with the public detail keys for each event. */
-  export const CONTOUR_EVENTS = Object.freeze({
+  export const CONTOUR_EVENTS = {
     "contour:activate": { payload: ["files", "label", "row", "value"], composed: true },
     "contour:add": { payload: ["value"], composed: true },
     "contour:annotation-action": { payload: ["action", "kind", "label"], composed: true },
@@ -334,7 +129,626 @@ export function copyFeedback(trigger, ok) {
     "contour:toggle": { payload: ["collapsed", "expanded", "label", "open", "path", "playing"], composed: true },
     "contour:view-enter": { payload: [], composed: true },
     "contour:view-leave": { payload: [], composed: true },
-  });
+  };
+
+export const CONTOUR_MESSAGES = {
+  "accordion": "Accordion",
+  "action": "Action",
+  "add-color": "Add color",
+  "add-group": "Add group",
+  "add-rule": "Add rule",
+  "add-tag": "Add tag",
+  "affordance": "Affordance",
+  "aggregation": "Aggregation",
+  "alpha": "Alpha",
+  "animation-controls": "Animation controls",
+  "animation-controls-loop": "Animation controls, loop",
+  "apply": "Apply",
+  "archive": "Archive notification",
+  "axis": "Axis",
+  "back": "Back",
+  "basemap": "Basemap",
+  "breadcrumb": "Breadcrumb",
+  "brush-selection": "Brush selection",
+  "calendar": "Calendar",
+  "candidate": "{n} candidates",
+  "capacity": "Showing {shown} of {total}",
+  "category": "Category",
+  "cell": "Cell",
+  "chart": "Chart",
+  "chart-data": "Chart data",
+  "showing-sample": "Showing a sample",
+  "points": "points",
+  "checkbox": "Checkbox",
+  "class-breaks": "Class breaks",
+  "class-count": "Class count",
+  "classes": "Classes",
+  "classification": "Classification",
+  "classification-method": "Classification method",
+  "class-lower-bound": "Class lower bound",
+  "clear-all": "Clear all",
+  "clear": "Clear",
+  "close": "Close",
+  "cluster-list": "Clustered locations",
+  "code-sample": "Code sample",
+  "collapse": "Toggle panel",
+  "color-picker": "Color picker",
+  "colour-field": "Colour field",
+  "colour-for-class": "Colour for class",
+  "colour-for": "Colour for",
+  "columns": "Columns",
+  "command": "Command",
+  "command-palette": "Command palette",
+  "commands": "Commands",
+  "comparison-divider": "Comparison divider",
+  "complete": "Complete",
+  "conflict": "Conflict",
+  "connector": "Connector",
+  "context-menu": "Context menu",
+  "copied": "Copied!",
+  "copy-code": "Copy code",
+  "copy-command": "Copy command",
+  "copy-coordinate": "Copy coordinate",
+  "copy": "Copy",
+  "count": "Count",
+  "data-export": "Data export",
+  "data-grid": "Data grid",
+  "data-scope": "Data scope",
+  "data-table": "Data table",
+  "date-picker": "Date picker",
+  "default": "Default",
+  "delete": "Delete",
+  "demo": "Demo",
+  "diff": "Diff",
+  "dirty": "Unsaved",
+  "dismiss": "Dismiss",
+  "distance": "Distance",
+  "do-and-dont": "Do and don't",
+  "documentation-navigation": "Documentation navigation",
+  "domain": "Domain",
+  "done": "Done",
+  "donut-chart": "Donut chart",
+  "donut-glyph": "Donut glyph",
+  "down": "down",
+  "dropdown": "Dropdown",
+  "dropped": "{n} dropped",
+  "duplicate": "Duplicate",
+  "edit": "Edit",
+  "elevation-profile": "Elevation profile",
+  "empty": "Empty",
+  "error": "Could not load notifications",
+  "export": "Export",
+  "features": "features",
+  "field": "Field",
+  "file-rejected": "No files match the accepted types",
+  "filter": "Filter",
+  "filter-modes": "Filter modes",
+  "filter-pivot": "Filter pivot",
+  "flow-summary": "Flow summary",
+  "go-to-slide": "Go to slide",
+  "heatmap": "Heatmap",
+  "hide-legend": "Hide legend",
+  "hover-card": "Hover card",
+  "input": "Input",
+  "install-command": "Install command",
+  "invalid-fields": "invalid fields",
+  "is-null": "Is null",
+  "label": "Pull to refresh",
+  "layer": "layer",
+  "layer-panel": "Layer panel",
+  "layer-switch": "Layer switch",
+  "legend-items": "Legend items",
+  "legend": "Legend",
+  "legend-ramp": "Legend scale",
+  "level": "Level",
+  "live": "Live",
+  "load-error": "Failed to load changelog",
+  "loading": "Loading",
+  "loop": "Loop",
+  "main": "Main",
+  "map-area": "Map area",
+  "map-footer": "Map footer",
+  "map-scale": "Map scale",
+  "mean": "mean",
+  "measure": "Measure",
+  "median": "median",
+  "more-options": "More options",
+  "more": "Show more",
+  "move-rule": "Move rule",
+  "negate": "Negate",
+  "next-month": "Next month",
+  "next": "Next",
+  "next-slide": "Next slide",
+  "no-color": "No colour",
+  "no-matches": "No matches",
+  "notifications": "Notifications",
+  "of": "of",
+  "opacity-of": "Opacity of",
+  "opacity": "Opacity",
+  "open-calendar": "Open calendar",
+  "operator": "Operator",
+  "page": "Page",
+  "pagination": "Pagination",
+  "palette-editor": "Palette editor",
+  "palette": "Palette",
+  "pause": "Pause",
+  "pause-slides": "Pause automatic slides",
+  "pause-stream": "Pause stream",
+  "pick-color": "Pick color from screen",
+  "pick": "Pick",
+  "pivot": "Pivot table",
+  "pivot-table": "Pivot table data",
+  "placed": "{n} placed",
+  "playback-speed": "Playback speed",
+  "playhead": "Playhead",
+  "play": "Play",
+  "play-slides": "Play slides automatically",
+  "play-stream": "Play stream",
+  "popover": "Popover",
+  "preset": "Preset",
+  "prev": "Back",
+  "preview": "Preview",
+  "previous": "← Previous",
+  "previous-month": "Previous month",
+  "previous-slide": "Previous slide",
+  "profile": "Profile",
+  "projection-of": "Projection of",
+  "provenance": "Data provenance",
+  "purity-ring": "Purity ring",
+  "radio": "Radio",
+  "range": "Range",
+  "rating": "Rating",
+  "recent": "Recent",
+  "refreshing": "Refreshing…",
+  "refresh": "Refresh",
+  "remove-filter": "Remove filter",
+  "remove-group": "Remove group",
+  "remove": "Remove",
+  "remove-rule": "Remove rule",
+  "rename-layer": "Rename layer",
+  "rename": "Rename",
+  "render-error": "Component failed to render.",
+  "reorder": "Reorder",
+  "resize-handle": "Resize handle",
+  "resize-panels": "Resize panels",
+  "revert": "Revert",
+  "route": "Route",
+  "row": "Row",
+  "search-categories": "Search categories",
+  "search-commands": "Search commands",
+  "search": "Search",
+  "select-all-rows": "Select all rows",
+  "select-row": "Select row",
+  "select": "Select",
+  "select-visible-rows": "Select visible rows",
+  "series": "Series",
+  "show-legend": "Show legend",
+  "slide-controls": "Slide controls",
+  "source": "Source",
+  "sparkline-glyph": "Sparkline glyph",
+  "sparkline": "Sparkline",
+  "spatial-filter-modes": "Spatial filter modes",
+  "spatial-filter": "Spatial filter",
+  "split-divider": "Split divider",
+  "stacked-bar": "Stacked bar",
+  "stepper": "Stepper",
+  "step": "Step",
+  "streaming-chart": "Streaming chart",
+  "style-panel": "Style panel",
+  "style-switcher": "Style switcher",
+  "submit": "Submit",
+  "suggestions": "Suggestions",
+  "switch": "Switch",
+  "table-data": "Table data",
+  "tags-input": "Tags input",
+  "target": "target",
+  "textarea": "Textarea",
+  "time-picker": "Time picker",
+  "title": "Activity feed",
+  "toast-host": "Toast host",
+  "toggle-navigation": "Toggle navigation",
+  "toggle": "Toggle",
+  "tooltip": "Tooltip",
+  "tour": "Tour",
+  "tree-grid": "Tree grid",
+  "unit": "Unit",
+  "unnamed": "Saved view",
+  "unread": "Unread only",
+  "up": "up",
+  "validation-summary": "Please fix",
+  "value": "Value",
+  "version": "Version",
+  "virtual-list": "Virtual list",
+  "zoom-to": "Zoom to",
+  "zoom": "Zoom",
+};
+
+  // Value formatting: opt-in Intl formatting for kpi/stat/readout/coordinate. `format` is a preset or JSON of Intl options; `locale` defaults to runtime locale; returns raw value on failure.
+  /** Format a value with the component's supported Intl presets. */
+  export function formatValue(value, format, locale, unit) {
+    if (!format) return value;
+    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
+    // R34-59: a JSON format string is Intl options, so a consumer can name the
+    // calendar system, numbering system and time zone (DST is resolved by Intl
+    // for the named zone) rather than being stuck with the runtime defaults.
+    const jsonOpts = (() => { if (typeof format === "string" && format.trim()[0] === "{") { try { return JSON.parse(format); } catch (e) { return null; } } return null; })();
+    if (format === "date" || format === "time" || (jsonOpts && ("dateStyle" in jsonOpts || "timeStyle" in jsonOpts || "calendar" in jsonOpts || "timeZone" in jsonOpts))) {
+      try {
+        const opts = jsonOpts || (format === "time" ? { timeStyle: "short" } : undefined);
+        return new Intl.DateTimeFormat(loc, opts).format(new Date(value));
+      } catch (e) { return value; }
+    }
+    if (format === "relative") {
+      try {
+        const num = Number(value);
+        // Interpret the value as seconds from now unless it is an ISO date.
+        let seconds = num;
+        if (Number.isNaN(num)) {
+          const then = new Date(value).getTime();
+          if (Number.isFinite(then)) seconds = (then - Date.now()) / 1000;
+        }
+        const rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
+        if (Math.abs(seconds) < 60) return rtf.format(Math.round(seconds), "second");
+        if (Math.abs(seconds) < 3600) return rtf.format(Math.round(seconds / 60), "minute");
+        if (Math.abs(seconds) < 86400) return rtf.format(Math.round(seconds / 3600), "hour");
+        return rtf.format(Math.round(seconds / 86400), "day");
+      } catch (e) { return value; }
+    }
+    let opts = {};
+    if (format === "currency") opts = { style: "currency", currency: "USD" };
+    else if (format === "percent") opts = { style: "percent" };
+    else if (format === "compact") opts = { notation: "compact" };
+    else if (format === "unit") opts = { style: "unit", unit: unit || "meter" };
+    else if (format !== "number") {
+      try { opts = JSON.parse(format); } catch (e) { return value; }
+    }
+    try { return new Intl.NumberFormat(loc, opts).format(Number(value)); }
+    catch (e) { return value; }
+  }
+
+  /**
+   * R34-59: the locale's first day of the week (0=Sunday … 6=Saturday), for a
+   * calendar or date grid that must not assume Sunday. Uses `Intl.Locale`
+   * `weekInfo`/`firstDay` where the platform exposes it, else a small region
+   * table, else 0. DST and calendar-system edges are Intl's job; this is only
+   * the week-start seam a grid needs.
+   */
+  export function weekStart(locale) {
+    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
+    try {
+      const info = new Intl.Locale(loc).weekInfo || new Intl.Locale(loc).getWeekInfo?.();
+      if (info && typeof info.firstDay === "number") return info.firstDay % 7;
+      const fd = new Intl.Locale(loc).firstDay;
+      if (typeof fd === "number") return fd % 7;
+    } catch (e) { /* older platform without weekInfo */ }
+    // Region fallback: most of the world starts Monday (1); the US/Canada/JP
+    // start Sunday (0); much of the Middle East starts Saturday (6).
+    const region = (() => { try { return new Intl.Locale(loc).region; } catch (e) { return ""; } })();
+    if (/^(US|CA|JP|IL|MO|PH|IN|TW|HK|KR|ZA|NG|KE|GH|ET|UG|TZ|ZW|ZM|MW|NA|BW|LS|SZ|SS|SD|MU|SC|AO|MZ|CV|ST|GW|GQ|GA|CF|TD|CD|CG|CM|CI|BJ|BF|ML|NE|SN|TG|LR|SL|GM|GN|GW|MR|DJ|SO|ER|BI|RW|AF|IR|SY|IQ|JO|LB|PS|YE|OM|AE|QA|BH|KW|SA|EG|LY|TN|DZ|MA|EH|SU|NP|BD|PK|MM|LA|KH|TH|VN|MY|SG|BN|TL|PG|FJ|SB|VU|WS|TO|KI|TV|NR|MH|FM|PW|CL|PE|CO|VE|EC|GY|SR|PY|UY|BO|AR|CR|DO|GT|HN|NI|PA|SV|BZ|JM|TT|GD|LC|VC|BB|BS|KN|DM|AG|AW|CW|SX|BQ|AI|GP|MQ|MS|KY|TC|VG|PR|VI|GU|AS|MP|UM|FK|GS|IO|TF|HM|NF|CX|CC|AQ|BV|HK|MO|TW|KR|KP|JP)$/.test(region)) return 0;
+    if (/^(IL|IR|AF|BD|PK|MM|NP|BT|MV|SD|DJ|SO|YE|OM|QA|BH|KW|AE|SA|JO|LB|SY|IQ|PS|EG|LY|TN|DZ|MA|EH)$/.test(region)) return 6;
+    return 1;
+  }
+
+
+  // Haversine distance in meters between two lat/lon points.
+  /** Return the great-circle distance between two latitude/longitude points. */
+  export function haversine(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = (d) => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  // Bearing in degrees (clockwise from north) from point 1 to point 2.
+  /** Return the initial bearing from one latitude/longitude point to another. */
+  export function bearing(lat1, lon1, lat2, lon2) {
+    const toRad = (d) => d * Math.PI / 180;
+    const toDeg = (r) => r * 180 / Math.PI;
+    const dLon = toRad(lon2 - lon1);
+    const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+    const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+    return (toDeg(Math.atan2(y, x)) + 360) % 360;
+  }
+  // Mercator resolution (meters per pixel) at a given latitude and zoom.
+  /** The latitude Web Mercator can represent; beyond it the projection diverges. */
+  export const MERCATOR_MAX_LAT = 85.05112878;
+
+  /** Clamp a latitude into the Mercator domain; NaN when the input is not a number. */
+  export function clampLat(lat) {
+    const v = Number(lat);
+    if (!Number.isFinite(v)) return NaN;
+    return Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, v));
+  }
+
+  /** Wrap a longitude into [-180, 180). NaN when the input is not a number. */
+  export function normaliseLng(lng) {
+    const v = Number(lng);
+    if (!Number.isFinite(v)) return NaN;
+    return ((((v + 180) % 360) + 360) % 360) - 180;
+  }
+
+  /**
+   * Normalise a west/south/east/north box. A box that crosses the antimeridian
+   * arrives as `west > east` (MapLibre reports 170 → -170 that way), which makes
+   * `east - west` negative and hides the crossing. The returned box is unwrapped
+   * — `east` continues past 180 — and says so, so a span is always positive and
+   * a consumer that needs the engine's own numbers can subtract 360 from `east`
+   * when `crossesAntimeridian` is true.
+   */
+  export function unwrapBounds(bounds) {
+    const b = bounds || {};
+    const west = normaliseLng(b.west);
+    const eastRaw = normaliseLng(b.east);
+    const crossesAntimeridian = Number.isFinite(west) && Number.isFinite(eastRaw) && west > eastRaw;
+    return {
+      west,
+      south: clampLat(b.south),
+      east: crossesAntimeridian ? eastRaw + 360 : eastRaw,
+      north: clampLat(b.north),
+      crossesAntimeridian,
+    };
+  }
+
+  /** Return meters per pixel for Web Mercator at a latitude and zoom level. */
+  export function mercatorResolution(lat, zoom) {
+    // Beyond ±85.05112878° the projection is undefined and cos() collapses
+    // toward zero (resolution 6e-17 at the pole instead of a finite number).
+    const phi = clampLat(lat);
+    if (!Number.isFinite(phi)) return NaN;
+    return 156543.03392 * Math.cos(phi * Math.PI / 180) / Math.pow(2, zoom);
+  }
+
+  /** R37-127: read URL hash state into a plain object. */
+  export function readUrlState() {
+    const out = {};
+    try {
+      if (typeof location === "undefined" || !location.hash) return out;
+      const hash = String(location.hash).replace(/^#/, "");
+      if (!hash || !hash.includes("=")) return out;
+      const params = new URLSearchParams(hash);
+      for (const [k, v] of params) out[k] = v;
+    } catch (e) { /* no location / malformed */ }
+    return out;
+  }
+
+  /** R37-127: merge patch into URL hash params via replaceState. */
+  export function writeUrlState(patch) {
+    try {
+      if (typeof location === "undefined" || typeof history === "undefined" || typeof history.replaceState !== "function") return;
+      const hash = String(location.hash || "").replace(/^#/, "");
+      if (hash && !hash.includes("=")) return; // anchor links win
+      const params = new URLSearchParams(hash.includes("=") ? hash : "");
+      if (patch && typeof patch === "object") {
+        for (const k of Object.keys(patch)) {
+          const v = patch[k];
+          if (v === null || v === undefined) params.delete(k);
+          else params.set(k, String(v));
+        }
+      }
+      const newHash = params.toString();
+      const url = (location.pathname || "") + (location.search || "") + (newHash ? "#" + newHash : "");
+      history.replaceState(null, "", url);
+    } catch (e) { /* no history API */ }
+  }
+
+/* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
+"use strict";
+
+
+
+
+
+  /** Names registered by this module, in registration order. */
+  export const REGISTERED = [];
+
+  /**
+   * R31-38: a real scroller is an element whose computed overflow is
+   * auto/scroll AND that actually overflows. The re-render layout pass used to
+   * read scrollHeight/clientHeight on EVERY element (4,018 layout reads per
+   * 500-row density change); the overflow pre-check is a style query (no
+   * layout) and short-circuits, so the layout reads happen only on scrollers.
+   */
+  const isScroller = (el) => {
+    if (typeof getComputedStyle !== "function") return false;
+    const s = getComputedStyle(el);
+    if (s.overflowY !== "auto" && s.overflowY !== "scroll" && s.overflowX !== "auto" && s.overflowX !== "scroll") return false;
+    return el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
+  };
+
+  // Anything a host starts against the document (fetch, timer, observer) registers
+  // cleanup here; `disconnectedCallback` runs the list, one disposal per mount.
+  const DISPOSERS = new WeakMap();
+  /** Register teardown work for the host's current connection. */
+  export const onDispose = (host, fn) => {
+    let list = DISPOSERS.get(host);
+    if (!list) { list = []; DISPOSERS.set(host, list); }
+    list.push(fn);
+  };
+  function contourDebugEnabled() {
+    try {
+      if (typeof window !== "undefined" && (window.ContourDebug || window.__CONTOUR_DEBUG__)) return true;
+    } catch (e) {}
+    try {
+      if (typeof process !== "undefined" && process.env && process.env.NODE_ENV !== "production" && process.env.CONTOUR_DEBUG) return true;
+    } catch (e) {}
+    return false;
+  }
+  const runDisposers = (host) => {
+    const list = DISPOSERS.get(host);
+    if (!list) return;
+    DISPOSERS.delete(host);
+    for (const fn of list) {
+      try { fn(); }
+      catch (e) {
+        // One bad cleanup cannot strand the rest. Surface the failure in
+        // development/debug mode so a leaking disposer is not invisible.
+        if (contourDebugEnabled()) {
+          try { console.warn("Contour disposer failed for", host && host.tagName, e); } catch (err) {}
+        }
+      }
+    }
+  };
+
+/**
+ * Unified copy-feedback helper (R37-119).
+ * @param {Element} trigger
+ * @param {boolean} ok
+ */
+export function copyFeedback(trigger, ok) {
+  if (!trigger) return;
+  const icon = trigger.querySelector ? trigger.querySelector("use") : null;
+  const originalHref = icon && icon.getAttribute("href");
+  if (!trigger._copyStatus) {
+    const span = document.createElement("span");
+    span.className = "visually-hidden";
+    span.setAttribute("aria-live", "polite");
+    trigger.appendChild(span);
+    trigger._copyStatus = span;
+  }
+  if (ok && icon) icon.setAttribute("href", "#i-check");
+  trigger.dataset.copied = String(ok);
+  const status = trigger._copyStatus;
+  status.textContent = ok ? "Copied" : "Copy failed";
+  const timer = setTimeout(() => {
+    if (!trigger.isConnected) return;
+    if (icon && originalHref) icon.setAttribute("href", originalHref);
+    delete trigger.dataset.copied;
+    if (status) status.textContent = "";
+    trigger._copyTimer = null;
+  }, 1600);
+  if (trigger._copyTimer) clearTimeout(trigger._copyTimer);
+  trigger._copyTimer = timer;
+}
+  // Monotonic counter for unique IDs (avoids Math.random() collision risk).
+  let _contourIdCounter = 0;
+  /** Return a unique, document-safe id with the supplied prefix. */
+  export const contourId = (prefix) => prefix + "-" + (++_contourIdCounter).toString(36);
+
+  let _publishQueued = false;
+  /** Define a custom element once, while remaining safe in SSR runtimes. */
+  export const define = (name, cls) => {
+    // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
+    // stays unknown until a browser defines it.
+    if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
+    if (customElements.get(name)) return;
+    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until near viewport; REGISTERED names only handed elements.
+    // R36-034: the hook lives in the Contour* namespace (ContourDefineDefer,
+    // alongside ContourElements/ContourHydrate); the legacy __contourDefineDefer
+    // name is still read so a consumer who copied the old pattern keeps working.
+    if (typeof window !== "undefined") {
+      const defer = window.ContourDefineDefer || window.__contourDefineDefer;
+      if (typeof defer === "function" && defer(name, cls)) return;
+    }
+    customElements.define(name, cls);
+    REGISTERED.push(name);
+    // Freeze + publish the vocabularies on first registration, not at import:
+    // the exports are plain data consts so bundlers can drop them when only a
+    // pure helper is imported. Any registration path still exposes them (A2).
+    if (typeof window !== "undefined" && !window.ContourEvents) {
+      Object.freeze(CONTOUR_EVENTS);
+      Object.freeze(CONTOUR_MESSAGES);
+      window.ContourEvents = CONTOUR_EVENTS;
+      window.ContourMessages = CONTOUR_MESSAGES;
+    }
+    // R36-031: batch ContourElements freeze/publish in a microtask so 416
+    // registrations do not copy and freeze the array 416 times (O(n^2)).
+    if (typeof window !== "undefined" && !_publishQueued) {
+      _publishQueued = true;
+      queueMicrotask(() => {
+        _publishQueued = false;
+        window.ContourElements = Object.freeze(REGISTERED.slice());
+      });
+    }
+  };
+
+  // One list for both layers — a separate modifier list is how light and shadow
+  // drifted apart over "color".
+  /** Attribute names that map to component modifier classes. */
+  export const MODS = ["variant", "size", "color"];
+
+  // The count — the gate compares emitted names against this object, so no
+  // number is written anywhere else; payload keys are the union across sites.
+  /**
+   * Sentinel type for JSON-typed reflected properties (R24-90). A property
+   * declared `type: JSON_TYPE` serialises objects/arrays with JSON.stringify and
+   * parses JSON-looking attribute values back on read, so a framework that
+   * assigns `el.items = [{label:"Alpha"}]` writes a JSON string instead of
+   * "[object Object]".
+   */
+  const JSON_TYPE = Symbol("JSON");
+
+  /**
+   * R34-46: the complete, executable property-descriptor model. Every declared
+   * property resolves to exactly these fields — the ones a framework wrapper (or
+   * a generated declaration) needs to agree with the runtime about:
+   *
+   *   attribute   the reflected attribute name (or the property name).
+   *   type        String | Number | Boolean | JSON_TYPE (runtime constructor/sentinel).
+   *   reflect     assignment writes the attribute (default true). `false` keeps
+   *               the value in an internal store and never touches the attribute.
+   *   controlled  the parent owns the value (value/checked/selected); the host
+   *               never treats its own write as the source of truth.
+   *   null        "clear" removes the attribute on null/undefined (default), or
+   *               "preserve" keeps the previous value.
+   *   collection  "none" (default) | "copy" (a JSON value is parsed fresh on
+   *               each read, so a caller cannot mutate the host's state) | "mutate"
+   *               (the same object reference is handed back).
+   *   json        the value is JSON-serialised (default: type === JSON_TYPE).
+   */
+  export const PROPERTY_FIELDS = Object.freeze(["attribute", "type", "reflect", "controlled", "null", "collection", "json"]);
+
+  /** The artifact-facing type name for a runtime `type` (symbol/constructor). */
+  export function propertyTypeOf(type) {
+    if (type === Boolean) return "boolean";
+    if (type === Number) return "number";
+    if (type === JSON_TYPE) return "json";
+    return "string";
+  }
+
+  /**
+   * Resolve a raw `properties` entry to the complete descriptor, filling every
+   * field with its default so an unannotated property is still *complete* (the
+   * defaults are the correct semantics for the common case). The runtime install
+   * and the generators both call this, so the published metadata cannot disagree
+   * with what the element actually does.
+   */
+  export function normalizeProperty(name, spec) {
+    const s = spec || {};
+    const type = s.type || String;
+    const json = s.json !== undefined ? !!s.json : type === JSON_TYPE;
+    let collection = s.collection;
+    if (collection !== "copy" && collection !== "mutate") collection = json ? "copy" : "none";
+    return {
+      name,
+      attribute: s.attribute || name,
+      type,
+      reflect: s.reflect !== undefined ? !!s.reflect : true,
+      controlled: !!s.controlled,
+      null: s.null === "preserve" ? "preserve" : "clear",
+      collection,
+      json,
+    };
+  }
+
+  /**
+   * The complete descriptor as a compact JSON-safe record (for generated
+   * artifacts). `name` is the map key and `attribute` is omitted when it equals
+   * the name, so the common case carries only the six behavioural fields; a
+   * consumer fills the two implied defaults (name = key, attribute = name).
+   */
+  export function propertyDescriptor(name, spec) {
+    const d = normalizeProperty(name, spec);
+    const rec = {};
+    if (d.attribute !== name) rec.attribute = d.attribute;
+    rec.type = propertyTypeOf(d.type);
+    rec.reflect = d.reflect;
+    rec.controlled = d.controlled;
+    rec.null = d.null;
+    rec.collection = d.collection;
+    rec.json = d.json;
+    return rec;
+  }
 
   // DOMParser allowlist (blocklist regexes let `javascript:` variants through); `style` dropped (UI-redress), colour via safeColor.
   const SANITIZE_DROP = new Set(["script", "iframe", "object", "embed", "style", "link", "meta", "base", "form", "input", "button"]);
@@ -625,238 +1039,6 @@ export function copyFeedback(trigger, ok) {
     }
     host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
-
-export const CONTOUR_MESSAGES = Object.freeze({
-  "accordion": "Accordion",
-  "action": "Action",
-  "add-color": "Add color",
-  "add-group": "Add group",
-  "add-rule": "Add rule",
-  "add-tag": "Add tag",
-  "affordance": "Affordance",
-  "aggregation": "Aggregation",
-  "alpha": "Alpha",
-  "animation-controls": "Animation controls",
-  "animation-controls-loop": "Animation controls, loop",
-  "apply": "Apply",
-  "archive": "Archive notification",
-  "axis": "Axis",
-  "back": "Back",
-  "basemap": "Basemap",
-  "breadcrumb": "Breadcrumb",
-  "brush-selection": "Brush selection",
-  "calendar": "Calendar",
-  "candidate": "{n} candidates",
-  "capacity": "Showing {shown} of {total}",
-  "category": "Category",
-  "cell": "Cell",
-  "chart": "Chart",
-  "chart-data": "Chart data",
-  "showing-sample": "Showing a sample",
-  "points": "points",
-  "checkbox": "Checkbox",
-  "class-breaks": "Class breaks",
-  "class-count": "Class count",
-  "classes": "Classes",
-  "classification": "Classification",
-  "classification-method": "Classification method",
-  "class-lower-bound": "Class lower bound",
-  "clear-all": "Clear all",
-  "clear": "Clear",
-  "close": "Close",
-  "cluster-list": "Clustered locations",
-  "code-sample": "Code sample",
-  "collapse": "Toggle panel",
-  "color-picker": "Color picker",
-  "colour-field": "Colour field",
-  "colour-for-class": "Colour for class",
-  "colour-for": "Colour for",
-  "columns": "Columns",
-  "command": "Command",
-  "command-palette": "Command palette",
-  "commands": "Commands",
-  "comparison-divider": "Comparison divider",
-  "complete": "Complete",
-  "conflict": "Conflict",
-  "connector": "Connector",
-  "context-menu": "Context menu",
-  "copied": "Copied!",
-  "copy-code": "Copy code",
-  "copy-command": "Copy command",
-  "copy-coordinate": "Copy coordinate",
-  "copy": "Copy",
-  "count": "Count",
-  "data-export": "Data export",
-  "data-grid": "Data grid",
-  "data-scope": "Data scope",
-  "data-table": "Data table",
-  "date-picker": "Date picker",
-  "default": "Default",
-  "delete": "Delete",
-  "demo": "Demo",
-  "diff": "Diff",
-  "dirty": "Unsaved",
-  "dismiss": "Dismiss",
-  "distance": "Distance",
-  "do-and-dont": "Do and don't",
-  "documentation-navigation": "Documentation navigation",
-  "domain": "Domain",
-  "done": "Done",
-  "donut-chart": "Donut chart",
-  "donut-glyph": "Donut glyph",
-  "down": "down",
-  "dropdown": "Dropdown",
-  "dropped": "{n} dropped",
-  "duplicate": "Duplicate",
-  "edit": "Edit",
-  "elevation-profile": "Elevation profile",
-  "empty": "Empty",
-  "error": "Could not load notifications",
-  "export": "Export",
-  "features": "features",
-  "field": "Field",
-  "file-rejected": "No files match the accepted types",
-  "filter": "Filter",
-  "filter-modes": "Filter modes",
-  "filter-pivot": "Filter pivot",
-  "flow-summary": "Flow summary",
-  "go-to-slide": "Go to slide",
-  "heatmap": "Heatmap",
-  "hide-legend": "Hide legend",
-  "hover-card": "Hover card",
-  "input": "Input",
-  "install-command": "Install command",
-  "invalid-fields": "invalid fields",
-  "is-null": "Is null",
-  "label": "Pull to refresh",
-  "layer": "layer",
-  "layer-panel": "Layer panel",
-  "layer-switch": "Layer switch",
-  "legend-items": "Legend items",
-  "legend": "Legend",
-  "legend-ramp": "Legend scale",
-  "level": "Level",
-  "live": "Live",
-  "load-error": "Failed to load changelog",
-  "loading": "Loading",
-  "loop": "Loop",
-  "main": "Main",
-  "map-area": "Map area",
-  "map-footer": "Map footer",
-  "map-scale": "Map scale",
-  "mean": "mean",
-  "measure": "Measure",
-  "median": "median",
-  "more-options": "More options",
-  "more": "Show more",
-  "move-rule": "Move rule",
-  "negate": "Negate",
-  "next-month": "Next month",
-  "next": "Next",
-  "next-slide": "Next slide",
-  "no-color": "No colour",
-  "no-matches": "No matches",
-  "notifications": "Notifications",
-  "of": "of",
-  "opacity-of": "Opacity of",
-  "opacity": "Opacity",
-  "open-calendar": "Open calendar",
-  "operator": "Operator",
-  "page": "Page",
-  "pagination": "Pagination",
-  "palette-editor": "Palette editor",
-  "palette": "Palette",
-  "pause": "Pause",
-  "pause-slides": "Pause automatic slides",
-  "pause-stream": "Pause stream",
-  "pick-color": "Pick color from screen",
-  "pick": "Pick",
-  "pivot": "Pivot table",
-  "pivot-table": "Pivot table data",
-  "placed": "{n} placed",
-  "playback-speed": "Playback speed",
-  "playhead": "Playhead",
-  "play": "Play",
-  "play-slides": "Play slides automatically",
-  "play-stream": "Play stream",
-  "popover": "Popover",
-  "preset": "Preset",
-  "prev": "Back",
-  "preview": "Preview",
-  "previous": "← Previous",
-  "previous-month": "Previous month",
-  "previous-slide": "Previous slide",
-  "profile": "Profile",
-  "projection-of": "Projection of",
-  "provenance": "Data provenance",
-  "purity-ring": "Purity ring",
-  "radio": "Radio",
-  "range": "Range",
-  "rating": "Rating",
-  "recent": "Recent",
-  "refreshing": "Refreshing…",
-  "refresh": "Refresh",
-  "remove-filter": "Remove filter",
-  "remove-group": "Remove group",
-  "remove": "Remove",
-  "remove-rule": "Remove rule",
-  "rename-layer": "Rename layer",
-  "rename": "Rename",
-  "render-error": "Component failed to render.",
-  "reorder": "Reorder",
-  "resize-handle": "Resize handle",
-  "resize-panels": "Resize panels",
-  "revert": "Revert",
-  "route": "Route",
-  "row": "Row",
-  "search-categories": "Search categories",
-  "search-commands": "Search commands",
-  "search": "Search",
-  "select-all-rows": "Select all rows",
-  "select-row": "Select row",
-  "select": "Select",
-  "select-visible-rows": "Select visible rows",
-  "series": "Series",
-  "show-legend": "Show legend",
-  "slide-controls": "Slide controls",
-  "source": "Source",
-  "sparkline-glyph": "Sparkline glyph",
-  "sparkline": "Sparkline",
-  "spatial-filter-modes": "Spatial filter modes",
-  "spatial-filter": "Spatial filter",
-  "split-divider": "Split divider",
-  "stacked-bar": "Stacked bar",
-  "stepper": "Stepper",
-  "step": "Step",
-  "streaming-chart": "Streaming chart",
-  "style-panel": "Style panel",
-  "style-switcher": "Style switcher",
-  "submit": "Submit",
-  "suggestions": "Suggestions",
-  "switch": "Switch",
-  "table-data": "Table data",
-  "tags-input": "Tags input",
-  "target": "target",
-  "textarea": "Textarea",
-  "time-picker": "Time picker",
-  "title": "Activity feed",
-  "toast-host": "Toast host",
-  "toggle-navigation": "Toggle navigation",
-  "toggle": "Toggle",
-  "tooltip": "Tooltip",
-  "tour": "Tour",
-  "tree-grid": "Tree grid",
-  "unit": "Unit",
-  "unnamed": "Saved view",
-  "unread": "Unread only",
-  "up": "up",
-  "validation-summary": "Please fix",
-  "value": "Value",
-  "version": "Version",
-  "virtual-list": "Virtual list",
-  "zoom-to": "Zoom to",
-  "zoom": "Zoom",
-});
 
   /**
    * Resolve a localised label for a host (R18-63). A consumer supplies a
@@ -2005,72 +2187,6 @@ export const CONTOUR_MESSAGES = Object.freeze({
     } catch (e) { return false; }
   }
 
-  // Value formatting: opt-in Intl formatting for kpi/stat/readout/coordinate. `format` is a preset or JSON of Intl options; `locale` defaults to runtime locale; returns raw value on failure.
-  /** Format a value with the component's supported Intl presets. */
-  export function formatValue(value, format, locale, unit) {
-    if (!format) return value;
-    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
-    // R34-59: a JSON format string is Intl options, so a consumer can name the
-    // calendar system, numbering system and time zone (DST is resolved by Intl
-    // for the named zone) rather than being stuck with the runtime defaults.
-    const jsonOpts = (() => { if (typeof format === "string" && format.trim()[0] === "{") { try { return JSON.parse(format); } catch (e) { return null; } } return null; })();
-    if (format === "date" || format === "time" || (jsonOpts && ("dateStyle" in jsonOpts || "timeStyle" in jsonOpts || "calendar" in jsonOpts || "timeZone" in jsonOpts))) {
-      try {
-        const opts = jsonOpts || (format === "time" ? { timeStyle: "short" } : undefined);
-        return new Intl.DateTimeFormat(loc, opts).format(new Date(value));
-      } catch (e) { return value; }
-    }
-    if (format === "relative") {
-      try {
-        const num = Number(value);
-        // Interpret the value as seconds from now unless it is an ISO date.
-        let seconds = num;
-        if (Number.isNaN(num)) {
-          const then = new Date(value).getTime();
-          if (Number.isFinite(then)) seconds = (then - Date.now()) / 1000;
-        }
-        const rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
-        if (Math.abs(seconds) < 60) return rtf.format(Math.round(seconds), "second");
-        if (Math.abs(seconds) < 3600) return rtf.format(Math.round(seconds / 60), "minute");
-        if (Math.abs(seconds) < 86400) return rtf.format(Math.round(seconds / 3600), "hour");
-        return rtf.format(Math.round(seconds / 86400), "day");
-      } catch (e) { return value; }
-    }
-    let opts = {};
-    if (format === "currency") opts = { style: "currency", currency: "USD" };
-    else if (format === "percent") opts = { style: "percent" };
-    else if (format === "compact") opts = { notation: "compact" };
-    else if (format === "unit") opts = { style: "unit", unit: unit || "meter" };
-    else if (format !== "number") {
-      try { opts = JSON.parse(format); } catch (e) { return value; }
-    }
-    try { return new Intl.NumberFormat(loc, opts).format(Number(value)); }
-    catch (e) { return value; }
-  }
-
-  /**
-   * R34-59: the locale's first day of the week (0=Sunday … 6=Saturday), for a
-   * calendar or date grid that must not assume Sunday. Uses `Intl.Locale`
-   * `weekInfo`/`firstDay` where the platform exposes it, else a small region
-   * table, else 0. DST and calendar-system edges are Intl's job; this is only
-   * the week-start seam a grid needs.
-   */
-  export function weekStart(locale) {
-    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
-    try {
-      const info = new Intl.Locale(loc).weekInfo || new Intl.Locale(loc).getWeekInfo?.();
-      if (info && typeof info.firstDay === "number") return info.firstDay % 7;
-      const fd = new Intl.Locale(loc).firstDay;
-      if (typeof fd === "number") return fd % 7;
-    } catch (e) { /* older platform without weekInfo */ }
-    // Region fallback: most of the world starts Monday (1); the US/Canada/JP
-    // start Sunday (0); much of the Middle East starts Saturday (6).
-    const region = (() => { try { return new Intl.Locale(loc).region; } catch (e) { return ""; } })();
-    if (/^(US|CA|JP|IL|MO|PH|IN|TW|HK|KR|ZA|NG|KE|GH|ET|UG|TZ|ZW|ZM|MW|NA|BW|LS|SZ|SS|SD|MU|SC|AO|MZ|CV|ST|GW|GQ|GA|CF|TD|CD|CG|CM|CI|BJ|BF|ML|NE|SN|TG|LR|SL|GM|GN|GW|MR|DJ|SO|ER|BI|RW|AF|IR|SY|IQ|JO|LB|PS|YE|OM|AE|QA|BH|KW|SA|EG|LY|TN|DZ|MA|EH|SU|NP|BD|PK|MM|LA|KH|TH|VN|MY|SG|BN|TL|PG|FJ|SB|VU|WS|TO|KI|TV|NR|MH|FM|PW|CL|PE|CO|VE|EC|GY|SR|PY|UY|BO|AR|CR|DO|GT|HN|NI|PA|SV|BZ|JM|TT|GD|LC|VC|BB|BS|KN|DM|AG|AW|CW|SX|BQ|AI|GP|MQ|MS|KY|TC|VG|PR|VI|GU|AS|MP|UM|FK|GS|IO|TF|HM|NF|CX|CC|AQ|BV|HK|MO|TW|KR|KP|JP)$/.test(region)) return 0;
-    if (/^(IL|IR|AF|BD|PK|MM|NP|BT|MV|SD|DJ|SO|YE|OM|QA|BH|KW|AE|SA|JO|LB|SY|IQ|PS|EG|LY|TN|DZ|MA|EH)$/.test(region)) return 6;
-    return 1;
-  }
-
   // Shared keyboard navigation for roving-tabindex patterns. Options: { wrap=true, enter=true, homeEnd=false, onKey(key,idx,item)→truthy prevents default, onNavigate(newIdx), rtl (defaults to dir attr) }.
   /** Navigate a roving-tabindex group with arrow keys, Home/End, Enter/Space. */
   export function navKey(e, items, { wrap = true, enter = true, homeEnd = false, onKey, onNavigate, rtl } = {}) {
@@ -2109,114 +2225,7 @@ export const CONTOUR_MESSAGES = Object.freeze({
     catch (e) { return false; }
   }
 
-  // Spatial maths (BY-23): pure functions on the host's own attributes.
-  // Haversine distance in meters between two lat/lon points.
-  /** Return the great-circle distance between two latitude/longitude points. */
-  export function haversine(lat1, lon1, lat2, lon2) {
-    const R = 6371000;
-    const toRad = (d) => d * Math.PI / 180;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(a));
-  }
-  // Bearing in degrees (clockwise from north) from point 1 to point 2.
-  /** Return the initial bearing from one latitude/longitude point to another. */
-  export function bearing(lat1, lon1, lat2, lon2) {
-    const toRad = (d) => d * Math.PI / 180;
-    const toDeg = (r) => r * 180 / Math.PI;
-    const dLon = toRad(lon2 - lon1);
-    const y = Math.sin(dLon) * Math.cos(toRad(lat2));
-    const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
-    return (toDeg(Math.atan2(y, x)) + 360) % 360;
-  }
-  // Mercator resolution (meters per pixel) at a given latitude and zoom.
-  /** The latitude Web Mercator can represent; beyond it the projection diverges. */
-  export const MERCATOR_MAX_LAT = 85.05112878;
 
-  /** Clamp a latitude into the Mercator domain; NaN when the input is not a number. */
-  export function clampLat(lat) {
-    const v = Number(lat);
-    if (!Number.isFinite(v)) return NaN;
-    return Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, v));
-  }
-
-  /** Wrap a longitude into [-180, 180). NaN when the input is not a number. */
-  export function normaliseLng(lng) {
-    const v = Number(lng);
-    if (!Number.isFinite(v)) return NaN;
-    return ((((v + 180) % 360) + 360) % 360) - 180;
-  }
-
-  /**
-   * Normalise a west/south/east/north box. A box that crosses the antimeridian
-   * arrives as `west > east` (MapLibre reports 170 → -170 that way), which makes
-   * `east - west` negative and hides the crossing. The returned box is unwrapped
-   * — `east` continues past 180 — and says so, so a span is always positive and
-   * a consumer that needs the engine's own numbers can subtract 360 from `east`
-   * when `crossesAntimeridian` is true.
-   */
-  export function unwrapBounds(bounds) {
-    const b = bounds || {};
-    const west = normaliseLng(b.west);
-    const eastRaw = normaliseLng(b.east);
-    const crossesAntimeridian = Number.isFinite(west) && Number.isFinite(eastRaw) && west > eastRaw;
-    return {
-      west,
-      south: clampLat(b.south),
-      east: crossesAntimeridian ? eastRaw + 360 : eastRaw,
-      north: clampLat(b.north),
-      crossesAntimeridian,
-    };
-  }
-
-  /** Return meters per pixel for Web Mercator at a latitude and zoom level. */
-  export function mercatorResolution(lat, zoom) {
-    // Beyond ±85.05112878° the projection is undefined and cos() collapses
-    // toward zero (resolution 6e-17 at the pole instead of a finite number).
-    const phi = clampLat(lat);
-    if (!Number.isFinite(phi)) return NaN;
-    return 156543.03392 * Math.cos(phi * Math.PI / 180) / Math.pow(2, zoom);
-  }
-
-  // Event vocabulary is static, so publish once here (frozen) rather than per-registration; any import path reaching core.mjs exposes it.
-  if (typeof window !== "undefined") {
-    window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
-    window.ContourMessages = Object.freeze(CONTOUR_MESSAGES);
-  }
-
-  /** R37-127: read URL hash state into a plain object. */
-  export function readUrlState() {
-    const out = {};
-    try {
-      if (typeof location === "undefined" || !location.hash) return out;
-      const hash = String(location.hash).replace(/^#/, "");
-      if (!hash || !hash.includes("=")) return out;
-      const params = new URLSearchParams(hash);
-      for (const [k, v] of params) out[k] = v;
-    } catch (e) { /* no location / malformed */ }
-    return out;
-  }
-
-  /** R37-127: merge patch into URL hash params via replaceState. */
-  export function writeUrlState(patch) {
-    try {
-      if (typeof location === "undefined" || typeof history === "undefined" || typeof history.replaceState !== "function") return;
-      const hash = String(location.hash || "").replace(/^#/, "");
-      if (hash && !hash.includes("=")) return; // anchor links win
-      const params = new URLSearchParams(hash.includes("=") ? hash : "");
-      if (patch && typeof patch === "object") {
-        for (const k of Object.keys(patch)) {
-          const v = patch[k];
-          if (v === null || v === undefined) params.delete(k);
-          else params.set(k, String(v));
-        }
-      }
-      const newHash = params.toString();
-      const url = (location.pathname || "") + (location.search || "") + (newHash ? "#" + newHash : "");
-      history.replaceState(null, "", url);
-    } catch (e) { /* no history API */ }
-  }
 
 /* CONTOUR — SVG geometry helpers: pure path generators, zero dependencies. */
 "use strict";
@@ -4092,7 +4101,9 @@ function wireDocumentLifetime() {
   window.addEventListener("pagehide", dropAll);
   window.addEventListener("pageshow", (e) => { if (e.persisted) dropAll(); });
 }
-wireDocumentLifetime();
+// No top-level call: states.mjs must stay side-effect-free for tree-shaking.
+// loadRemote() wires this on first use — the only path that populates the
+// inflight/cache/circuit maps the policy drops.
 
 function setStatus(host, status) {
   host._remoteStatus = status;
@@ -4144,6 +4155,7 @@ function leaveRequest(host) {
  */
 /** Load remote data for the given fields on a host. */
 export function loadRemote(host, fields) {
+  wireDocumentLifetime();
   const src = host.getAttribute("src");
   if (!src) {
     leaveRequest(host);
@@ -4736,7 +4748,7 @@ export function onResizeSettled(el, cb, { wait = 120, immediate = false } = {}) 
 }
 
 /** R34-156: is the browser offline? (navigator is absent under jsdom/SSR.) */
-export function offlineFlag() {
+function offlineFlag() {
   return typeof navigator !== "undefined" && navigator.onLine === false;
 }
 
@@ -4752,7 +4764,7 @@ export function prefersReducedData() {
 }
 
 /** R34-50: the reduced-data poll multiplier — a 4× longer interval, floored. */
-export function reducedDataFactor() {
+function reducedDataFactor() {
   return prefersReducedData() ? 4 : 1;
 }
 

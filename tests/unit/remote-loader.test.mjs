@@ -12,7 +12,7 @@
  * `remoteData`, `renderStates`); `fetch` is stubbed so the timing is
  * deterministic and no network is touched.
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { loadRemote, remoteData, remoteInvalidate, renderStates, wireStates } from "../../src/js/wc/states.mjs";
 
 // A Response-like object: the loader reads `ok`, `status` and `text()`.

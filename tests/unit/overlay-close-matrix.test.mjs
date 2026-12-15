@@ -10,7 +10,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 
 async function load() {
-  await import("../../src/js/wc/ui-overlays.mjs"); // popover, hover-card
+  await import("../../src/js/wc/ui-popovers.mjs"); // popover, hover-card
   await import("../../src/js/wc/ui-feedback.mjs"); // tooltip
 }
 beforeEach(async () => { document.body.innerHTML = ""; await load(); });

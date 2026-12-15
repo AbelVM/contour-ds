@@ -3,6 +3,67 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.20.0] - 2026-12-15
+
+Minor release: tree-shaking overhaul and god-file splits. No component,
+token, event or attribute changes; compatibility range `>=1.17.0 <2.0.0`
+unchanged. Census unchanged: 278 components, 337 tokens, 422 custom
+elements.
+
+### Added
+
+- **Tree-shaking gate (`tools/check-tree-shaking.mjs`, doctor + CI):**
+  proves pure shared modules drop out of consumer bundles while
+  registration modules survive. A `formatValue`-only import now bundles
+  at 1,345 bytes (was 15,246) under esbuild and 2,002 bytes under Vite.
+- **Per-fragment WC entry points:** every family fragment is importable
+  on its own (`contour-ds/wc/map-area.mjs`, `wc/ui-grids.mjs`,
+  `wc/ui-pickers.mjs`, …); family barrels (`wc/map.mjs`, `wc/data.mjs`)
+  keep registering the whole family. Family bundles
+  (`contour-wc-<family>.esm.js`) now import only the shared-core names
+  they reference (21–50 of 95).
+- **Per-surface pattern sheets:** `patterns.css` carved into
+  `patterns-core.css`, `patterns-workspace.css` (core),
+  `patterns-landing.css` (landing), `patterns-docs.css` (docs) and
+  `patterns-dashboard.css` (data). Surface bundles shrink accordingly
+  (core 238→230 kB, docs 255→250 kB, data 327→322 kB, landing 246→242 kB
+  minified).
+
+### Changed
+
+- **`sideEffects` narrowed:** `package.json` no longer declares blanket
+  `**/*.js`/`**/*.mjs`. Only registration bundles/modules are listed;
+  pure modules (`wc/core*`, `svg`, `behaviours`, `states`, `device`,
+  `glyph`, `map-shared`, `data-buffer`, `chart-*` and the
+  `contour-wc-core` bundle) are tree-shakeable. `window.ContourEvents` /
+  `window.ContourMessages` now publish (frozen) on first element
+  registration instead of at import, and the remote-data document
+  lifetime policy wires on first `loadRemote()` — importing a pure
+  helper no longer runs either.
+- **God-files split along section boundaries** (barrels preserve every
+  existing import path): `map.mjs` → `map-controls/-layers/-area/
+  -shell/-legend` + `map-shared`; `data-chart.mjs` → `data-chart-extra`
+  + `data-buffer`, `chart-canvas`, `chart-worker`, `chart-dom`;
+  `ui-overlays.mjs` → `ui-popovers` + `ui-palettes`; `ui-data.mjs` →
+  `ui-lists` + `ui-grids`; `ui-inputs.mjs` → `ui-pickers` + `ui-fields`;
+  `core.mjs` → `core-events/-messages/-format/-geo/-url` (re-exported).
+
+### Removed
+
+- **`patterns.css`** — replaced by the five `patterns-*.css` sheets
+  above. Consumers linking `src/css/patterns.css` directly should link
+  `ds.css` or the surface bundle instead. (The component contract's
+  sheet lists move with it; `check-api-compat` baseline regenerated.)
+
+### Fixed
+
+- **Dead imports:** ~180 unused imported names removed across WC
+  fragments, tools and tests (copy-pasted import blocks).
+- **Import cycle:** `tools/lib/a11y.mjs` ↔ `tools/lib/components.mjs`
+  broken by passing the contract into `buildA11y(contract)`.
+- **`stripWc` re-exports:** the build now drops `export {…} from` lines
+  when concatenating fragments (caught by the `data-buffer` split).
+
 ## [1.19.2] - 2026-12-14
 
 Patch release: four fixes from the round-3/4 catalog audit follow-ups

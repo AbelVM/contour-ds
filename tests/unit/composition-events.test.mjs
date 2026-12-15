@@ -35,7 +35,7 @@ const COMPOSITION = {
 };
 
 async function load() {
-  await import("../../src/js/wc/ui-data.mjs"); // contour-data-grid
+  await import("../../src/js/wc/ui-grids.mjs"); // contour-data-grid
   await import("../../src/js/wc/data-table.mjs"); // contour-table
 }
 const mount = (tag, attrs = {}) => {

@@ -19,7 +19,7 @@ function blockToTag(name) {
 }
 
 function parseEvents(coreSrc) {
-  const evBlock = /CONTOUR_EVENTS\s*=\s*Object\.freeze\(\{([\s\S]*?)\n\s*\}\);/.exec(coreSrc);
+  const evBlock = /CONTOUR_EVENTS\s*=\s*\{([\s\S]*?)\n\s*\};/.exec(coreSrc);
   const events = [];
   if (!evBlock) return events;
   for (const line of evBlock[1].split("\n")) {
@@ -60,7 +60,7 @@ function parseEmittedEventsByTag(wcDir) {
 function main() {
   const components = readJson("contour.components.json");
   const dts = readFileSync(join(DIST, "contour.d.ts"), "utf8");
-  const coreSrc = readFileSync(join(ROOT, "src/js/wc/core.mjs"), "utf8");
+  const coreSrc = readFileSync(join(ROOT, "src/js/wc/core-events.mjs"), "utf8");
   const registeredTags = parseRegisteredTags(dts);
   const globalEvents = parseEvents(coreSrc);
   const eventsByTag = parseEmittedEventsByTag(join(ROOT, "src/js/wc"));

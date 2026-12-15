@@ -22,7 +22,7 @@ async function mount(tag, attrs = {}) {
   await import("../../src/js/wc/forms-input.mjs"); // contour-input / contour-textarea
   await import("../../src/js/wc/forms-controls.mjs"); // contour-select / check / switch
   await import("../../src/js/wc/forms-field.mjs"); // contour-combobox
-  await import("../../src/js/wc/ui-inputs.mjs"); // contour-date-picker / color-picker
+  await import("../../src/js/wc/ui-pickers.mjs"); await import("../../src/js/wc/ui-fields.mjs"); // contour-date-picker / color-picker
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   document.body.appendChild(el);

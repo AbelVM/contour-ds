@@ -205,7 +205,9 @@ function wireDocumentLifetime() {
   window.addEventListener("pagehide", dropAll);
   window.addEventListener("pageshow", (e) => { if (e.persisted) dropAll(); });
 }
-wireDocumentLifetime();
+// No top-level call: states.mjs must stay side-effect-free for tree-shaking.
+// loadRemote() wires this on first use — the only path that populates the
+// inflight/cache/circuit maps the policy drops.
 
 function setStatus(host, status) {
   host._remoteStatus = status;
@@ -257,6 +259,7 @@ function leaveRequest(host) {
  */
 /** Load remote data for the given fields on a host. */
 export function loadRemote(host, fields) {
+  wireDocumentLifetime();
   const src = host.getAttribute("src");
   if (!src) {
     leaveRequest(host);
@@ -849,7 +852,7 @@ export function onResizeSettled(el, cb, { wait = 120, immediate = false } = {}) 
 }
 
 /** R34-156: is the browser offline? (navigator is absent under jsdom/SSR.) */
-export function offlineFlag() {
+function offlineFlag() {
   return typeof navigator !== "undefined" && navigator.onLine === false;
 }
 
@@ -865,7 +868,7 @@ export function prefersReducedData() {
 }
 
 /** R34-50: the reduced-data poll multiplier — a 4× longer interval, floored. */
-export function reducedDataFactor() {
+function reducedDataFactor() {
   return prefersReducedData() ? 4 : 1;
 }
 

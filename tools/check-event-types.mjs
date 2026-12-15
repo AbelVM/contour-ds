@@ -21,7 +21,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
-const CORE = join(ROOT, "src/js/wc/core.mjs");
+const CORE = join(ROOT, "src/js/wc/core-events.mjs");
 const DTS = join(ROOT, "dist/contour.d.ts");
 
 for (const f of [CORE, DTS]) {

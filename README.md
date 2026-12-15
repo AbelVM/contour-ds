@@ -50,11 +50,16 @@ For progressive enhancement the web-component layer is a classic script, so it l
 plain tag — `contour-ds/contour-wc.js` (minified `contour-wc.min.js`). For bundlers, ESM
 builds let you scope the payload by family: `contour-ds/contour-wc.esm.js` registers
 everything, or import a single family (`contour-ds/wc/<family>.mjs`) to load only that
-family. The modules register their components on import (a side effect), so a bundler keeps
-the family you import — the win is choosing one family over the monolith, not dropping
-individual components within a family (R31-117). Each family bundle imports the shared
+family. Finer still, each fragment imports on its own (`contour-ds/wc/map-area.mjs`,
+`contour-ds/wc/ui-grids.mjs`, `contour-ds/wc/ui-pickers.mjs`, …) — a fragment registers
+only its own elements, so a bundler keeps exactly the concern you import. The shared
+helpers (`wc/core.mjs`, `wc/svg.mjs`, `wc/behaviours.mjs`, `wc/states.mjs`, …) carry no
+import-time side effects and are declared tree-shakeable in `package.json`
+(`sideEffects` lists only the registration modules), so importing a pure helper such as
+`formatValue` drops the rest of the core. Each family bundle imports the shared
 `contour-wc-core.esm.js`, so loading two families on one page shares one element registry
-(R31-20); the monolith stays self-contained.
+(R31-20); the monolith stays self-contained. `node tools/check-tree-shaking.mjs` enforces
+the contract.
 
 ### From a checkout — no build, no dependency
 
@@ -181,7 +186,11 @@ order):
 @import "src/css/components-data-widgets.css" layer(components);
 @import "src/css/components-docs.css" layer(components);
 @import "src/css/components-landing.css" layer(components);
-@import "src/css/patterns.css" layer(components);
+@import "src/css/patterns-core.css" layer(components);
+@import "src/css/patterns-workspace.css" layer(components);
+@import "src/css/patterns-landing.css" layer(components);
+@import "src/css/patterns-docs.css" layer(components);
+@import "src/css/patterns-dashboard.css" layer(components);
 @import "src/css/utilities.css" layer(utilities);
 @import "src/css/light-dark-fallback.css";
 ```

@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, brownoutLevelFrom, shouldShed, brownoutDetailFor, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates, renderJsonError, clearJsonError, readUrlState, writeUrlState, decimateMinMax, setAnalysisState } from "./contour-wc-core.esm.js";
+import { ContourBase, MODS, bearing, contourId, cssLength, define, flagOn, formatValue, labelText, navKey, onDispose, safeColor, safeHref, setHTML, simple, statusIcon, warnBadJson, wcEmitOverlay, wakeLock, setBadge, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, parseArrayAttr, renderEmpty, virtualRange } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -1437,8 +1437,6 @@ class ContourBadgeOverflow extends ContourBase {
   define("contour-badge-overflow", ContourBadgeOverflow);
 
 
-
-
 /**
  * Tooltip: a popover-triggered tooltip with anchor association, delay, and
  * viewport flip.
@@ -1910,7 +1908,6 @@ class ContourPullToRefresh extends ContourBase {
 
 
 
-
 // Top-layer menu escapes ancestor overflow clips and stacking contexts; popover="manual" keeps dismiss in-component.
 function menuPopoverCapable(el) {
   return !!el && typeof el.showPopover === "function" && typeof el.hidePopover === "function";
@@ -2213,7 +2210,6 @@ class ContourSplitButton extends ContourBase {
     }
   }
   define("contour-split-button", ContourSplitButton);
-
 
 
 
@@ -3220,6 +3216,8 @@ class ContourStylePanel extends ContourBase {
     }
   }
   define("contour-style-panel", ContourStylePanel);
+
+
 /**
  * Popover: web component wrapper.
  * Attributes: `title`, `content`.
@@ -3667,6 +3665,9 @@ class ContourFab extends ContourBase {
     }
   }
   define("contour-fab", ContourFab);
+
+
+
 /**
  * Command Palette: web component wrapper.
  * Attributes: `open`, `items`.
@@ -4298,8 +4299,6 @@ class ContourTour extends ContourBase {
   define("contour-tour", ContourTour);
 
 
-
-
 /**
  * Responsive Content: web component wrapper.
  * Attributes: `breakpoint`.
@@ -4599,6 +4598,8 @@ class ContourShortcut extends ContourBase {
     }
   }
   define("contour-shortcut", ContourShortcut);
+
+
 /**
  * Date Picker: web component wrapper.
  * Attributes: `value`, `range`, `range-start`, `range-end`, `label`, `disabled`, `error`, `help`, `time`, `min`, `max`, `locale`.
@@ -5267,6 +5268,8 @@ class ContourColorPicker extends ContourBase {
   }
   define("contour-color-picker", ContourColorPicker);
 
+
+
 /**
  * Number Field: web component wrapper.
  * Attributes: `value`, `min`, `max`, `step`, `label`, `disabled`, `error`, `help`.
@@ -5933,8 +5936,6 @@ class ContourCalendar extends ContourBase {
   define("contour-calendar", ContourCalendar);
 
 
-
-
 /**
  * Notification Center: web component wrapper.
  * Attributes: `count`, `items`, `color`.
@@ -6242,6 +6243,8 @@ class ContourStepper extends ContourBase {
     }
   }
   define("contour-stepper", ContourStepper);
+
+
 
 /**
  * Virtual List: web component wrapper.
@@ -6998,6 +7001,9 @@ class ContourCarousel extends ContourBase {
     }
   }
   define("contour-carousel", ContourCarousel);
+
+
+
 
 /**
  * Data Grid: web component wrapper.
